@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account permitted to synchronize official FY 2569 report data to Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Fixed administrative role identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was recorded."
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "ReportMeta": {
+      "title": "ReportMeta",
+      "description": "Authoritative metadata and integrity checksums for an official fiscal-year lecturer report.",
+      "type": "object",
+      "properties": {
+        "fiscalYear": {
+          "type": "integer",
+          "description": "Thai Buddhist fiscal year (e.g. 2569)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Official report title."
+        },
+        "expectedCount": {
+          "type": "integer",
+          "description": "Total authoritative number of lecture dispatch records."
+        },
+        "expectedAttendees": {
+          "type": "integer",
+          "description": "Total unique-session attendees across all quarters."
+        },
+        "expectedHours": {
+          "type": "number",
+          "description": "Total lecture hours across all quarters."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Monotonically increasing data revision number."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Controls whether executives can read this report snapshot."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified admin who synced this metadata."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync."
+        }
+      },
+      "required": [
+        "fiscalYear",
+        "title",
+        "expectedCount",
+        "expectedAttendees",
+        "expectedHours",
+        "version",
+        "published",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "LectureRecord": {
+      "title": "LectureRecord",
+      "description": "Single external lecturer dispatch record for FY 2569 (Q1-Q4) with deduplicated session audience counts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Deterministic record ID such as Q1-01."
+        },
+        "fiscalYear": {
+          "type": "integer",
+          "description": "Thai Buddhist fiscal year (2569)."
+        },
+        "q": {
+          "type": "integer",
+          "description": "Fiscal quarter number (1 to 4)."
+        },
+        "seq": {
+          "type": "integer",
+          "description": "Sequential order within the quarter."
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Thai formatted lecture date(s)."
+        },
+        "agency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Requesting external government agency or institution."
+        },
+        "project": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Training program or project name."
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Lecture subject or topic title."
+        },
+        "cat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Subject category code(s) e.g. CA, FA, FC, PA, Other, N/A."
+        },
+        "speakers": {
+          "type": "array",
+          "description": "Bounded list of lecturer names (max 25)."
+        },
+        "speakerMeta": {
+          "type": "array",
+          "description": "Bounded list of lecturer metadata objects {n, p, u} (max 25)."
+        },
+        "hours": {
+          "type": "number",
+          "description": "Lecture duration in hours."
+        },
+        "exec": {
+          "type": "integer",
+          "description": "Number of executive-level attendees."
+        },
+        "staff": {
+          "type": "integer",
+          "description": "Number of operational staff attendees."
+        },
+        "other": {
+          "type": "integer",
+          "description": "Number of other attendees."
+        },
+        "attendees": {
+          "type": "integer",
+          "description": "Total attendees for this session (counted once regardless of co-lecturers)."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional remark or regional note."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Controls public executive read visibility."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified admin who synced this record."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync."
+        }
+      },
+      "required": [
+        "id",
+        "fiscalYear",
+        "q",
+        "seq",
+        "date",
+        "agency",
+        "project",
+        "topic",
+        "cat",
+        "speakers",
+        "speakerMeta",
+        "hours",
+        "exec",
+        "staff",
+        "other",
+        "attendees",
+        "note",
+        "published",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted registry of admin UIDs (no PII stored; private to admin/self)."
+    },
+    "/report_meta/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportMeta" },
+      "description": "Authoritative fiscal-year report summary & integrity checksums."
+    },
+    "/lecture_records/{recordId}": {
+      "schema": { "$ref": "#/entities/LectureRecord" },
+      "description": "Official FY 2569 external lecturer dispatch records."
+    }
+  }
+}

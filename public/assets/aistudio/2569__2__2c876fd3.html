@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Dashboard — รายงานการจัดส่งวิทยากรภายนอก (ส่วนกลาง) ประจำปีงบประมาณ พ.ศ. 2569</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0b1528',
+              800: '#112240',
+              700: '#1b365d',
+              600: '#23477a',
+            },
+            gold: {
+              500: '#d97706',
+              400: '#f59e0b',
+              100: '#fef3c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Sarabun', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+    h1, h2, h3, h4, .font-display { font-family: 'Prompt', sans-serif; }
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    .tab-btn {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #1d4ed8;
+      border-radius: 3px 3px 0 0;
+    }
+    .q-pill { transition: all 0.18s ease; }
+    .q-pill.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+    .badge-CA { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+    .badge-FA { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-FC { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge-PA { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+    .badge-Other { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .badge-NA { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP EXECUTIVE HEADER -->
+  <header class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 text-white shadow-lg border-b-4 border-amber-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-7 h-7 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-display font-medium rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                EXECUTIVE DASHBOARD
+              </span>
+              <span class="px-2.5 py-0.5 text-xs font-display rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                ข้อมูลจริงครบ 4 ไตรมาส (FY 2569)
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-display font-bold tracking-tight mt-1">
+              รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก (ส่วนกลาง)
+            </h1>
+            <p class="text-slate-300 text-sm mt-0.5">
+              ประจำปีงบประมาณ พ.ศ. 2569 (ไตรมาสที่ 1 – 4) | สำนักงานการตรวจเงินแผ่นดิน
+            </p>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS (Export CSV & Print/PDF only) -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="exportCurrentCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-display font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
+            <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+            ส่งออก CSV
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-display font-medium bg-amber-500 hover:bg-amber-400 text-navy-900 shadow transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" /></svg>
+            พิมพ์รายงาน / PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION & QUARTER FILTER BAR -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 py-2.5">
+        <!-- Main View Tabs -->
+        <nav class="flex items-center gap-1 overflow-x-auto" aria-label="Tabs">
+          <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active px-4 py-2 rounded-lg text-sm font-display whitespace-nowrap flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+            ภาพรวมผู้บริหาร
+          </button>
+          <button onclick="switchTab('speakers')" id="tab-speakers" class="tab-btn px-4 py-2 rounded-lg text-sm font-display text-slate-600 hover:bg-slate-100 whitespace-nowrap flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+            ทำเนียบวิทยากรรายบุคคล
+          </button>
+          <button onclick="switchTab('sessions')" id="tab-sessions" class="tab-btn px-4 py-2 rounded-lg text-sm font-display text-slate-600 hover:bg-slate-100 whitespace-nowrap flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0112 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125" /></svg>
+            ฐานข้อมูลการบรรยายทั้งหมด
+          </button>
+        </nav>
+
+        <!-- Quarter Selector Pills -->
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto">
+          <button onclick="setQuarter('ALL')" id="q-ALL" class="q-pill active px-3 py-1.5 rounded-lg text-xs font-display font-medium whitespace-nowrap cursor-pointer">ทั้งปี 2569</button>
+          <button onclick="setQuarter(1)" id="q-1" class="q-pill px-3 py-1.5 rounded-lg text-xs font-display font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer">ไตรมาส 1</button>
+          <button onclick="setQuarter(2)" id="q-2" class="q-pill px-3 py-1.5 rounded-lg text-xs font-display font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer">ไตรมาส 2</button>
+          <button onclick="setQuarter(3)" id="q-3" class="q-pill px-3 py-1.5 rounded-lg text-xs font-display font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer">ไตรมาส 3</button>
+          <button onclick="setQuarter(4)" id="q-4" class="q-pill px-3 py-1.5 rounded-lg text-xs font-display font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap cursor-pointer">ไตรมาส 4</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+    <!-- ==================== TAB 1: EXECUTIVE OVERVIEW ==================== -->
+    <section id="view-overview" class="space-y-6">
+
+      <!-- 4 KPI CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="card card-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-display font-medium text-slate-500">จำนวนครั้งที่ส่งวิทยากร</p>
+            <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-sessions" class="text-3xl font-display font-bold text-slate-900">-</h2>
+            <span class="text-sm text-slate-500 font-display">ครั้ง</span>
+          </div>
+          <p id="kpi-sessions-sub" class="text-xs text-slate-500 mt-2">เฉลี่ย - ครั้ง / ไตรมาส</p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="card card-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-display font-medium text-slate-500">ผู้รับฟังการบรรยายรวม</p>
+            <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-attendees" class="text-3xl font-display font-bold text-slate-900">-</h2>
+            <span class="text-sm text-slate-500 font-display">คน</span>
+          </div>
+          <p id="kpi-attendees-sub" class="text-xs text-slate-500 mt-2">ผู้บริหาร - | ผู้ปฏิบัติงาน -</p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="card card-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-display font-medium text-slate-500">บุคลากรที่ปฏิบัติหน้าที่วิทยากร</p>
+            <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" /></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-speakers" class="text-3xl font-display font-bold text-slate-900">-</h2>
+            <span class="text-sm text-slate-500 font-display">ท่าน</span>
+          </div>
+          <p id="kpi-hours-sub" class="text-xs text-slate-500 mt-2">ชั่วโมงบรรยายรวม - ชั่วโมง</p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="card card-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-display font-medium text-slate-500">หน่วยงานภายนอกที่รับบริการ</p>
+            <span class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" /></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <h2 id="kpi-agencies" class="text-3xl font-display font-bold text-slate-900">-</h2>
+            <span class="text-sm text-slate-500 font-display">หน่วยงาน</span>
+          </div>
+          <p id="kpi-agencies-sub" class="text-xs text-slate-500 mt-2">เฉลี่ย - คน / ครั้ง</p>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 1: QUARTERLY TREND + CATEGORY BREAKDOWN -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card p-5 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-display font-semibold text-slate-900">แนวโน้มการจัดส่งวิทยากรและผู้รับฟังรายไตรมาส (ปีงบประมาณ 2569)</h3>
+              <p class="text-xs text-slate-500">เปรียบเทียบจำนวนครั้ง (แท่ง) และจำนวนผู้รับฟังการบรรยาย (เส้น) — คลิกแท่งกราฟเพื่อกรองไตรมาส</p>
+            </div>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="quarterlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <div class="mb-4">
+            <h3 class="text-base font-display font-semibold text-slate-900">สัดส่วนประเภทวิชาที่บรรยาย</h3>
+            <p class="text-xs text-slate-500">จำแนกตามกลุ่มเนื้อหา (บางรายการครอบคลุมมากกว่า 1 ประเภท)</p>
+          </div>
+          <div class="h-56 relative flex items-center justify-center">
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div id="categoryLegend" class="mt-3 grid grid-cols-2 gap-1.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 2: TOP 10 SPEAKERS + TOP 10 AGENCIES -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-display font-semibold text-slate-900">10 อันดับวิทยากรที่ปฏิบัติหน้าที่มากที่สุด</h3>
+              <p class="text-xs text-slate-500">คลิกที่แท่งกราฟเพื่อดูประวัติการบรรยายและรายชื่อหน่วยงานทั้งหมด</p>
+            </div>
+            <button onclick="switchTab('speakers')" class="text-xs font-display font-medium text-blue-600 hover:text-blue-800 no-print cursor-pointer">ดูทั้งหมด &rarr;</button>
+          </div>
+          <div class="h-80 relative">
+            <canvas id="topSpeakersChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-display font-semibold text-slate-900">10 อันดับหน่วยงานภายนอกที่ขอสนับสนุนมากที่สุด</h3>
+              <p class="text-xs text-slate-500">คลิกที่แท่งกราฟเพื่อดูรายการโครงการและหัวข้อของหน่วยงานนั้น</p>
+            </div>
+            <button onclick="switchTab('sessions')" class="text-xs font-display font-medium text-blue-600 hover:text-blue-800 no-print cursor-pointer">ดูทั้งหมด &rarr;</button>
+          </div>
+          <div class="h-80 relative">
+            <canvas id="topAgenciesChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SPEAKERS DIRECTORY ==================== -->
+    <section id="view-speakers" class="hidden space-y-5">
+      <div class="card p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-display font-bold text-slate-900">ทำเนียบและสถิติวิทยากรรายบุคคล</h2>
+            <p class="text-xs text-slate-500">แสดงจำนวนครั้ง หน่วยงานที่ไปบรรยาย ชั่วโมงบรรยาย และยอดผู้รับฟังสะสมของแต่ละบุคคล</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <input type="text" id="speakerSearch" oninput="renderSpeakersView()" placeholder="ค้นหาชื่อ, ตำแหน่ง, สังกัด..." class="pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-60" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+            </div>
+            <select id="speakerSort" onchange="renderSpeakersView()" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+              <option value="sessions">เรียงตามจำนวนครั้งมากสุด</option>
+              <option value="attendees">เรียงตามจำนวนผู้ฟังมากสุด</option>
+              <option value="hours">เรียงตามชั่วโมงบรรยายมากสุด</option>
+              <option value="name">เรียงตามชื่อ (ก-ฮ)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-display text-xs uppercase">
+              <tr>
+                <th class="px-4 py-3 text-left w-12">#</th>
+                <th class="px-4 py-3 text-left">ชื่อ-สกุล วิทยากร</th>
+                <th class="px-4 py-3 text-left">ตำแหน่ง / สังกัด</th>
+                <th class="px-4 py-3 text-center">จำนวนครั้ง</th>
+                <th class="px-4 py-3 text-center">หน่วยงาน</th>
+                <th class="px-4 py-3 text-right">ชั่วโมงรวม</th>
+                <th class="px-4 py-3 text-right">ผู้รับฟังรวม (คน)</th>
+                <th class="px-4 py-3 text-left">ประเภทวิชา</th>
+                <th class="px-4 py-3 text-center no-print">รายละเอียด</th>
+              </tr>
+            </thead>
+            <tbody id="speakersTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+        <div id="speakersSummaryFooter" class="mt-3 text-xs text-slate-500 flex justify-between items-center"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SESSIONS MASTER TABLE ==================== -->
+    <section id="view-sessions" class="hidden space-y-5">
+      <div class="card p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-display font-bold text-slate-900">ฐานข้อมูลการบรรยายทั้งหมด</h2>
+            <p class="text-xs text-slate-500">ตรวจสอบรายละเอียดโครงการ หัวข้อวิชา หน่วยงาน วิทยากร และจำนวนผู้รับฟังครบทุกรายการ</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-display font-medium bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              เพิ่มข้อมูลการบรรยาย
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 no-print">
+          <div class="relative sm:col-span-2">
+            <input type="text" id="sessionSearch" oninput="renderSessionsView()" placeholder="ค้นหาชื่อวิทยากร, หน่วยงาน, โครงการ, หัวข้อวิชา..." class="pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 w-full" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+          </div>
+          <select id="sessionCatFilter" onchange="renderSessionsView()" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+            <option value="ALL">ทุกประเภทวิชา</option>
+            <option value="CA">CA — พัสดุ / จัดซื้อจัดจ้าง</option>
+            <option value="FA">FA — การเงินและการบัญชี</option>
+            <option value="FC">FC — วินัยการเงินการคลังภาครัฐ</option>
+            <option value="PA">PA — การตรวจสอบการดำเนินงาน</option>
+            <option value="Other">Other — อื่นๆ</option>
+            <option value="N/A">N/A — ไม่ระบุ</option>
+          </select>
+          <div class="flex gap-2">
+            <select id="sessionAgencyFilter" onchange="renderSessionsView()" class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 w-full">
+              <option value="ALL">ทุกหน่วยงานภายนอก</option>
+            </select>
+            <button onclick="resetSessionFilters()" title="ล้างตัวกรอง" class="px-3 py-2 text-xs font-display text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0 cursor-pointer">ล้าง</button>
+          </div>
+        </div>
+
+        <div id="sessionsCountBar" class="mt-3 text-xs text-slate-500 font-display"></div>
+
+        <div class="mt-3 overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-display text-xs uppercase">
+              <tr>
+                <th class="px-3 py-3 text-left w-20">รหัส</th>
+                <th class="px-3 py-3 text-left w-28">วันที่บรรยาย</th>
+                <th class="px-3 py-3 text-left min-w-[200px]">หน่วยงานที่ขอสนับสนุน</th>
+                <th class="px-3 py-3 text-left min-w-[280px]">โครงการ / หัวข้อเรื่อง</th>
+                <th class="px-3 py-3 text-center w-24">ประเภท</th>
+                <th class="px-3 py-3 text-left min-w-[190px]">วิทยากร</th>
+                <th class="px-3 py-3 text-right w-20">ชม.</th>
+                <th class="px-3 py-3 text-right w-28">ผู้เข้าฟัง (คน)</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <span>ระบบรายงานการจัดส่งวิทยากรภายนอก (ส่วนกลาง) ประจำปีงบประมาณ พ.ศ. 2569 — ข้อมูลครบ 4 ไตรมาส (165 ครั้ง | 20,894 คน)</span>
+      <span>หมายเหตุรหัสวิชา: CA=พัสดุ | FA=การเงินและบัญชี | FC=วินัยการเงินการคลังฯ | PA=ดำเนินงาน | Other=อื่นๆ</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: SPEAKER PROFILE DETAIL ==================== -->
+  <div id="speakerModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-700 text-white px-6 py-4 flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-display text-amber-300 uppercase tracking-wider">ประวัติการปฏิบัติหน้าที่วิทยากรรายบุคคล</span>
+          <h3 id="modalSpeakerName" class="text-xl font-display font-bold mt-0.5">-</h3>
+          <p id="modalSpeakerMeta" class="text-xs text-slate-300 mt-0.5">-</p>
+        </div>
+        <button onclick="closeSpeakerModal()" class="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 text-center">
+            <p class="text-xs text-blue-700 font-display">จำนวนครั้ง</p>
+            <p id="ms-sessions" class="text-2xl font-display font-bold text-blue-900 mt-0.5">-</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center">
+            <p class="text-xs text-emerald-700 font-display">ผู้รับฟังสะสม (คน)</p>
+            <p id="ms-attendees" class="text-2xl font-display font-bold text-emerald-900 mt-0.5">-</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 rounded-xl p-3 text-center">
+            <p class="text-xs text-amber-700 font-display">ชั่วโมงบรรยายรวม</p>
+            <p id="ms-hours" class="text-2xl font-display font-bold text-amber-900 mt-0.5">-</p>
+          </div>
+          <div class="bg-violet-50 border border-violet-100 rounded-xl p-3 text-center">
+            <p class="text-xs text-violet-700 font-display">จำนวนหน่วยงาน</p>
+            <p id="ms-agencies" class="text-2xl font-display font-bold text-violet-900 mt-0.5">-</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-display text-xs">
+              <tr>
+                <th class="px-3 py-2.5 text-left">ไตรมาส / วันที่</th>
+                <th class="px-3 py-2.5 text-left">หน่วยงาน</th>
+                <th class="px-3 py-2.5 text-left">หัวข้อเรื่อง / โครงการ</th>
+                <th class="px-3 py-2.5 text-center">ประเภท</th>
+                <th class="px-3 py-2.5 text-right">ชม.</th>
+                <th class="px-3 py-2.5 text-right">ผู้เข้าฟัง</th>
+              </tr>
+            </thead>
+            <tbody id="modalSpeakerRows" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADD NEW SESSION ==================== -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="text-lg font-display font-bold">เพิ่มข้อมูลการส่งวิทยากรใหม่</h3>
+        <button onclick="closeAddModal()" class="text-slate-300 hover:text-white cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="addSessionForm" onsubmit="handleAddSession(event)" class="p-6 space-y-3 text-sm max-h-[80vh] overflow-y-auto">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-display font-semibold text-slate-700 mb-1">ไตรมาส *</label>
+            <select id="addQ" required class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+              <option value="1">ไตรมาสที่ 1</option>
+              <option value="2">ไตรมาสที่ 2</option>
+              <option value="3">ไตรมาสที่ 3</option>
+              <option value="4" selected>ไตรมาสที่ 4</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-display font-semibold text-slate-700 mb-1">วันที่บรรยาย *</label>
+            <input type="text" id="addDate" required placeholder="เช่น 15 ต.ค. 69" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-display font-semibold text-slate-700 mb-1">หน่วยงานที่ขอสนับสนุน *</label>
+          <input type="text" id="addAgency" required placeholder="ชื่อหน่วยงานภายนอก" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-display font-semibold text-slate-700 mb-1">โครงการ / หลักสูตร *</label>
+          <input type="text" id="addProject" required placeholder="ชื่อโครงการหรือหลักสูตร" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-display font-semibold text-slate-700 mb-1">หัวข้อเรื่องที่บรรยาย *</label>
+          <input type="text" id="addTopic" required placeholder="หัวข้อวิชา" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-display font-semibold text-slate-700 mb-1">ประเภทวิชา *</label>
+            <select id="addCat" required class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+              <option value="CA">CA (พัสดุ)</option>
+              <option value="FA">FA (การเงินและบัญชี)</option>
+              <option value="FC">FC (วินัยการเงินการคลังฯ)</option>
+              <option value="PA">PA (ดำเนินงาน)</option>
+              <option value="FA, CA">FA, CA (การเงินและพัสดุ)</option>
+              <option value="Other">Other (อื่นๆ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-display font-semibold text-slate-700 mb-1">จำนวนชั่วโมง *</label>
+            <input type="number" step="0.5" min="0.5" id="addHours" value="3" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-display font-semibold text-slate-700 mb-1">ชื่อวิทยากร (หากมีหลายคน คั่นด้วยเครื่องหมาย ; ) *</label>
+          <input type="text" id="addSpeakers" required placeholder="เช่น นายสุทธิพงษ์ บุญนิธิ; นางลดาวัลย์ โชติมานนท์" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-display font-semibold text-slate-700 mb-1">จำนวนผู้บริหาร (คน)</label>
+            <input type="number" min="0" id="addExec" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-display font-semibold text-slate-700 mb-1">จำนวนผู้ปฏิบัติงาน (คน)</label>
+            <input type="number" min="0" id="addStaff" value="50" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 text-xs font-display text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-4 py-2 text-xs font-display font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm cursor-pointer">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ชุดข้อมูลหลักปีงบประมาณ พ.ศ. 2569 ครบทั้ง 4 ไตรมาส (165 ครั้ง | 20,894 คน | 641.0 ชม.)
+    const EMBEDDED_MASTER_DATA = [{"id": "Q1-01", "q": 1, "seq": 1, "project": "การตรวจสอบการปฏิบัติงานของหน่วยงานในสังกัดสำนักงานตำรวจแห่งชาติ", "topic": "กรณีศึกษาและข้อตรวจพบที่เกิดขึ้นในการบริหารพัสดุและการจัดซื้อจัดจ้าง", "cat": "CA", "agency": "สำนักงานตรวจสอบภายใน สำนักงานตำรวจแห่งชาติ", "speakers": ["นายไพสิฐ สุดจิตต์", "นางสาวลลิดา มโนสรรค์", "นายกวีราษฎร์ ขัตติยะ"], "speakerMeta": [{"n": "นายไพสิฐ สุดจิตต์", "p": "ผตผ.19", "u": "สตผ.19"}, {"n": "นางสาวลลิดา มโนสรรค์", "p": "ผอก.", "u": "สตผ.19"}, {"n": "นายกวีราษฎร์ ขัตติยะ", "p": "นตง.ชพ.", "u": "สตผ.19"}], "date": "14 ต.ค. 68", "hours": 3.0, "exec": 0, "staff": 42, "other": 0, "attendees": 42, "note": ""}, {"id": "Q1-02", "q": 1, "seq": 2, "project": "การประชุมเชิงปฏิบัติการ เรื่อง การพัฒนาศักยภาพบุคลากรด้านการเงิน บัญชี และพัสดุของกรมอนามัย", "topic": "ฝึกปฏิบัติการจัดทำข้อมูลประกอบยอดคงเหลือตามงบทดลอง", "cat": "FA", "agency": "กรมอนามัย", "speakers": ["นางสาวคัชลียา ภูจอมทอง", "นางสาวเจริญรัตน์ ชุ่มแก้ว"], "speakerMeta": [{"n": "นางสาวคัชลียา ภูจอมทอง", "p": "ผอก.", "u": "สตผ. 8"}, {"n": "นางสาวเจริญรัตน์ ชุ่มแก้ว", "p": "นตง.ชก.", "u": "สตผ. 8"}], "date": "14 ต.ค. 68", "hours": 3.0, "exec": 0, "staff": 30, "other": 0, "attendees": 30, "note": ""}, {"id": "Q1-03", "q": 1, "seq": 3, "project": "การจัดฝึกอบรมหลักสูตร การจัดซื้อการจัดซื้อจัดจ้างและการบริหารงานพัสดุ", "topic": "กรณีศึกษาที่เกี่ยวกับการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ", "cat": "CA", "agency": "กระทรวงพาณิชย์", "speakers": ["นางสาวจิระวรรณ รักสงค์"], "speakerMeta": [{"n": "นางสาวจิระวรรณ รักสงค์", "p": "ผอก.", "u": "สตผ. 18"}], "date": "22 ต.ค. 68", "hours": 3.0, "exec": 0, "staff": 84, "other": 0, "attendees": 84, "note": ""}, {"id": "Q1-04", "q": 1, "seq": 4, "project": "การอบรมเกี่ยวกับการตรวจสอบภายใน ประจำปีงบประมาณ พ.ศ. 2569 สำหรับผู้ตรวจสอบภายใน", "topic": "แนวทางการตรวจสอบการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ", "cat": "CA", "agency": "สำนักงานตรวจสอบภายในทหารเรือ", "speakers": ["นางสาวสุชิรา ไร่สูงเนิน", "นายคณิน พินิจอุปพันธ์"], "speakerMeta": [{"n": "นางสาวสุชิรา ไร่สูงเนิน", "p": "ผอก.", "u": "สตผ. 2"}, {"n": "นายคณิน พินิจอุปพันธ์", "p": "วศก.ปก.", "u": "สตผ. 2"}], "date": "28 ต.ค. 68", "hours": 3.0, "exec": 0, "staff": 60, "other": 0, "attendees": 60, "note": ""}, {"id": "Q1-05", "q": 1, "seq": 5, "project": "โครงการฝึกอบรมหลักสูตร รองนายกเทศมนตรี รุ่นที่ 2", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "30 ต.ค. 68", "hours": 3.0, "exec": 0, "staff": 74, "other": 0, "attendees": 74, "note": ""}, {"id": "Q1-06", "q": 1, "seq": 6, "project": "การเสริมสร้างสมรรถนะด้านการบริหารการเงินการคลังภาครัฐ สำหรับผู้อำนวยการกองคลัง", "topic": "งานตรวจสอบจากสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "กรมบัญชีกลาง", "speakers": ["นางลดาวัลย์ โชติมานนท์"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ผตผ.3", "u": "สตผ.3"}], "date": "3 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q1-07", "q": 1, "seq": 7, "project": "โครงการสัมมนา เรื่อง การดำเนินงานกองทุนพัฒนาฝีมือแรงงาน ประจำปีงบประมาณ พ.ศ. 2569", "topic": "ข้อสังเกตจากการตรวจสอบของสำนักงานการตรวจเงินแผ่นดิน กรณีการใช้เงินกองทุนพัฒนาฝีมือแรงงาน", "cat": "FA", "agency": "กรมพัฒนาฝีมือแรงงาน", "speakers": ["นางสาวสุมาลี ทองเรือง"], "speakerMeta": [{"n": "นางสาวสุมาลี ทองเรือง", "p": "ผอก.", "u": "สตผ.17"}], "date": "4 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 72, "other": 0, "attendees": 72, "note": ""}, {"id": "Q1-08", "q": 1, "seq": 8, "project": "การสัมมนาตามภารกิจ เรื่อง การอบรมทางวิชาการด้านการตรวจสอบภายใน", "topic": "1. เทคนิคการตรวจสอบงานก่อสร้างอาคาร 2. การตรวจสอบการดำเนินงาน 3. แนวทางการตรวจสอบของ สตง.", "cat": "CA, PA, FA", "agency": "สำนักงานตรวจสอบภายในทหาร กองบัญชาการกองทัพไทย", "speakers": ["นางสาวสุชิรา ไร่สูงเนิน", "นางสาวระพีพรรณ ชูสิทธิ์"], "speakerMeta": [{"n": "นางสาวสุชิรา ไร่สูงเนิน", "p": "ผอก.", "u": "สตผ.2"}, {"n": "นางสาวระพีพรรณ ชูสิทธิ์", "p": "ผอก.", "u": "สตส.2"}], "date": "4 พ.ย 68 / 5 พ.ย 68 / 6 พ.ย 68", "hours": 9.0, "exec": 0, "staff": 135, "other": 0, "attendees": 135, "note": ""}, {"id": "Q1-09", "q": 1, "seq": 9, "project": "การบรรยายเกี่ยวกับประกาศคณะกรรมการตรวจเงินแผ่นดิน", "topic": "ประกาศคณะกรรมการตรวจเงินแผ่นดิน เรื่อง การเปิดเผยการใช้จ่ายเงิน หรือทรัพย์สินของหน่วยงานของรัฐให้สื่อมวลชนเพื่อประโยชน์ในการโฆษณา หรือประชาสัมพันธ์ พ.ศ. ๒๕๖๒ และแนวปฏิบัติที่ถูกต้อง", "cat": "Other", "agency": "บริษัท ปตท. จำกัด (มหาชน)", "speakers": ["นางสาววลัยภรณ์ บุญรอด", "นายนิติธรรม ธรรมประชา", "นางสาวกนกวรรณ คล้ายมณี"], "speakerMeta": [{"n": "นางสาววลัยภรณ์ บุญรอด", "p": "ผกม.", "u": "ผกม."}, {"n": "นายนิติธรรม ธรรมประชา", "p": "นตก.ชก.", "u": "สกม."}, {"n": "นางสาวกนกวรรณ คล้ายมณี", "p": "นตก.ชก.", "u": "สกม."}], "date": "6 พ.ย 68", "hours": 2.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q1-10", "q": 1, "seq": 10, "project": "โครงการฝึกอบรมหลักสูตร การบริหารจัดการผังเมืองและโครงสร้างพื้นฐาน ขององค์กรปกครองส่วนท้องถิ่น", "topic": "ประเด็นข้อทักท้วงโครงการด้านโครงสร้างพื้นฐานจากหน่วยตรวจสอบ และแนวทางการแก้ไขปัญหาที่เหมาะสม", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "6 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 70, "other": 0, "attendees": 70, "note": ""}, {"id": "Q1-11", "q": 1, "seq": 11, "project": "การประชุมสัมมนาด้านการตรวจสอบภายใน", "topic": "การตรวจสอบการดำเนินงาน ความเสี่ยง และการควบคุมด้านการดำเนินงาน", "cat": "PA", "agency": "กองทัพอากาศ", "speakers": ["นางสาวบุญนุช ขันธรูจี", "นางสาวระพีพรรณ ชูสิทธิ์"], "speakerMeta": [{"n": "นางสาวบุญนุช ขันธรูจี", "p": "ผตส.2", "u": "สตส.2"}, {"n": "นางสาวระพีพรรณ ชูสิทธิ์", "p": "ผอก.", "u": "สตส.2"}], "date": "6 พ.ย 68", "hours": 6.0, "exec": 0, "staff": 98, "other": 0, "attendees": 98, "note": ""}, {"id": "Q1-12", "q": 1, "seq": 12, "project": "โครงการเสริมสร้างทักษะการปฏิบัติงานด้านการเงิน การคลัง และพัสดุสู่ความเป็นเลิศ และการจัดทำรายงานการเงิน", "topic": "แนวทางดำเนินงานและข้อควรระวังในการจัดซื้อจัดจ้างให้ถูกต้องตามระเบียบ ที่เกี่ยวข้อง", "cat": "CA", "agency": "กรมกิจการผู้สูงอายุ", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "10 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 60, "other": 0, "attendees": 60, "note": ""}, {"id": "Q1-13", "q": 1, "seq": 13, "project": "การเสริมสร้างสมรรถนะด้านการบริหารการเงินการคลังภาครัฐ สำหรับผู้ปฏิบัติงาน", "topic": "งานตรวจสอบจากสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "กรมบัญชีกลาง", "speakers": ["นางลดาวัลย์ โชติมานนท์"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ผตผ.3", "u": "สตผ.3"}], "date": "11 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q1-14", "q": 1, "seq": 14, "project": "โครงการฝึกอบรมความรู้และทักษะที่จำเป็นสำหรับผู้ตรวจสอบภายใน", "topic": "การตรวจสอบประเมินประสิทธิภาพโครงการขนาดใหญ่ (ด้านการจัดซื้อจัดจ้าง)", "cat": "CA", "agency": "สำนักงานตรวจสอบภายใน สำนักปลัดกรุงเทพมหานคร", "speakers": ["นายบัญชา ตรีศิลสัตย์", "นายโสภณ พิมพ์ปราโมทย์", "นายธีรนันท์ บิญรัตน์"], "speakerMeta": [{"n": "นายบัญชา ตรีศิลสัตย์", "p": "ชตง.", "u": "สตง."}, {"n": "นายโสภณ พิมพ์ปราโมทย์", "p": "ผตญ.", "u": "สตญ."}, {"n": "นายธีรนันท์ บิญรัตน์", "p": "ผอก.", "u": "สตญ."}], "date": "11 พ.ย 68", "hours": 6.0, "exec": 0, "staff": 46, "other": 0, "attendees": 46, "note": ""}, {"id": "Q1-15", "q": 1, "seq": 15, "project": "โครงการเสริมสร้างทักษะการปฏิบัติงานด้านการเงิน การคลัง และพัสดุสู่ความเป็นเลิศ และการจัดทำรายงานการเงิน", "topic": "การจัดทำรายงานการเงิน การรายงานการตรวจสอบพัสดุประจำปี", "cat": "FA", "agency": "กรมกิจการผู้สูงอายุ", "speakers": ["นายปิยะ พรหมศักดิ์", "นางสาวชาลินี ปิ่นแก้ว"], "speakerMeta": [{"n": "นายปิยะ พรหมศักดิ์", "p": "นตง.ชก.", "u": "สตผ.16"}, {"n": "นางสาวชาลินี ปิ่นแก้ว", "p": "นตง.ชก.", "u": "สตผ.16"}], "date": "12 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 60, "other": 0, "attendees": 60, "note": ""}, {"id": "Q1-16", "q": 1, "seq": 16, "project": "กิจกรรมการถวายความรู้แด่พระสงฆ์และไวยาวัจกร", "topic": "การจัดทำบัญชี รายรับ-รายจ่ายของวัด การจัดการเงินบริจาคของวัด และการเปิดบัญชี การเปลี่ยนแปลงแก้ไขเปิดบัญชีเงินฝากธนาคารของวัด", "cat": "FA", "agency": "สำนักงานพระพุทธศาสนา จังหวัดสมุทรสาคร", "speakers": ["นางสาวกิดาการ แสงวิทยานุกูล", "นางสาวราตรี โนกุลชร", "นางปิยปภัสร์ จันทร์เอี่ยม", "นางสาวพัชระ กาละกาญจน์", "นายภูดิศ ด้วงศาลเจ้า"], "speakerMeta": [{"n": "นางสาวกิดาการ แสงวิทยานุกูล", "p": "รตง.", "u": "สตง."}, {"n": "นางสาวราตรี โนกุลชร", "p": "นตง.ชพ.", "u": "สนว."}, {"n": "นางปิยปภัสร์ จันทร์เอี่ยม", "p": "นตง.ชพ.", "u": "สนว."}, {"n": "นางสาวพัชระ กาละกาญจน์", "p": "นตง.ชพ.", "u": "สตผ. 12"}, {"n": "นายภูดิศ ด้วงศาลเจ้า", "p": "นตง.ชพ.", "u": "สตผ. 2"}], "date": "14 พ.ย 68", "hours": 2.5, "exec": 0, "staff": 383, "other": 0, "attendees": 383, "note": ""}, {"id": "Q1-17", "q": 1, "seq": 17, "project": "การอบรมเพิ่มทักษะการปฏิบัติงานผู้ตรวจสอบภายในประจำหน่วยงานและ หัวหน้ากลุ่มอำนวยการ", "topic": "แนวทางการตรวจสอบการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ", "cat": "CA", "agency": "กรมอนามัย", "speakers": ["นายบัญชา ตรีศิลสัตย์"], "speakerMeta": [{"n": "นายบัญชา ตรีศิลสัตย์", "p": "ชตง.", "u": "สตง."}], "date": "18 พ.ย 68", "hours": 6.0, "exec": 0, "staff": 144, "other": 0, "attendees": 144, "note": ""}, {"id": "Q1-18", "q": 1, "seq": 18, "project": "โครงการส่งเสริมความรู้ด้านการงบประมาณ", "topic": "ความเข้าใจเกี่ยวกับค่า K ในงานก่อสร้าง", "cat": "CA", "agency": "สำนักงาน ป.ป.ช.", "speakers": ["นายโสภณ พิมพ์ปราโมทย์", "นายวิชาญ จินดารัตน์"], "speakerMeta": [{"n": "นายโสภณ พิมพ์ปราโมทย์", "p": "ผตญ.", "u": "สตญ."}, {"n": "นายวิชาญ จินดารัตน์", "p": "นตง.ชพ.", "u": "สตญ."}], "date": "20 พ.ย 68", "hours": 4.0, "exec": 0, "staff": 275, "other": 0, "attendees": 275, "note": ""}, {"id": "Q1-19", "q": 1, "seq": 19, "project": "การฝึกอบรมและศึกษาดูงานหลักสูตร Effective Anti-Corruption Policy, Strategy and Practice", "topic": "ภารกิจและอำนาจหน้าที่ของสำนักฯ กลุยุทธ์ในการสอบสวนคดีการเงิน การฟอกเงิน การบัญชีนิติวิทยา การตรวจสอบบัญชีและทรัพย์สินผิดกฎหมาย", "cat": "FA", "agency": "สถาบันเทคโนโลยีแห่งเอเชีย", "speakers": ["นายสุทธิ สุนทรานุรักษ์"], "speakerMeta": [{"n": "นายสุทธิ สุนทรานุรักษ์", "p": "ผต. (ภาค 1)", "u": "สตภ. 1"}], "date": "23 พ.ย 68", "hours": 5.5, "exec": 0, "staff": 20, "other": 0, "attendees": 20, "note": ""}, {"id": "Q1-20", "q": 1, "seq": 20, "project": "โครงการฝึกอบรมหลักสูตร นักบริหารระดับกลาง (นบก.)", "topic": "การตรวจเงินแผ่นดินและวินัยการคลังของรัฐ", "cat": "FA", "agency": "มูลนิธิสถาบันวิจัยนโยบาย เศรษฐกิจการคลัง", "speakers": ["นางลดาวัลย์ โชติมานนท์", "นายนาถพล ลอยลิบ"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}, {"n": "นายนาถพล ลอยลิบ", "p": "นตง.ชก.", "u": "สตผ.3"}], "date": "25 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 60, "other": 0, "attendees": 60, "note": ""}, {"id": "Q1-21", "q": 1, "seq": 21, "project": "การอบรมการปฐมนิเทศนายทหารชั้นนายพลของกองทัพไทย รุ่นที่ ๕๐", "topic": "ระบบและกลไกการตรวจเงินแผ่นดิน เพื่อการบริหารงบประมาณ", "cat": "FA", "agency": "สถาบันวิชาการป้องกันประเทศ", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "26 พ.ย 68", "hours": 2.0, "exec": 0, "staff": 391, "other": 0, "attendees": 391, "note": ""}, {"id": "Q1-22", "q": 1, "seq": 22, "project": "การสัมมนาตามภารกิจ เรื่อง การอบรมทางวิชาการด้านการตรวจสอบภายใน", "topic": "การตรวจสอบด้านพัสดุของสำนักงานการตรวจเงินแผ่นดิน", "cat": "N/A", "agency": "สำนักงานตรวจสอบภายในทหาร กองบัญชาการกองทัพไทย", "speakers": ["นางสาวสุชิรา ไร่สูงเนิน"], "speakerMeta": [{"n": "นางสาวสุชิรา ไร่สูงเนิน", "p": "ผอก.", "u": "สตผ.2"}], "date": "26 พ.ย 68", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q1-23", "q": 1, "seq": 23, "project": "โครงการฝึกอบรมหลักสูตร การพิ่มประสิทธิภาพการปฏิบัติงานด้านการเงินและบัญชี", "topic": "การตรวจสอบบัญชีเพื่อจัดทำรายงานการเงินประจำปี", "cat": "FA", "agency": "กรมสรรพสามิต", "speakers": ["นางสาวนันทิวา กรดศรีไหม", "นางสาวจิระวดี กฤตานุสาร", "นางสาวนิโลบล จันทร์ทอง"], "speakerMeta": [{"n": "นางสาวนันทิวา กรดศรีไหม", "p": "ผตผ. 5", "u": "สตผ. 5"}, {"n": "นางสาวจิระวดี กฤตานุสาร", "p": "ผอก.", "u": "สตผ. 5"}, {"n": "นางสาวนิโลบล จันทร์ทอง", "p": "นตง.ชก.", "u": "สตผ. 5"}], "date": "1 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 78, "other": 0, "attendees": 78, "note": ""}, {"id": "Q1-24", "q": 1, "seq": 24, "project": "โครงการฝึกอบรมหลักสูตร Sustainable Financial Management & Reporting for Effective Governance", "topic": "Deep dive into various components of internal/external controls", "cat": "FA", "agency": "สำนักยูนุสเช็นเตอร์ สถาบันเทคโนโลยีแห่งเอเชีย", "speakers": ["นางสาวปิยรัตน์ ตั้งกาญจนภาสน์", "นางวรรณวรางค์ ทิพย์มณี"], "speakerMeta": [{"n": "นางสาวปิยรัตน์ ตั้งกาญจนภาสน์", "p": "ผตผ. 21", "u": "สตผ. 21"}, {"n": "นางวรรณวรางค์ ทิพย์มณี", "p": "ผอก.", "u": "สตป."}], "date": "1 ธ.ค. 68", "hours": 2.0, "exec": 0, "staff": 9, "other": 0, "attendees": 9, "note": ""}, {"id": "Q1-25", "q": 1, "seq": 25, "project": "โครงการฝึกอบรมหลักสูตร รองนายกเทศมนตรี รุ่นที่ 3", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "12 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 65, "other": 0, "attendees": 65, "note": ""}, {"id": "Q1-26", "q": 1, "seq": 26, "project": "โครงการฝึกอบรมหลักสูตร เทคนิคการตรวจสอบ ควบคุมคุณภาพด้านการเงินและ การปฏิบัติงานเกี่ยวกับการบริหารสัญญาและการพัสดุ", "topic": "ข้อบกพร่องในการบริหารสัญญาและควบคุมงาน", "cat": "CA", "agency": "กรมทรัพยากรน้ำบาดาล", "speakers": ["นายนิรัช คำสนิท", "นายพงศธร ชัยเสน"], "speakerMeta": [{"n": "นายนิรัช คำสนิท", "p": "วศก.ชก.", "u": "สตผ. 12"}, {"n": "นายพงศธร ชัยเสน", "p": "นตง.ชก.", "u": "สตผ. 12"}], "date": "16 ธ.ค. 68", "hours": 2.5, "exec": 0, "staff": 80, "other": 0, "attendees": 80, "note": ""}, {"id": "Q1-27", "q": 1, "seq": 27, "project": "โครงการฝึกอบรมหลักสูตร การบริหารการเงินการบัญชีภาครัฐ", "topic": "กรณีศึกษาในการปฏิบัติงานเกี่ยวกับการเงินและการบัญชีของหน่วยงานภาครัฐ", "cat": "FA", "agency": "กระทรวงพาณิชย์", "speakers": ["นางสาวจิระวรรณ รักสงค์", "นางสาวภัทรานิษฐ์ สระทองทา"], "speakerMeta": [{"n": "นางสาวจิระวรรณ รักสงค์", "p": "ผอก.", "u": "สตผ.18"}, {"n": "นางสาวภัทรานิษฐ์ สระทองทา", "p": "นตง.ชพ.", "u": "นตง.ชพ."}], "date": "18 ธ.ค. 68", "hours": 1.5, "exec": 0, "staff": 158, "other": 0, "attendees": 158, "note": ""}, {"id": "Q1-28", "q": 1, "seq": 28, "project": "การจัดฝึกอบรมหลักสูตร การเพิ่มประสิทธิภาพการปฏิบัติงานตรวจสอบภายใน", "topic": "แนวทางและเทคนิคการตรวจสอบการดำเนินงานโครงการ (ผลสัมฤทธิ์โครงการ)", "cat": "PA", "agency": "กระทรวงเกษตรและสหกรณ์", "speakers": ["นางสาวอัญชลีกร ประวารณา"], "speakerMeta": [{"n": "นางสาวอัญชลีกร ประวารณา", "p": "ผอก.", "u": "สตส. 3"}], "date": "18 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 90, "other": 0, "attendees": 90, "note": ""}, {"id": "Q1-29", "q": 1, "seq": 29, "project": "โครงการการตรวจสอบสำนักงานการตรวจเงินแผ่นดิน", "topic": "ระเบียบ คตง. ว่าด้วยการเบิกเงิน การรับเงิน การจ่ายเงิน และการเก็บรักษาเงิน ของ สตง. พ.ศ. ๒๕๖๗ ระเบียบเกี่ยวกับค่าใช้จ่ายในการเดินทางไปราชการ และการใช้รถราชการของ สตง.", "cat": "FA", "agency": "กรมบัญชีกลาง", "speakers": ["นางลดาวัลย์ โชติมานนท์", "นายนาถพล ลอยลิบ"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}, {"n": "นายนาถพล ลอยลิบ", "p": "นตง.ชก.", "u": "สตผ. 3"}], "date": "17 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 150, "other": 0, "attendees": 150, "note": ""}, {"id": "Q1-30", "q": 1, "seq": 30, "project": "โครงการการตรวจสอบสำนักงานการตรวจเงินแผ่นดิน", "topic": "การใช้งานระบบสำนักงานอิเล็กทรอนิกส์ (e-Office) ของ สตง.", "cat": "Other", "agency": "กรมบัญชีกลาง", "speakers": ["นางสาวปวริศา ธีระกุล", "นางสาววิภาวรรณ วัฒนาเกียรติพงศ์", "นายธนกฤต ภัควีรภัทร"], "speakerMeta": [{"n": "นางสาวปวริศา ธีระกุล", "p": "นงบ.ชพ.", "u": "สงค."}, {"n": "นางสาววิภาวรรณ วัฒนาเกียรติพงศ์", "p": "นงบ.ชก.", "u": "สงค."}, {"n": "นายธนกฤต ภัควีรภัทร", "p": "นงบ.ชก.", "u": "สงค."}], "date": "19 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 150, "other": 0, "attendees": 150, "note": ""}, {"id": "Q1-31", "q": 1, "seq": 31, "project": "กำหนดการจัดโครงการฝึกอบรมหลักสูตร การพัฒนาทักษะและ เพิ่มประสิทธิภาพการปฏิบัติงานด้านการเงินการคลังและพัสดุ", "topic": "การเสริมสร้างวินัยการเงินการคลังตามแนวทางของ สตง.", "cat": "FA", "agency": "กรมธนารักษ์", "speakers": ["นางทิพากร นิรันรัตน์", "นางสาวศิรีลักษณ์ วันใส"], "speakerMeta": [{"n": "นางทิพากร นิรันรัตน์", "p": "นตง.ชพ.", "u": "สตผ. 5"}, {"n": "นางสาวศิรีลักษณ์ วันใส", "p": "นตง.ชก.", "u": "สตผ. 5"}], "date": "22 ธ.ค. 68", "hours": 1.5, "exec": 0, "staff": 260, "other": 0, "attendees": 260, "note": ""}, {"id": "Q1-32", "q": 1, "seq": 32, "project": "การฝึกอบรมหลักสูตร ชั้นนายพัน รุ่นที่ 57", "topic": "การจัดซื้อและการจ้าง", "cat": "CA", "agency": "โรงเรียนทหารพลาธิการ", "speakers": ["นายกิตติศักดิ์ พูนสวัสดิ์", "นายพิมสอน กุตเสนา"], "speakerMeta": [{"n": "นายกิตติศักดิ์ พูนสวัสดิ์", "p": "นตง.ชก.", "u": "สตผ.2"}, {"n": "นายพิมสอน กุตเสนา", "p": "ผอก.", "u": "สตผ.1"}], "date": "22 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 50, "other": 0, "attendees": 50, "note": ""}, {"id": "Q1-33", "q": 1, "seq": 33, "project": "โครงการฝึกอบรมหลักสูตร “พัฒนาทักษะการปฏิบัติงานตามแนวทางภาครัฐและ กฎหมายที่เกี่ยวข้อง”", "topic": "วิธีการตรวจสอบของสำนักงานการตรวจเงินแผ่นดิน กรณีที่มีรายงานการตรวจสอบ ที่พบข้อบกพร่อง/ข้อสังเกต/ข้อตรวจพบและข้อเสนอแนะ", "cat": "FA", "agency": "กรมการแพทย์แผนไทย และการแพทย์ทางเลือก", "speakers": ["นางสาววัชรี อัศวสิทธิกิจ", "นางสาวทิพวรรณ อำนวยพร", "นายเสกสรรค์ จันทร์ศุภฤกษ์", "นายปิติพนธ์ แสวงดี"], "speakerMeta": [{"n": "นางสาววัชรี อัศวสิทธิกิจ", "p": "ผอก.", "u": "สตผ.9"}, {"n": "นางสาวทิพวรรณ อำนวยพร", "p": "นตง.ชก.", "u": "สตผ.9"}, {"n": "นายเสกสรรค์ จันทร์ศุภฤกษ์", "p": "นตง.ชก.", "u": "สตผ.9"}, {"n": "นายปิติพนธ์ แสวงดี", "p": "วศก.ชก.", "u": "สตผ.9"}], "date": "23 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 200, "other": 0, "attendees": 200, "note": ""}, {"id": "Q1-34", "q": 1, "seq": 34, "project": "โครงการการตรวจสอบสำนักงานการตรวจเงินแผ่นดิน", "topic": "การตรวจสอบการจัดซื้อจัดจ้างและบริหารพัสดุ - การตรวจสอบโครงการก่อสร้าง และกรณีศึกษา", "cat": "CA", "agency": "กรมบัญชีกลาง", "speakers": ["นายวิชาญ จินดารัตน์"], "speakerMeta": [{"n": "นายวิชาญ จินดารัตน์", "p": "นตง.ชพ.", "u": "สตญ."}], "date": "24 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 150, "other": 0, "attendees": 150, "note": ""}, {"id": "Q1-35", "q": 1, "seq": 35, "project": "โครงการฝึกอบรมหลักสูตร การเสริมสร้างสมรรถนะด้านการเงินการคลังภาครัฐ สำหรับหัวหน้างาน", "topic": "การตรวจสอบของสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "กรมบัญชีกลาง", "speakers": ["นางลดาวัลย์ โชติมานนท์"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}], "date": "25 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 84, "other": 0, "attendees": 84, "note": ""}, {"id": "Q1-36", "q": 1, "seq": 36, "project": "การสัมมนาทางวิชาการ เรื่อง ควาเสี่ยง ข้อตรวจพบ ข้อควรระวัง สำหรับ ผู้ปฏิบัติงานด้านพัสดุ", "topic": "การจัดซื้อจัดจ้างและการบริหารสัญญาที่ไม่เป็นไปตามแนวทางวิธีปฏิบัติตาม พ.ร.บ. การจัดซื้อจัดจ้างและข้อตรวจพบที่ควรระวัง", "cat": "CA", "agency": "สมาคมนักบริหารพัสดุแห่งประเทศไทย", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "27 ธ.ค. 68", "hours": 3.0, "exec": 0, "staff": 300, "other": 0, "attendees": 300, "note": ""}, {"id": "Q2-01", "q": 2, "seq": 1, "project": "การพัฒนาศักยภาพเครือข่ายภาคประชาชนเพื่อถอนหมุดพื้นที่เสี่ยงทุจริตทั่วประเทศ ภายใต้โครงการเสริมพลัง STRONG ประชาชนถอนหมุดพื้นที่เสี่ยง", "topic": "เทคนิคการเฝ้าระวังและตรวจสอบโครงการภาครัฐ", "cat": "CA", "agency": "สำนักงาน ป.ป.ช.", "speakers": ["นายบัญชา ตรีศิลสัตย์"], "speakerMeta": [{"n": "นายบัญชา ตรีศิลสัตย์", "p": "ชตง.", "u": "สตง."}], "date": "8 ม.ค. 69 / (รุ่นที่ 1) / 13 ม.ค. 69 / (รุ่นที่ 2)", "hours": 6.0, "exec": 0, "staff": 215, "other": 0, "attendees": 215, "note": ""}, {"id": "Q2-02", "q": 2, "seq": 2, "project": "โครงการขับเคลื่อนค่าคะแนนดัชนีการรับรู้การทุจริตของประเทศไทยสู่เป้าหมาย ยุทธศาสตร์ ประจำปีงบประมาณ พ.ศ. 2569", "topic": "แนวทางการป้องกันการทุจริตโดยวิธีการจัดซื้อจัดจ้างในการดำเนินโครงการขนาดใหญ่", "cat": "CA", "agency": "สำนักงาน ป.ป.ท.", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "12 ม.ค. 69", "hours": 2.0, "exec": 0, "staff": 302, "other": 0, "attendees": 302, "note": ""}, {"id": "Q2-03", "q": 2, "seq": 3, "project": "โครงการประชุมเชิงปฏิบัติการเสริมสร้างความรู้พัฒนาทักษะการปฏิบัติงานของ พนักงานกองทุนผู้สูงอายุ", "topic": "หลักเกณฑ์มาตรฐานเกี่ยวกับการตรวจเงินแผ่นดินตามกฎหมายที่เกี่ยวข้อง", "cat": "FA", "agency": "กรมกิจการผู้สูงอายุ", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "14 ม.ค. 69", "hours": 2.0, "exec": 0, "staff": 285, "other": 0, "attendees": 285, "note": ""}, {"id": "Q2-04", "q": 2, "seq": 4, "project": "โครงการฝึกอบรมหลักสูตร นักบริหารงานท้องถิ่นระดับสูง รุ่นที่ 8", "topic": "หลักกฎหมายที่สำคัญ ข้อสังเกต และข้อตรวจพบของสำนักงานการตรวจเงินแผ่นดิน ต่อการทำงานสำหรับนักบริหารงานท้องถิ่นระดับสูง", "cat": "CA", "agency": "คณะนิติศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "15 ม.ค. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-05", "q": 2, "seq": 5, "project": "การอบรมเชิงปฏิบัติการโครงการพัฒนาทักษะด้านการตรวจสอบภายใน สำนักงาน เขตพื้นที่การศึกษา", "topic": "ข้อสังเกตจากการตรวจสอบการปฏิบัติตามกฎหมายการจัดซื้อจัดจ้างและ การบริหารสัญญาของหน่วยงานในสังกัด", "cat": "CA", "agency": "สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน", "speakers": ["นางสาวอุไรวรรณ สังข์ทอง", "นายเสกสรรค์ จันทร์ศุภฤกษ์", "นายกิตณรงค์ บุญลา"], "speakerMeta": [{"n": "นางสาวอุไรวรรณ สังข์ทอง", "p": "ผอก.", "u": "สตผ. 9"}, {"n": "นายเสกสรรค์ จันทร์ศุภฤกษ์", "p": "นตง.ชก.", "u": "สตผ. 9"}, {"n": "นายกิตณรงค์ บุญลา", "p": "นตง.ชก.", "u": "สตผ. 9"}], "date": "15 ม.ค. 69 / (รุ่นที่ 1) / 22 ม.ค. 69 / (รุ่นที่ 2)", "hours": 6.0, "exec": 0, "staff": 513, "other": 0, "attendees": 513, "note": ""}, {"id": "Q2-06", "q": 2, "seq": 6, "project": "โครงการอบรมเชิงปฏิบัติการเกี่ยวกับการบริหารสัญญางานก่อสร้างภาครัฐ", "topic": "การบริหารสัญญาและการตรวจรับพัสดุในงานก่อสร้างตาม พ.ร.บ. การจัดซื้อจัดจ้าง และการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ และหนังสือเวียน ที่เกี่ยวข้องในงานก่อสร้าง", "cat": "CA", "agency": "กรมช่างโยธาทหารเรือ", "speakers": ["นายชัยนันท์ ธงธรรมรัตน์"], "speakerMeta": [{"n": "นายชัยนันท์ ธงธรรมรัตน์", "p": "ผตจ.ชัยภูมิ", "u": "สตจ.ชัยภูมิ"}], "date": "16 ม.ค. 69", "hours": 6.0, "exec": 0, "staff": 50, "other": 0, "attendees": 50, "note": ""}, {"id": "Q2-07", "q": 2, "seq": 7, "project": "โครงการพัฒนาศักยภาพบุคลากรผู้ตรวจสอบภายในสังกัดกระทรวงมหาดไทย", "topic": "เทคนิคและแนวทางการตรวจสอบการดำเนินงาน", "cat": "PA", "agency": "กระทรวงมหาดไทย", "speakers": ["นางสาวน้อมจิตร์ สังข์ด่านจาก"], "speakerMeta": [{"n": "นางสาวน้อมจิตร์ สังข์ด่านจาก", "p": "รตง.", "u": "สตง."}], "date": "22 ม.ค. 69", "hours": 3.0, "exec": 0, "staff": 100, "other": 0, "attendees": 100, "note": ""}, {"id": "Q2-08", "q": 2, "seq": 8, "project": "โครงการอบรมการควบคุมภายในและการบริหารจัดการความเสี่ยง", "topic": "การเสวนาหัวข้อ กรณีศึกษาเกี่ยวกับความเสี่ยงของหน่วยงานของรัฐและ การควบคุมภายใน", "cat": "Other", "agency": "กรมบัญชีกลาง", "speakers": ["นางสาวอุราศรี สุวนิช", "นายสาธิต บริพิศ"], "speakerMeta": [{"n": "นางสาวอุราศรี สุวนิช", "p": "ผตผ. 3", "u": "สตผ. 3"}, {"n": "นายสาธิต บริพิศ", "p": "นตง.ชพ.", "u": "สตผ. 3"}], "date": "22 ม.ค. 69", "hours": 3.0, "exec": 0, "staff": 110, "other": 0, "attendees": 110, "note": ""}, {"id": "Q2-09", "q": 2, "seq": 9, "project": "โครงการฝึกอบรมหลักสูตร ผู้บริหารองค์กรปกครองส่วนท้องถิ่น (นายกเทศมนตรี) รุ่นที่ 6", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "23 ม.ค. 69", "hours": 3.0, "exec": 0, "staff": 73, "other": 0, "attendees": 73, "note": ""}, {"id": "Q2-10", "q": 2, "seq": 10, "project": "โครงการพัฒนาศักยภาพผู้ตรวจสอบภายในของหน่วยงานในสังกัดกรมการแพทย์", "topic": "การตรวจสอบการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ", "cat": "CA", "agency": "กรมการแพทย์", "speakers": ["นายโสภณ พิมพ์ปราโมทย์", "นางสาวชลิดา รังษีกุล"], "speakerMeta": [{"n": "นายโสภณ พิมพ์ปราโมทย์", "p": "ผตญ.", "u": "สตญ."}, {"n": "นางสาวชลิดา รังษีกุล", "p": "วศก.ชก.", "u": "สตญ."}], "date": "23 ม.ค. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-11", "q": 2, "seq": 11, "project": "ประกาศนียบัตรชั้นสูงการบริหารงานพัฒนาท้องถิ่นที่ยั่งยืน รุ่นที่ 7", "topic": "สตง. กับการกำกับดูแลการบริหารงานท้องถิ่นอย่างมีประสิทธิภาพ", "cat": "FA", "agency": "สถาบันพระปกเกล้า", "speakers": ["นายมณเฑียร เจริญผล"], "speakerMeta": [{"n": "นายมณเฑียร เจริญผล", "p": "ผตง.", "u": "สตง."}], "date": "24 ม.ค. 69", "hours": 3.0, "exec": 94, "staff": 0, "other": 0, "attendees": 94, "note": ""}, {"id": "Q2-12", "q": 2, "seq": 12, "project": "โครงการฝึกอบรมหลักสูตร การเสริมสร้างสมรรถนะด้านการเงินการคลังภาครัฐ ครั้งที่ 3", "topic": "หลักเกณฑ์สำคัญของการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ และข้อสังเกต ข้อบกพร่อง และพฤติการณ์ที่ สตง. มักตรวจพบ", "cat": "CA", "agency": "สำนักงานคณะกรรมการนโยบายที่ดินแห่งชาติ", "speakers": ["นายพิมสอน กุตเสนา", "นายวรพนธ์ โยธินภาววิรัชต์"], "speakerMeta": [{"n": "นายพิมสอน กุตเสนา", "p": "ผอก.", "u": "สตผ. 1"}, {"n": "นายวรพนธ์ โยธินภาววิรัชต์", "p": "นตง.ชก.", "u": "สตผ. 1"}], "date": "30 ม.ค. 69", "hours": 3.5, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-13", "q": 2, "seq": 13, "project": "การประชุมขับเคลื่อนการบริหารการจัดการศึกษาในภูมิภาค", "topic": "มาตรฐานการตรวจสอบการปฏิบัติตามกฎหมายด้านการเบิกจ่ายงบประมาณ", "cat": "FA", "agency": "สำนักงานปลัดกระทรวงศึกษาธิการ", "speakers": ["นางสาวชุติมา วัฒนาเมธี", "นายปิติพนธ์ แสวงดี", "นายเสกสรรค์ จันทร์ศุภฤกษ์"], "speakerMeta": [{"n": "นางสาวชุติมา วัฒนาเมธี", "p": "ผตผ. 9", "u": "สตผ. 9"}, {"n": "นายปิติพนธ์ แสวงดี", "p": "วศก.ชพ.", "u": "สตผ. 9"}, {"n": "นายเสกสรรค์ จันทร์ศุภฤกษ์", "p": "นตง.ชก.", "u": "สตผ. 9"}], "date": "2 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-14", "q": 2, "seq": 14, "project": "โครงการฝึกอบรมหลักสูตร นักวิชาการตรวจสอบภายใน รุ่นที่ 27", "topic": "การตรวจสอบและข้อสังเกตของสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "3 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 65, "other": 0, "attendees": 65, "note": ""}, {"id": "Q2-15", "q": 2, "seq": 15, "project": "การฝึกอบรมหลักสูตร การป้องกันราชอาณาจักร สำหรับผู้บริหารแห่งอนาคต (วปอ.บอ.) รุ่นที่ 3", "topic": "อาจารย์ประสานงานประจำกลุ่มของนักศึกษาในหลักสูตร วปอ.บอ. รุ่นที่ ๓", "cat": "Other", "agency": "วิทยาลัยป้องกันราชอาณาจักร", "speakers": ["นางสาวดวงฤทัย บริสุทธิ์"], "speakerMeta": [{"n": "นางสาวดวงฤทัย บริสุทธิ์", "p": "ผอก.", "u": "สตผ. 21"}], "date": "6 ก.พ. 69", "hours": 6.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-16", "q": 2, "seq": 16, "project": "โครงการฝึกอบรมหลักสูตร อำนวยการท้องถิ่นระดับกลาง รุ่นที่ 23", "topic": "ข้อสังเกตและข้อตรวจพบของสำนักงานการตรวจเงินแผ่นดิน", "cat": "N/A", "agency": "มหาวิทยาลัยราชภัฏสวนสุนันทา", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "9 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 60, "other": 0, "attendees": 60, "note": ""}, {"id": "Q2-17", "q": 2, "seq": 17, "project": "การประชุมเชิงปฏิบัติการเพื่อส่งเสริมองค์ความรู้ในการเฝ้าระวังตรวจสอบ และรายงานกลับอย่างรวดเร็ว (การเฝ้าระวังตรวจสอบโครงการขุดลอกแหล่งน้ำ)", "topic": "1. การอภิปรายเกี่ยวกับวิธีการตรวจสอบกระบวนการจัดซื้อจัดจ้างในโครงการขุดลอก แหล่งน้ำและข้อสังเกต/ข้อค้นพบของสำนักงานการตรวจเงินแผ่นดิน 2. การฝึกปฏิบัติเกี่ยวกับขั้นตอนการตรวจสอบโครงการขุดลอกแหล่งน้ำ", "cat": "CA", "agency": "สำนักงาน ป.ป.ช.", "speakers": ["นายบัญชา ตรีศิลสัตย์", "นายโสภณ พิมพ์ปราโมทย์", "นายวิชาญ จินดารัตน์", "นางสาวชลิดา รังษีกุล"], "speakerMeta": [{"n": "นายบัญชา ตรีศิลสัตย์", "p": "ชตง.", "u": "สตง."}, {"n": "นายโสภณ พิมพ์ปราโมทย์", "p": "ผตญ.", "u": "สตญ."}, {"n": "นายวิชาญ จินดารัตน์", "p": "นตง.ชพ.", "u": "สตญ."}, {"n": "นางสาวชลิดา รังษีกุล", "p": "วศก.ชก.", "u": "สตญ."}], "date": "10 ก.พ. 69", "hours": 6.5, "exec": 0, "staff": 150, "other": 0, "attendees": 150, "note": ""}, {"id": "Q2-18", "q": 2, "seq": 18, "project": "โครงการสัมมนา เรื่อง “รัฐโปร่งใส สังคมปลอดภัย : ถอดบทเรียนช่องว่างที่ทุนสีเทา”", "topic": "รัฐโปร่งใส สังคมปลอดภัย : ถอดบทเรียนช่องว่างที่ทุนสีเทา", "cat": "Other", "agency": "มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "11 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-19", "q": 2, "seq": 19, "project": "การฝึกอบรมหลักสูตร พนักงานคดีปกครองระดับกลาง รุ่นที่ 28", "topic": "การดำเนินกระบวนพิจารณาความผิดวินัยการเงินการคลังของรัฐและการสั่งลงโทษ ทางปกครองของคณะกรรมการตรวจเงินแผ่นดิน", "cat": "CA", "agency": "สำนักงานศาลปกครอง", "speakers": ["นายธนพล โกมารกุล ณ นคร"], "speakerMeta": [{"n": "นายธนพล โกมารกุล ณ นคร", "p": "รตง.", "u": "สตง."}], "date": "11 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 75, "other": 0, "attendees": 75, "note": ""}, {"id": "Q2-20", "q": 2, "seq": 20, "project": "การฝึกอบรมหลักสูตร เสริมสร้างศักยภาพผู้บริหารสาธารณสุขอำเภอระดับสูง รุ่นที่ ๔", "topic": "การเงินการคลังเชิงกลยุทธ์ และการบริหารงบประมาณอย่างชาญฉลาด สอดรับนโยบายตรวจเงินแผ่นดิน", "cat": "FA", "agency": "กรมอนามัย", "speakers": ["นายธนพล โกมารกุล ณ นคร"], "speakerMeta": [{"n": "นายธนพล โกมารกุล ณ นคร", "p": "รตง.", "u": "สตง."}], "date": "12 ก.พ. 69", "hours": 1.5, "exec": 0, "staff": 105, "other": 0, "attendees": 105, "note": ""}, {"id": "Q2-21", "q": 2, "seq": 21, "project": "การฝึกอบรมหลักสูตร การเพิ่มประสิทธิภาพการปฏิบัติงานด้านการเงินการคลังภาครัฐ สำหรับผู้ปฏิบัติงาน", "topic": "การปฏิบัติงานด้านการเงินการคลังให้ถูกต้อง ป้องกันการถูกตรวจสอบ และประเด็น ข้อสังเกตจากสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "กรมทรัพยากรน้ำบาดาล", "speakers": ["นางจิราวรรณ ปารมาศ", "นางสาวกมลวรรณ ข่ายม่าน"], "speakerMeta": [{"n": "นางจิราวรรณ ปารมาศ", "p": "ผอก.", "u": "สตผ. 12"}, {"n": "นางสาวกมลวรรณ ข่ายม่าน", "p": "นตง.ชก.", "u": "สตผ. 12"}], "date": "12 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-22", "q": 2, "seq": 22, "project": "โครงการฝึกอบรมหลักสูตร ผู้ตรวจราชการระดับกระทรวง", "topic": "การเสริมสร้างประสิทธิผลของการใช้จ่ายเงินแผ่นดิน", "cat": "FA", "agency": "สำนักงานปลัดสำนักนายกรัฐมนตรี", "speakers": ["นายมณเฑียร เจริญผล"], "speakerMeta": [{"n": "นายมณเฑียร เจริญผล", "p": "ผตง.", "u": "สตง."}], "date": "16 ก.พ. 69", "hours": 3.0, "exec": 40, "staff": 0, "other": 0, "attendees": 40, "note": ""}, {"id": "Q2-23", "q": 2, "seq": 23, "project": "โครงการฝึกอบรมหลักสูตร การเสริมสร้างพื้นฐานความรู้เกี่ยวกับกฎหมาย ว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุสำหรับเจ้าหน้าที่พัสดุมือใหม่", "topic": "ข้อตรวจพบและข้อสังเกตด้านการจัดซื้อจัดจ้างของสำนักงานการตรวจเงินแผ่นดิน และแลกเปลี่ยนข้อคิดเห็น ประสบการณ์ ข้อเสนอแนะ", "cat": "CA", "agency": "กรมป่าไม้", "speakers": ["นายนิรัช คำสนิท", "นายพงศธร ชัยเสน", "นายคุณานนต์ ไข่มุกข์"], "speakerMeta": [{"n": "นายนิรัช คำสนิท", "p": "นตง.ชพ.", "u": "สตผ. 12"}, {"n": "นายพงศธร ชัยเสน", "p": "นตง.ชก.", "u": "สตผ. 12"}, {"n": "นายคุณานนต์ ไข่มุกข์", "p": "วศก.ปก.", "u": "สตผ. 12"}], "date": "19 ก.พ. 69", "hours": 6.0, "exec": 0, "staff": 617, "other": 0, "attendees": 617, "note": ""}, {"id": "Q2-24", "q": 2, "seq": 24, "project": "โครงการฝึกอบรมหลักสูตร “นายกเทศมนตรี” รุ่นที่ 5", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "19 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 67, "other": 0, "attendees": 67, "note": ""}, {"id": "Q2-25", "q": 2, "seq": 25, "project": "โครงการฝึกอบรมหลักสูตร “ผู้บริหารองค์กรปกครองส่วนท้องถิ่น” (นายกเทศมนตรี) รุ่นที่ 7", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "20 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 46, "other": 0, "attendees": 46, "note": ""}, {"id": "Q2-26", "q": 2, "seq": 26, "project": "การสัมมนาตรวจสอบภายในสัมพันธ์", "topic": "การตรวจสอบเงินนอกงบประมาณ", "cat": "FA", "agency": "สำนักงานตรวจสอบภายในทหาร กองบัญชาการกองทัพไทย", "speakers": ["นางสาวศิริลักษณ์ ฉิ่งทองคำ"], "speakerMeta": [{"n": "นางสาวศิริลักษณ์ ฉิ่งทองคำ", "p": "ผตผ. 2", "u": "สตผ. 2"}], "date": "23 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-27", "q": 2, "seq": 27, "project": "กำหนดการฝึกอบรมหลักสูตร นายทหารจเรกองทัพบก รุ่นที่ 35", "topic": "กิจการของสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "กรมจเรทหารบก", "speakers": ["นางสาวศศิธร ผลตระกูล", "นายกิตติศักดิ์ พูนสวัสดิ์"], "speakerMeta": [{"n": "นางสาวศศิธร ผลตระกูล", "p": "นตง.ชพ.", "u": "สตผ. 2"}, {"n": "นายกิตติศักดิ์ พูนสวัสดิ์", "p": "นตง.ชก.", "u": "สตผ. 2"}], "date": "23 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 30, "other": 0, "attendees": 30, "note": ""}, {"id": "Q2-28", "q": 2, "seq": 28, "project": "การฝึกอบรมหลักสูตร การจัดงานส่งกำลังบำรุงชั้นสูง รุ่นที่ 68", "topic": "การตรวจของสำนักงานการตรวจเงินแผ่นดิน", "cat": "CA", "agency": "โรงเรียนส่งกำลังบำรุงทหารบก", "speakers": ["นางสาวสุชิรา ไร่สูงเนิน", "นางสาวศศิธร ผลตระกูล"], "speakerMeta": [{"n": "นางสาวสุชิรา ไร่สูงเนิน", "p": "ผอก.", "u": "สตผ. 2"}, {"n": "นางสาวศศิธร ผลตระกูล", "p": "นตง.ชพ.", "u": "สตผ. 2"}], "date": "24 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 61, "other": 0, "attendees": 61, "note": ""}, {"id": "Q2-29", "q": 2, "seq": 29, "project": "โครงการ AMLO Procurement Elite ยกระดับมืออาชีพด้านงานพัสดุ", "topic": "Checklist ปิดจุดเสี่ยง : สร้างความเชื่อมั่นในทุกขั้นตอนการจัดซื้อจัดจ้าง และ Case Study เจาะลึกความผิดพลาดทางงบประมาณ", "cat": "CA", "agency": "สำนักงานป้องกันและปราบปรามการฟอกเงิน", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "24 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 140, "other": 0, "attendees": 140, "note": ""}, {"id": "Q2-30", "q": 2, "seq": 30, "project": "การฝึกอบรมหลักสูตร ชั้นนายร้อย รุ่นที่ ๙๐", "topic": "การตรวจการจัดหาของ สตง.", "cat": "FA", "agency": "โรงเรียนทหารพลาธิการ กรมพลาธิการทหารบก", "speakers": ["นางสาวสุชิรา ไร่สูงเนิน"], "speakerMeta": [{"n": "นางสาวสุชิรา ไร่สูงเนิน", "p": "ผอก.", "u": "สตผ. 2"}], "date": "26 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 42, "other": 0, "attendees": 42, "note": ""}, {"id": "Q2-31", "q": 2, "seq": 31, "project": "การฝึกอบรมหลักสูตร พระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ และระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุ ภาครัฐ พ.ศ. ๒๕๖๐", "topic": "การบริหารพัสดุและวิธีการจำหน่ายพัสดุ", "cat": "CA", "agency": "สถาบันเทคโนโลยีป้องกันประเทศ", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "27 ก.พ. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-32", "q": 2, "seq": 32, "project": "การประชุมและการสัมมนาทางวิชาการสมาคมสันนิบาตเทศบาลแห่งประเทศไทย ครั้งที่ 1", "topic": "แนวทางการใช้จ่ายเงินกรณีภัยพิบัติฉุกเฉิน", "cat": "FC", "agency": "สมาคมสันนิบาตเทศบาลแห่งประเทศไทย", "speakers": ["นายมณเฑียร เจริญผล"], "speakerMeta": [{"n": "นายมณเฑียร เจริญผล", "p": "ผตง.", "u": "สตง."}], "date": "4 มี.ค. 69", "hours": 3.0, "exec": 0, "staff": 4000, "other": 0, "attendees": 4000, "note": ""}, {"id": "Q2-33", "q": 2, "seq": 33, "project": "โครงการฝึกอบรมทางวิชาการสันนิบาตเทศบาลจังหวัดอุดรธานี", "topic": "การเพิ่มประสิทธิภาพการจัดซื้อจัดจ้างตามพระราชบัญญัติการจัดซื้อจัดจ้าง และการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐", "cat": "CA", "agency": "สันนิบาตเทศบาลจังหวัดอุดรธานี", "speakers": ["นายชาญยุทธ เชี่ยวชาญวัฒนา"], "speakerMeta": [{"n": "นายชาญยุทธ เชี่ยวชาญวัฒนา", "p": "รผต.", "u": "สตภ.7"}], "date": "4 มี.ค. 69", "hours": 6.0, "exec": 0, "staff": 300, "other": 0, "attendees": 300, "note": ""}, {"id": "Q2-34", "q": 2, "seq": 34, "project": "โครงการฝึกอบรมหลักสูตร “ผู้นำนวัตกรรมท้องถิ่นเพื่อยกระดับคุณภาพบริการสาธารณะ สู่ชุมชนยั่งยืน” รุ่นที่ 1", "topic": "กรณีศึกษาจากข้อทักท้วงของหน่วยตรวจสอบเกี่ยวกับโครงการจัดซื้อจัดจ้างภาครัฐ เพื่อสนับสนุนนวัตกรรม", "cat": "CA", "agency": "คณะนิติศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "4 มี.ค. 69", "hours": 6.0, "exec": 0, "staff": 32, "other": 0, "attendees": 32, "note": ""}, {"id": "Q2-35", "q": 2, "seq": 35, "project": "โครงการฝึกอบรมหลักสูตร นักบริหารการเงินการคลังภาครัฐระดับสูง (บงส.) รุ่นที่ 14", "topic": "การตรวจเงินแผ่นดิน (บรรยาย)", "cat": "FA", "agency": "กรมบัญชีกลาง", "speakers": ["นายมณเฑียร เจริญผล"], "speakerMeta": [{"n": "นายมณเฑียร เจริญผล", "p": "ผตง.", "u": "สตง."}], "date": "7 มี.ค. 69 / (ช่วงเช้า)", "hours": 3.0, "exec": 130, "staff": 0, "other": 0, "attendees": 130, "note": ""}, {"id": "Q2-36", "q": 2, "seq": 36, "project": "โครงการฝึกอบรมหลักสูตร นักบริหารการเงินการคลังภาครัฐระดับสูง (บงส.) รุ่นที่ 14", "topic": "งบประมาณภาครัฐใช้จ่ายอย่างไรให้คุ้มค่า (สัมมนา)", "cat": "FA", "agency": "กรมบัญชีกลาง", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "7 มี.ค. 69 / (ช่วงบ่าย)", "hours": 3.0, "exec": 130, "staff": 0, "other": 0, "attendees": 130, "note": ""}, {"id": "Q2-37", "q": 2, "seq": 37, "project": "การศึกษาอบรมเพื่อเสริมสมรรถนะผู้บริหารระดับสูงของกระทรวงมหาดไทย เพื่อมุ่งสู่ความเป็นเลิศ", "topic": "ประเด็นความเสี่ยงของการบริหารงานเชิงพื้นที่", "cat": "Other", "agency": "กระทรวงมหาดไทย", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "10 มี.ค. 69", "hours": 2.0, "exec": 51, "staff": 0, "other": 0, "attendees": 51, "note": ""}, {"id": "Q2-38", "q": 2, "seq": 38, "project": "โครงการสัมมนา เรื่อง ระเบียบวิธีปฏิบัติทางการเงินและพัสดุ", "topic": "ข้อสังเกตจากการตรวจสอบของสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA, CA", "agency": "กรมพัฒนาฝีมือแรงงาน", "speakers": ["นางสาวสุมาลี ทองเรือง", "นางสาวสาวิตรี แสงมณี"], "speakerMeta": [{"n": "นางสาวสุมาลี ทองเรือง", "p": "ผอก.", "u": "สตผ.17"}, {"n": "นางสาวสาวิตรี แสงมณี", "p": "นตง.ปก.", "u": "สตผ.17"}], "date": "12 มี.ค. 69", "hours": 2.0, "exec": 0, "staff": 120, "other": 0, "attendees": 120, "note": ""}, {"id": "Q2-39", "q": 2, "seq": 39, "project": "โครงการฝึกอบรมหลักสูตร นักวิชาการตรวจสอบภายใน รุ่นที่ 28", "topic": "การตรวจสอบและข้อสังเกตของ สตง.", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "15 มี.ค. 69", "hours": 3.0, "exec": 0, "staff": 57, "other": 0, "attendees": 57, "note": ""}, {"id": "Q2-40", "q": 2, "seq": 40, "project": "การสัมมนาระดมความคิดเห็นโครงการวิจัยการวิเคราะห์กฎหมายกระจายอำนาจ สู่ท้องถิ่นไทย", "topic": "ระดมความคิดเห็นสำหรับกลุ่มผู้แทนหน่วยงานราชการส่วนกลางและส่วนภูมิภาค", "cat": "Other", "agency": "สถาบันพระปกเกล้า", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "16 มี.ค. 69", "hours": 6.0, "exec": 0, "staff": 120, "other": 0, "attendees": 120, "note": ""}, {"id": "Q2-41", "q": 2, "seq": 41, "project": "การประชุมเชิงปฏิบัติการ เรื่อง การวางแผนงบประมาณบนฐานพยากรณ์ (Forecast-Based Financing : FbF) เพื่อป้องกันภัยพิบัติและการตั้งงบประมาณ เพื่อเยียวยาความเสียหายไว้ล่วงหน้า", "topic": "การแลกเปลี่ยนทรรศนะ ใน Session 3 แนวทางการปลดล็อคข้อจำกัดทางงบประมาณ เพื่อการป้องกันภัยพิบัติ", "cat": "Other", "agency": "สำนักงานคณะกรรมการสิทธิมนุษยชนแห่งชาติ", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "18 มี.ค. 69", "hours": 1.5, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q2-42", "q": 2, "seq": 42, "project": "โครงการอบรม เรื่อง การกำกับดูแลการบริหารงานด้านการเงินการคลังและพัสดุ ภาครัฐ", "topic": "เทคนิคการตรวจสอบด้านบริหารการเงินการคลังและพัสดุภาครัฐ พร้อมกรณีศึกษา", "cat": "FA, CA", "agency": "กรมวิทยาศาสตร์การแพทย์", "speakers": ["นางลดาวัลย์ โชติมานนท์"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}], "date": "18 มี.ค. 69", "hours": 1.5, "exec": 0, "staff": 75, "other": 0, "attendees": 75, "note": ""}, {"id": "Q2-43", "q": 2, "seq": 43, "project": "โครงการฝึกอบรมหลักสูตร การปฏิบัติงานด้านการบริหารพัสดุภาครัฐ", "topic": "การตรวจสอบการจัดซื้อจัดจ้าง ประเด็นที่น่าสนใจและข้อพึงระวัง", "cat": "CA", "agency": "กรมศุลกากร", "speakers": ["นางสาวนันทิวา กรดศรีไหม", "นายนิติพัฒน์ เศรษฐสุชิน", "นางสาวนิภาวรรณ ประเสริฐศราวุธ"], "speakerMeta": [{"n": "นางสาวนันทิวา กรดศรีไหม", "p": "ผตผ.5", "u": "สตผ.5"}, {"n": "นายนิติพัฒน์ เศรษฐสุชิน", "p": "ผอก.", "u": "สตผ.5"}, {"n": "นางสาวนิภาวรรณ ประเสริฐศราวุธ", "p": "ผอก.", "u": "สตผ.5"}], "date": "24 มี.ค. 69", "hours": 3.0, "exec": 0, "staff": 85, "other": 0, "attendees": 85, "note": ""}, {"id": "Q2-44", "q": 2, "seq": 44, "project": "โครงการฝึกอบรมหลักสูตร เทคนิคการตรวจสอบโครงการภาครัฐด้านการป้องกันการทุจริต", "topic": "การวิเคราะห์และประเมินความเสี่ยงในการจัดซื้อจัดจ้างและบริหารสัญญา", "cat": "CA", "agency": "สำนักงาน ป.ป.ช.", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "25 มี.ค. 69", "hours": 6.0, "exec": 0, "staff": 30, "other": 0, "attendees": 30, "note": ""}, {"id": "Q2-45", "q": 2, "seq": 45, "project": "โครงการฝึกอบรมหลักสูตร รองนายกเทศมนตรี รุ่นที่ 4", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "27 มี.ค. 69", "hours": 3.0, "exec": 0, "staff": 57, "other": 0, "attendees": 57, "note": ""}, {"id": "Q2-46", "q": 2, "seq": 46, "project": "โครงการเสริมสร้างธรรมาภิบาลและต่อต้านการทุจริต กิจกรรมที่ 2 กระทรวงแรงงาน ร่วมขับเคลื่อนประเทศไทยให้ใสสะอาดปราศจากการทุจริต", "topic": "การตรวจสอบการจัดซื้อจัดจ้างภาครัฐ", "cat": "CA", "agency": "กระทรวงแรงงาน", "speakers": ["นางสาวสุมาลี ทองเรือง"], "speakerMeta": [{"n": "นางสาวสุมาลี ทองเรือง", "p": "ผอก.", "u": "สตผ.17"}], "date": "27 มี.ค. 69", "hours": 3.0, "exec": 0, "staff": 90, "other": 0, "attendees": 90, "note": ""}, {"id": "Q2-47", "q": 2, "seq": 47, "project": "การสัมมนาแลกเปลี่ยนความคิดเห็นเพื่อใช้เป็นแนวทางในการเสริมสร้างความรู้ความเข้าใจ ในการไกล่เกลี่ยข้อพิพาทในคดีปกครองเพื่อให้คดีเสร็จโดยเร็ว", "topic": "การยุติข้อพิพาทในคดีปกครองด้วยกระบวนการไกล่เกลี่ย : ประสบการณ์และ ข้อเสนอแนะในการดำเนินการ", "cat": "Other", "agency": "สำนักงานศาลปกครอง", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "30 มี.ค. 69", "hours": 6.0, "exec": 0, "staff": 120, "other": 0, "attendees": 120, "note": ""}, {"id": "Q2-48", "q": 2, "seq": 48, "project": "โครงการเสริมพลัง STRONG ประชาชนถอนหมุดพื้นที่เสี่ยงทุจริต", "topic": "การบริหารความเสี่ยงในการปฏิบัติหน้าที่ และข้อควรระมัดระวังในกระบวนการ จัดซื้อจัดจ้างภาครัฐและกรณีตัวอย่าง", "cat": "CA", "agency": "สำนักงาน ป.ป.ช. ประจำจังหวัดสมุทรสาคร", "speakers": ["นายอานนท์ พึ่งพาญาติ"], "speakerMeta": [{"n": "นายอานนท์ พึ่งพาญาติ", "p": "นตง.ชพ.", "u": "สตภ.12"}], "date": "31 มี.ค. 69", "hours": 6.0, "exec": 0, "staff": 114, "other": 0, "attendees": 114, "note": ""}, {"id": "Q2-49", "q": 2, "seq": 49, "project": "การประชุมเชิงปฏิบัติการการบูรณาการเพื่อเสริมสร้างธรรมาภิบาลและความโปร่งใส ในหน่วยงานภาครัฐเชิงรุก", "topic": "จากปัญหาสู่ทางออก เสริมพลังท้องถิ่นโปร่งใสไร้ทุจริต (Stop Corruption)", "cat": "Other", "agency": "สำนักงาน ป.ป.ท.", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "31 มี.ค. 69", "hours": 6.0, "exec": 0, "staff": 220, "other": 0, "attendees": 220, "note": ""}, {"id": "Q3-01", "q": 3, "seq": 1, "project": "โครงการฝึกอบรมหลักสูตร ผู้ตรวจราชการระดับกรม", "topic": "ผู้ตรวจราชการกรมกับการจัดซื้อจัดจ้าง", "cat": "CA", "agency": "สำนักงานปลัดสำนักนายกรัฐมนตรี", "speakers": ["ว่าที่ร้อยเอก บุญมา แก้วล้วน"], "speakerMeta": [{"n": "ว่าที่ร้อยเอก บุญมา แก้วล้วน", "p": "รตง.", "u": "สตง."}], "date": "3 เม.ย 69", "hours": 3.0, "exec": 35, "staff": 0, "other": 0, "attendees": 35, "note": ""}, {"id": "Q3-02", "q": 3, "seq": 2, "project": "การศึกษาดูงานหลักสูตร Effective Anti-Corruption Policy, Strategy and Practice (Batch III)", "topic": "Strengthening Local Accountability : The Strategic Role of Regional Audit Offices in Thailand", "cat": "Other", "agency": "สถาบันเทคโนโลยีแห่งเอเชีย", "speakers": ["นายสุทธิ สุนทรานุรักษ์"], "speakerMeta": [{"n": "นายสุทธิ สุนทรานุรักษ์", "p": "ผต. (ภาค 1)", "u": "สตภ. 1"}], "date": "5 เม.ย 69", "hours": 3.0, "exec": 0, "staff": 20, "other": 0, "attendees": 20, "note": ""}, {"id": "Q3-03", "q": 3, "seq": 3, "project": "การศึกษาหลักสูตร นายทหารการเงินชั้นนายร้อย รุ่นที่ 16", "topic": "การลดปัญหาข้อผิดพลาดเกี่ยวกับการเบิกจ่ายเงิน", "cat": "FA", "agency": "กรมการเงินกลาโหม", "speakers": ["นางสาวสุภาณี ณ นคร", "นางพรรวินท์ พรหมอินทร์", "นางสาวนรินทร์ภัทร์ ขันธ์เจริญ"], "speakerMeta": [{"n": "นางสาวสุภาณี ณ นคร", "p": "ผอก.", "u": "สตผ.2"}, {"n": "นางพรรวินท์ พรหมอินทร์", "p": "นตง.ชก.", "u": ""}, {"n": "นางสาวนรินทร์ภัทร์ ขันธ์เจริญ", "p": "นตง.ชก.", "u": ""}], "date": "7 เม.ย 69", "hours": 3.0, "exec": 0, "staff": 44, "other": 0, "attendees": 44, "note": ""}, {"id": "Q3-04", "q": 3, "seq": 4, "project": "โครงการพัฒนาความรู้ของผู้ปฏิบัติงานด้านการตรวจสอบภายในสำหรับ หน่วยงานของรัฐ หลักสูตร ผู้ปฏิบัติงานตรวจสอบภายใน", "topic": "การตรวจสอบผลสัมฤทธิ์และประสิทธิภาพการดำเนินงาน", "cat": "PA", "agency": "กรมบัญชีกลาง", "speakers": ["นางสาวบุญนุช ขันธรูจี", "นางสาวสุจิตรา วณิชธนะชากร", "นายยุทธเกียรติ ธนะสถิตย์"], "speakerMeta": [{"n": "นางสาวบุญนุช ขันธรูจี", "p": "ผตส.2", "u": "สตส.2"}, {"n": "นางสาวสุจิตรา วณิชธนะชากร", "p": "ผตส.5", "u": "สตส.5"}, {"n": "นายยุทธเกียรติ ธนะสถิตย์", "p": "ผอก.", "u": "สตส.2"}], "date": "22 เม.ย 69", "hours": 3.0, "exec": 0, "staff": 100, "other": 0, "attendees": 100, "note": ""}, {"id": "Q3-05", "q": 3, "seq": 5, "project": "โครงการฝึกอบรมหลักสูตร ความรู้เกี่ยวกับวินัย ความรับผิดทางละเมิด และคุณธรรม สำหรับบุคลากรกรมสรรพสามิต", "topic": "ประเด็นและข้อตรรวจพบที่สุ่มเสี่ยงต่อการกระทำผิดทางวินัยของหน่วยงานภาครัฐ", "cat": "FC", "agency": "กรมสรรพสามิต", "speakers": ["นางสาวนันทิวา กรดศรีไหม", "นางสาวจิระวดี กฤตานุสาร", "นางสาวนิภาวรรณ ประเสริฐศราวุธ"], "speakerMeta": [{"n": "นางสาวนันทิวา กรดศรีไหม", "p": "ผตผ.5", "u": "สตผ.5"}, {"n": "นางสาวจิระวดี กฤตานุสาร", "p": "ผอก.", "u": "สตผ.5"}, {"n": "นางสาวนิภาวรรณ ประเสริฐศราวุธ", "p": "ผอก.", "u": "สตผ.5"}], "date": "22 เม.ย 69", "hours": 6.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-06", "q": 3, "seq": 6, "project": "โครงการฝึกอบรมหลักสูตร “สมาชิกสภาองค์การบริหารส่วนจังหวัด” รุ่นที่ ๗", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "23 เม.ย. 69", "hours": 3.0, "exec": 0, "staff": 57, "other": 0, "attendees": 57, "note": ""}, {"id": "Q3-07", "q": 3, "seq": 7, "project": "โครงการฝึกอบรมหลักสูตร “สมาชิกสภาบเทศบาล” รุ่นที่ ๗", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "24 เม.ย. 69", "hours": 3.0, "exec": 0, "staff": 84, "other": 0, "attendees": 84, "note": ""}, {"id": "Q3-08", "q": 3, "seq": 8, "project": "โครงการอบรมผู้พิพากษาเพื่อเตรียมความพร้อมในการพิจารณาคดีในระบบ ไต่สวนของศาลอาญาคดีทุจริตและประพฤติมิชอบ", "topic": "การอภิปราย เรื่อง \"การสอบสวนและการดำเนินคดีในคดีทุจริตและประพฤติมิชอบ ของสำนักงานคณะกรรมการป้องกันและปราบปรามการทุจริตแห่งชาติ กองบังคับการป้องกันปราบปรามการทุจริตและประพฤติมิชอบ สำนักงานคณะกรรมการป้องกันและปราบปรามการทุจริตในภาครัฐ สำนักงาน การตรวจเงินแผ่นดิน และสำนักงานอัยการสูงสุด", "cat": "Other", "agency": "สถาบันพัฒนาข้าราชการ ฝ่ายตุลาการศาลยุติธรรม", "speakers": ["นางสาวขอบฟ้า นันทโรจนาพร"], "speakerMeta": [{"n": "นางสาวขอบฟ้า นันทโรจนาพร", "p": "ผนค.", "u": "สนค."}], "date": "24 เม.ย 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-09", "q": 3, "seq": 9, "project": "การเสวนา หัวข้อ “การสัมมนาพิจารณ์ ร่างมาตรฐานการสอบบัญชี รหัส 240 (ปรับปรุง)", "topic": "ความรับผิดชอบของผู้สอบบัญชีเกี่ยวกับการพิจารณาการทุจริตในการตรวจสอบ งบการเงิน", "cat": "FA", "agency": "สภาวิชาชีพบัญชี", "speakers": ["นางสาวปิยรัตน์ ตั้งกาญจนภาสน์"], "speakerMeta": [{"n": "นางสาวปิยรัตน์ ตั้งกาญจนภาสน์", "p": "ผตผ.21", "u": "สตผ.21"}], "date": "28 เม.ย 69", "hours": 1.5, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-10", "q": 3, "seq": 10, "project": "โครงการพัฒนาและถ่ายทอดองค์ความรู้งานบริการวิชาการ งานวิจัย และงานที่ปรึกษา รุ่นที่ 1", "topic": "แนวทางการจัดการงบประมาณสำหรับงานบริการวิชาการ", "cat": "FA", "agency": "มหาวิทยาลัยราชภัฏสวนสุนันทา", "speakers": ["นางสาวอภิญญา พินิจนิยม", "นายจรินพงษ์ แดงจิ๋ว"], "speakerMeta": [{"n": "นางสาวอภิญญา พินิจนิยม", "p": "ผอก.", "u": "สตผ.22"}, {"n": "นายจรินพงษ์ แดงจิ๋ว", "p": "ผอก.", "u": "สตผ.22"}], "date": "30 เม.ย 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-11", "q": 3, "seq": 11, "project": "โครงการฝึกอบรมหลักสูตร อำนวยการท้องถิ่นระดับกลาง รุ่นที่ 24", "topic": "ข้อสังเกตและข้อตรวจพบของสำนักงานการตรวจเงินแผ่นดินต่อ อปท.", "cat": "CA", "agency": "มหาวิทยาลัยราชภัฏสวนสุนันทา", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "5 พ.ค. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-12", "q": 3, "seq": 12, "project": "โครงการอบรมหลักสูตร ประกาศนียบัตรผู้ตรวจสอบภายในภาครัฐ หลักสูตรระดับ 2 การตรวจสอบภายในเฉพาะด้าน", "topic": "การตรวจสอบด้านรายงานการเงิน", "cat": "PA", "agency": "กรมบัญชีกลาง", "speakers": ["นางสาวภัทราพร เผือกประพัฒน์", "นายนาถพล ลอยลิบ"], "speakerMeta": [{"n": "นางสาวภัทราพร เผือกประพัฒน์", "p": "ผอก.", "u": "สตผ.3"}, {"n": "นายนาถพล ลอยลิบ", "p": "นตง.ชก.", "u": "สตผ.3"}], "date": "11 พ.ค. 69", "hours": 6.0, "exec": 0, "staff": 100, "other": 0, "attendees": 100, "note": ""}, {"id": "Q3-13", "q": 3, "seq": 13, "project": "โครงการฝึกอบรมหลักสูตร พัฒนาสมรรถนะการบริหารจัดการสู่ความเป็นเลิศ (Expert Chief) ประจำปีงบประมาณ พ.ศ. 2569", "topic": "กรณีศึกษาการปฏิบัติตาม พ.ร.บ. การจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560", "cat": "CA", "agency": "กรมศุลกากร", "speakers": ["นายภคิน นิติธีรภัทร"], "speakerMeta": [{"n": "นายภคิน นิติธีรภัทร", "p": "ผอก.", "u": "สกส."}], "date": "14 พ.ค. 69", "hours": 3.5, "exec": 0, "staff": 60, "other": 0, "attendees": 60, "note": ""}, {"id": "Q3-14", "q": 3, "seq": 14, "project": "โครงการสัมมนาชี้แจงแนวทางปฏิบัติด้านการจัดซื้อจัดจ้างและการบริหารพัสดุ ของหน่วยงานของรัฐสำหรับเจ้าหน้าที่ผู้ปฏิบัติงานของหน่วยงานของรัฐในส่วนกลาง", "topic": "การอภิปราย เรื่อง “แนวทางปฏิบัติด้านการจัดซื้อจัดจ้างและการบริหารพัสดุของ หน่วยงานของรัฐ กรณีหน่วยงานไม่ปฏิบัติตามระเบียบกระทรวงการคลังว่าด้วย การจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 และแนวทางปฏิบัติกรณี การอุทธรณ์และร้องเรียนที่พบบ่อย\"", "cat": "CA", "agency": "กรมบัญชีกลาง", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "18 พ.ค. 69 / (รุ่นที่ 1) / 29 พ.ค. 69 / (รุ่นที่ 2)", "hours": 6.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-15", "q": 3, "seq": 15, "project": "การฝึกอบรมหลักสูตร การพัฒนานักกฎหมายท้องถิ่น รุ่นที่ 31", "topic": "1. กฎหมายว่าด้วยการตรวจเงินแผ่นดิน 2. กรณีศึกษาจากการตรวจสอบการเงินและการบริหารพัสดุ", "cat": "Other, FA, CA", "agency": "กรมส่งเสริมการปกครองท้องถิ่น", "speakers": ["นางรงรอง ชัยศิริ", "นางสาวธารารัตน์ กุลัตถ์นาม", "นางสาวกนกวรรณ คล้ายมณี", "นางสาวเบญจรัตน์ นทีธนาทิพ", "นายฉัตรชัย โอนอ่อน", "นางสาวดัชนียา ณ มณี", "นางสาวแพรว สวัสดี", "นายสมบูรณ์ แพทย์รัตน์"], "speakerMeta": [{"n": "นางรงรอง ชัยศิริ", "p": "ผอก.", "u": "สกม."}, {"n": "นางสาวธารารัตน์ กุลัตถ์นาม", "p": "นตก.ชพ.", "u": "สกม."}, {"n": "นางสาวกนกวรรณ คล้ายมณี", "p": "นตก.ชก.", "u": "สกม."}, {"n": "นางสาวเบญจรัตน์ นทีธนาทิพ", "p": "นตก.ชก.", "u": "สกม."}, {"n": "นายฉัตรชัย โอนอ่อน", "p": "ผตผ.7", "u": "สตผ.7"}, {"n": "นางสาวดัชนียา ณ มณี", "p": "นตง.ชพ.", "u": "สตผ.7"}, {"n": "นางสาวแพรว สวัสดี", "p": "นตง.ชพ.", "u": "สตผ.7"}, {"n": "นายสมบูรณ์ แพทย์รัตน์", "p": "วศก.ชก.", "u": "สตจ.ปทุมธานี"}], "date": "18 พ.ค. 69 / (เช้า) / 18 พ.ค. 69 / (บ่าย)", "hours": 8.0, "exec": 0, "staff": 114, "other": 0, "attendees": 114, "note": ""}, {"id": "Q3-16", "q": 3, "seq": 16, "project": "โครงการฝึกอบรมหลักสูตร การพัฒนาศักยภาพและเพิ่มขีดความสามารถ ในการปฏิบัติงานด้านการเงิน การคลัง", "topic": "ข้อเสนอแนะจากการตรวจสอบของสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "กรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช", "speakers": ["นางจิราวรรณ ปารมาศ", "นางสาวจิตรลดา สีหามาตย์"], "speakerMeta": [{"n": "นางจิราวรรณ ปารมาศ", "p": "ผอก.", "u": "สตผ.12"}, {"n": "นางสาวจิตรลดา สีหามาตย์", "p": "นตง.ชก.", "u": "สตผ.12"}], "date": "21 พ.ค. 69", "hours": 3.0, "exec": 0, "staff": 105, "other": 0, "attendees": 105, "note": ""}, {"id": "Q3-17", "q": 3, "seq": 17, "project": "โครงการฝึกอบรมหลักสูตร นักวิชาการตรวจสอบภายใน รุ่นที่ 29", "topic": "การตรวจสอบและข้อสังเกตของสำนักงานการตรวจเงินแผ่นดิน", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "24 พ.ค. 69", "hours": 3.0, "exec": 0, "staff": 61, "other": 0, "attendees": 61, "note": ""}, {"id": "Q3-18", "q": 3, "seq": 18, "project": "โครงการพัฒนาศักยภาพบุคลากรด้านการออกแบบและการบริหารสัญญาก่อสร้าง", "topic": "ข้อพึงระวังการบริหารสัญญาก่อสร้าง", "cat": "CA", "agency": "มหาวิทยาลัยขอนแก่น", "speakers": ["นายชัยนันท์ ธงธรรมรัตน์"], "speakerMeta": [{"n": "นายชัยนันท์ ธงธรรมรัตน์", "p": "ผตจ.ชัยภูมิ", "u": "สตจ.ชัยภูมิ"}], "date": "28 พ.ค. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": "ส่วนภูมิภาค"}, {"id": "Q3-19", "q": 3, "seq": 19, "project": "โครงการฝึกอบรมหลักสูตร นิติกร รุ่นที่ 57", "topic": "ข้อสังเกตของหน่วยตรวจสอบเกี่ยวกับการปฏิบัติงานตามอำนาจหน้าที่ของ อปท.", "cat": "FA", "agency": "กรมส่งเสริมการปกครองท้องถิ่น", "speakers": ["นายฉัตรชัย โอนอ่อน"], "speakerMeta": [{"n": "นายฉัตรชัย โอนอ่อน", "p": "ผตผ.7", "u": "สตผ.7"}], "date": "29 พ.ค. 69", "hours": 3.0, "exec": 0, "staff": 43, "other": 0, "attendees": 43, "note": ""}, {"id": "Q3-20", "q": 3, "seq": 20, "project": "โครงการฝึกอบรมเชิงปฏิบัติการหลักสูตร ผู้อำนวยการโครงการ รุ่นที่ ๒๓", "topic": "ข้อตรวจพบจากหน่วยงานตรวจสอบ กรณีศึกษา แนวทางป้องกัน และระเบียบที่เกี่ยวข้อง", "cat": "FA", "agency": "กรมชลประทาน", "speakers": ["นายจรินพงษ์ แดงจิ๋ว", "นายนพรัตน์ แสงสินไชย"], "speakerMeta": [{"n": "นายจรินพงษ์ แดงจิ๋ว", "p": "ผอก.", "u": "สตผ. 22"}, {"n": "นายนพรัตน์ แสงสินไชย", "p": "นตง.ชพ.", "u": "สตผ. 11"}], "date": "29 พ.ค. 69", "hours": 3.0, "exec": 0, "staff": 50, "other": 0, "attendees": 50, "note": ""}, {"id": "Q3-21", "q": 3, "seq": 21, "project": "โครงการฝึกอบรมหลักสูตร สมาชิกสภาเทศบาล รุ่นที่ 9", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "30 พ.ค. 69 / ช่วงเช้า", "hours": 3.0, "exec": 0, "staff": 55, "other": 0, "attendees": 55, "note": ""}, {"id": "Q3-22", "q": 3, "seq": 22, "project": "โครงการฝึกอบรมหลักสูตร ผู้บริหารองค์กรปกครองส่วนท้องถิ่น (นายกเทศมนตรี) รุ่นที่ 8", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "30 พ.ค. 69 / ช่วงบ่าย", "hours": 3.0, "exec": 0, "staff": 62, "other": 0, "attendees": 62, "note": ""}, {"id": "Q3-23", "q": 3, "seq": 23, "project": "โครงการพัฒนานักบริหารระดับสูง : ผู้บริหารส่วนราชการ (นบส.2)", "topic": "การบริหารราชการ : รู้เท่าทันความเสี่ยงต่อการทุจริตและประพฤติมิชอบ", "cat": "Other", "agency": "สำนักงาน ก.พ.", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "4 มิ.ย 69", "hours": 3.0, "exec": 40, "staff": 0, "other": 0, "attendees": 40, "note": ""}, {"id": "Q3-24", "q": 3, "seq": 24, "project": "โครงการฝึกอบรมหลักสูตร มาตรฐานวิชาชีพด้านการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ ด้านการเงินและการบัญชี และด้านการตรวจสอบภายในของสำนักงานอัยการสูงสุด ระดับต้น", "topic": "1. ความรู้ความเข้าใจเกี่ยวกับพระราชบัญญัติวินัยการเงินการคลังของรัฐ 2. ข้อสังเกตและข้อควรระวังเกี่ยวกับการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ", "cat": "FC, CA", "agency": "สำนักงานเลขาธิการสำนักงานอัยการสูงสุด", "speakers": ["นายไพสิฐ สุดจิตต์", "นางสาวลลิดา มโนสรรค์", "นายกวีราษฎร์ ขัตติยะ"], "speakerMeta": [{"n": "นายไพสิฐ สุดจิตต์", "p": "ผตผ.19", "u": "สตผ.19"}, {"n": "นางสาวลลิดา มโนสรรค์", "p": "ผอก.", "u": "สตผ.19"}, {"n": "นายกวีราษฎร์ ขัตติยะ", "p": "นตง.ชพ.", "u": "สตผ.19"}], "date": "8 มิ.ย 69 / 12 มิ.ย 69", "hours": 4.5, "exec": 0, "staff": 146, "other": 0, "attendees": 146, "note": ""}, {"id": "Q3-25", "q": 3, "seq": 25, "project": "การศึกษาหลักสูตร ผู้ควบคุมงานก่อสร้างสำหรับนายทหารประทวน รุ่นที่ 20", "topic": "การตรวจสอบปัญหาข้อขัดข้องงานก่อสร้างโดยสำนักงานการตรวจเงินแผ่นดิน", "cat": "CA", "agency": "กรมช่างโยธาทหารอากาศ", "speakers": ["นางสาวสุชิรา ไร่สูงเนิน", "นายคณิน พินิจอุปพันธ์"], "speakerMeta": [{"n": "นางสาวสุชิรา ไร่สูงเนิน", "p": "ผอก.", "u": "สตผ.2"}, {"n": "นายคณิน พินิจอุปพันธ์", "p": "วศก.ปก.", "u": "สตผ.2"}], "date": "10 มิ.ย 69", "hours": 3.0, "exec": 30, "staff": 0, "other": 0, "attendees": 30, "note": ""}, {"id": "Q3-26", "q": 3, "seq": 26, "project": "โครงการพัฒนาระบบการจัดการความรู้ในสำนักเลขาธิการนายกรัฐมนตรี สู่การเป็นองค์กรแห่งความรู้", "topic": "ความรู้เกี่ยวกับการปฏิบัติตามกฎหมายวินัยการเงินการคลังของรัฐ", "cat": "FC", "agency": "สำนักเลขาธิการนายกรัฐมนตรี", "speakers": ["นายธีรพล พิริยคุณธร", "นายพิมสอน กุตเสนา", "นางสาวญาตา อิ่มสุวรรณ"], "speakerMeta": [{"n": "นายธีรพล พิริยคุณธร", "p": "ผตผ.๑", "u": "สตผ.1"}, {"n": "นายพิมสอน กุตเสนา", "p": "ผอก", "u": "สตผ.1"}, {"n": "นางสาวญาตา อิ่มสุวรรณ", "p": "ผอก.", "u": "สตผ.1"}], "date": "11 มิ.ย 69", "hours": 3.0, "exec": 0, "staff": 40, "other": 0, "attendees": 40, "note": ""}, {"id": "Q3-27", "q": 3, "seq": 27, "project": "โครงการสัมมนาเพื่อบูรณาการงานสืบสวนและการบังคับใช้กฎหมายป้องกันและปราบปราม การทุจริต", "topic": "การบูรณาการงานสืบสวนและการบังคับใช้กฎหมายและปราบปรามการทุจริต", "cat": "Other", "agency": "สำนักงาน ป.ป.ช.", "speakers": ["นายสาลิเดช สัมฤทธิ์"], "speakerMeta": [{"n": "นายสาลิเดช สัมฤทธิ์", "p": "ผตม.3", "u": "สตม.3"}], "date": "11 มิ.ย 69", "hours": 2.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-28", "q": 3, "seq": 28, "project": "นักบริหารการงบประมาณระดับสูง (นงส.) รุ่นที่ 13", "topic": "ระบบและกลไกการตรวจสอบการใช้จ่ายเงินงบประมาณ", "cat": "FA", "agency": "สำนักงบประมาณ", "speakers": ["นายมณเฑียร เจริญผล"], "speakerMeta": [{"n": "นายมณเฑียร เจริญผล", "p": "ผตง.", "u": "สตง."}], "date": "12 มิ.ย 69", "hours": 3.0, "exec": 120, "staff": 45, "other": 0, "attendees": 165, "note": ""}, {"id": "Q3-29", "q": 3, "seq": 29, "project": "โครงการการสร้างเครือข่ายและส่งเสริมองค์ความรู้ในการป้องกันการทุจริตจัดซื้อจัดจ้าง ในสถานศึกษา", "topic": "การควบคุม กำกับ ติดตาม และความรับผิดชอบของผู้บริหารสถานศึกษาในการจัดซื้อจัดจ้าง และการบริหารพัสดุในกระบวนการตรวจเงินแผ่นดิน พร้อมกรณีศึกษา", "cat": "CA", "agency": "มหาวิทยาลัยขอนแก่น", "speakers": ["นายธนพล โกมารกุล ณ นคร"], "speakerMeta": [{"n": "นายธนพล โกมารกุล ณ นคร", "p": "รตง.", "u": "สตง."}], "date": "11 มิ.ย 69 / (รุ่นที่ 1) / 17 มิ.ย 69 / (รุ่นที่ 2) / 2 ก.ค 69 / (รุ่นที่ 3)", "hours": 18.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-30", "q": 3, "seq": 30, "project": "โครงการฝึกอบรมหลักสูตร นักวิชาการตรวจสอบภายใน รุ่นที่ 30", "topic": "การตรวจสอบและข้อสังเกตของสำนักงานการตรวจเงินแผ่นดิน", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "13 มิ.ย 69", "hours": 3.0, "exec": 0, "staff": 71, "other": 0, "attendees": 71, "note": ""}, {"id": "Q3-31", "q": 3, "seq": 31, "project": "การฝึกอบรมหลักสูตร นายทหารสัญญาบัตร สายวิทยาการจเร", "topic": "ขอบเขตและกระบวนการตรวจสอบภาครัฐของสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "สำนักงานจเรทหาร", "speakers": ["นางสาวสุชิรา ไร่สูงเนิน", "นายคณิน พินิจอุปพันธ์"], "speakerMeta": [{"n": "นางสาวสุชิรา ไร่สูงเนิน", "p": "ผอก.", "u": "สตผ.2"}, {"n": "นายคณิน พินิจอุปพันธ์", "p": "วศก.ปก.", "u": "สตผ.2"}], "date": "15 มิ.ย 69", "hours": 3.0, "exec": 0, "staff": 30, "other": 0, "attendees": 30, "note": ""}, {"id": "Q3-32", "q": 3, "seq": 32, "project": "นักปกครองท้องถิ่นระดับสูง รุ่นที่ 1", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "FA", "agency": "กรมส่งเสริมการปกครองท้องถิ่น", "speakers": ["นายฉัตรชัย โอนอ่อน"], "speakerMeta": [{"n": "นายฉัตรชัย โอนอ่อน", "p": "ผตผ.7", "u": "สตผ.7"}], "date": "15 มิ.ย 69", "hours": 3.0, "exec": 0, "staff": 80, "other": 0, "attendees": 80, "note": ""}, {"id": "Q3-33", "q": 3, "seq": 33, "project": "โครงการฝึกอบรมหลักสูตร สมาชิกสภาเทศบาล รุ่นที่ 10", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "16 มิ.ย 69", "hours": 3.0, "exec": 0, "staff": 76, "other": 0, "attendees": 76, "note": ""}, {"id": "Q3-34", "q": 3, "seq": 34, "project": "นักบริหารงานท้องถิ่นระดับต้น รุ่นที่ 18", "topic": "สัมมนาการบริหารงานพัสดุเพื่อความโปร่งใสและมีประสิทธิภาพกับข้อสังเกตของ สตง.", "cat": "FA", "agency": "กรมส่งเสริมการปกครองท้องถิ่น", "speakers": ["นายฉัตรชัย โอนอ่อน"], "speakerMeta": [{"n": "นายฉัตรชัย โอนอ่อน", "p": "ผตผ.7", "u": "สตผ.7"}], "date": "17 มิ.ย 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q3-35", "q": 3, "seq": 35, "project": "โครงการสัมมนาการพัฒนาศักยภาพด้านการเงิน บัญชี และพัสดุ ประจำปีงบประมาณ พ.ศ. 2569", "topic": "ข้อสังเกตและแนวทางการปรับปรุงบัญชีเงินทุนหมุนเวียนเพื่อผลิตและขยายพันธุ์พืช ตามมาตรฐานการบัญชีภาครัฐ", "cat": "FA", "agency": "กรมการข้าว", "speakers": ["นางสาววันทนีย์ สุขสมบูรณ์", "นางสาวปัญญนุช พงษ์นุ่มกุล", "นางสาวมัทนา ปัญญาไหว", "นางสาววิมลพร แซ่เจียง"], "speakerMeta": [{"n": "นางสาววันทนีย์ สุขสมบูรณ์", "p": "ผอก.", "u": "สตผ.11"}, {"n": "นางสาวปัญญนุช พงษ์นุ่มกุล", "p": "ผอก.", "u": ""}, {"n": "นางสาวมัทนา ปัญญาไหว", "p": "นตง.ชก.", "u": ""}, {"n": "นางสาววิมลพร แซ่เจียง", "p": "นตง.ชก.", "u": ""}], "date": "19 มิ.ย 69", "hours": 3.0, "exec": 0, "staff": 75, "other": 0, "attendees": 75, "note": ""}, {"id": "Q3-36", "q": 3, "seq": 36, "project": "โครงการสัมมนาเสริมสร้างความรู้ด้านการบันทึกบัญชี และการปรับปรุงบัญชีสินทรัพย์ถาวร ให้กับข้าราชการตำรวจสังกัดกองบัญชี", "topic": "แนวทางการแก้ไขปัญหาสินทรัพย์ถาวร และข้อตรวจพบจากการตรวจสอบรายงานการเงิน ของสำนักงานตำรวจแห่งชาติ", "cat": "FA", "agency": "สำนักงานงบประมาณและการเงิน สำนักงานตำรวจแห่งชาติ", "speakers": ["นางลดาวัลย์ โชติมานนท์", "นายทวีศักดิ์ แซ่ตั้ง", "นางสาวจิรัชญา รัตนบุญ", "นางสาววัชรา ขอนกลาย", "นางสาวเกตสุดา จ่าเขียว"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}, {"n": "นายทวีศักดิ์ แซ่ตั้ง", "p": "ผอก.", "u": "สตผ.19"}, {"n": "นางสาวจิรัชญา รัตนบุญ", "p": "นตง.ชพ.", "u": "สตผ.19"}, {"n": "นางสาววัชรา ขอนกลาย", "p": "นตง.ชพ.", "u": "สตผ.19"}, {"n": "นางสาวเกตสุดา จ่าเขียว", "p": "นตง.ชพ.", "u": "สตผ.19"}], "date": "19 มิ.ย 69", "hours": 6.5, "exec": 0, "staff": 497, "other": 0, "attendees": 497, "note": ""}, {"id": "Q3-37", "q": 3, "seq": 37, "project": "การอบรมเชิงปฏิบัติการโครงการพัฒนาและสร้างความเข้มแข็งให้แก่เครือข่ายผู้ตรวจสอบภายใน สำนักงานเขตพื้นที่การศึกษา เครือข่ายที่ 1 - 19", "topic": "1. ข้อสังเกตที่พบจากการตรวจสอบเงินอุดหนุนโครงการสนับสนุนค่าใช้จ่ายในการจัดการศึกษา ตั้งแต่ระดับอนุบาลจนจบการศึกษาขั้นพื้นฐาน และเงินรายได้สถานศึกษาของหน่วยงานในสังกัด 2. ข้อสังเกตจากการตรวจสอบข้อร้องเรียนการจัดซื้อจัดจ้างของหน่วยงานในสังกัด และข้อเสนอแนะแนวทางการแก้ไข", "cat": "FA, CA", "agency": "สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน", "speakers": ["นางสาวพรทิพย์ เลิศศรีสถิต", "นายสมชาย แซ่เลี่ยง", "นางสาวสุมนา กุลบุตร", "นางสาวพัชระ กาละกาญจน์", "นายปิติพนธ์ แสวงดี", "นายเสกสรรค์ จันทร์ศุภฤกษ์"], "speakerMeta": [{"n": "นางสาวพรทิพย์ เลิศศรีสถิต", "p": "ผอก.", "u": "สตผ.9"}, {"n": "นายสมชาย แซ่เลี่ยง", "p": "นตง.ชพ.", "u": "สตผ.9"}, {"n": "นางสาวสุมนา กุลบุตร", "p": "นตง.ชก.", "u": "สตผ.9"}, {"n": "นางสาวพัชระ กาละกาญจน์", "p": "ผอก.", "u": "สตผ.9"}, {"n": "นายปิติพนธ์ แสวงดี", "p": "วศก.ชพ.", "u": "สตผ.9"}, {"n": "นายเสกสรรค์ จันทร์ศุภฤกษ์", "p": "นตง.ชก.", "u": "สตผ.9"}], "date": "25 มิ.ย 69 / เช้า / 25 มิ.ย 69 / บ่าย", "hours": 6.0, "exec": 0, "staff": 540, "other": 0, "attendees": 540, "note": ""}, {"id": "Q3-38", "q": 3, "seq": 38, "project": "การสัมมนาแลกเปลี่ยนความคิดเห็นเพื่อใช้เป็นแนวทางในการเสริมสร้างความรู้ความเข้าใจ ในการไกล่เกลี่ยข้อพิพาทในคดีปกครองเพื่อให้คดีเสร็จโดยเร็ว", "topic": "การยุติข้อพิพาทในคดีปกครองด้วยกระบวนการไกล่เกลี่ย : ประสบการณ์และ ข้อเสนอแนะในการดำเนินการ", "cat": "Other", "agency": "สำนักงานศาลปกครอง", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "29 มิ.ย 69", "hours": 6.0, "exec": 0, "staff": 120, "other": 0, "attendees": 120, "note": ""}, {"id": "Q3-39", "q": 3, "seq": 39, "project": "การจัดการองค์ความรู้ภายในองค์กร (KM) เรื่อง แนวทางการปฏิบัติเกี่ยวกับการใช้ รถราชการตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยรถราชการ พ.ศ. 2523 และที่แก้ไขเพิ่มเติม", "topic": "แนวทางการปฏิบัติเกี่ยวกับการใช้รถราชการตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยรถราชการ พ.ศ. 2523 และที่แก้ไขเพิ่มเติม", "cat": "CA", "agency": "สำนักงานศุลกากรภาคที่ 1", "speakers": ["นายวสันต์ จำปาขาว"], "speakerMeta": [{"n": "นายวสันต์ จำปาขาว", "p": "วศก.ชก.", "u": "สตจ.ปราจีนบุรี"}], "date": "29 มิ.ย 69", "hours": 2.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": "ส่วนภูมิภาค"}, {"id": "Q3-40", "q": 3, "seq": 40, "project": "โครงการเสริมสร้างศักยภาพและการปฏิบัติงานด้านบัญชี การเงิน และพัสดุ", "topic": "1. การจัดทำรายงานงบกระทบยอด 2. หลักเกณฑ์การรับรู้รายได้แต่ละประเภทของมหาวิทยาลัยตามหลักเกณฑ์มาตรฐาน 3. การจัดทำเอกสารหลักฐานประกอบการเบิกจ่ายค่าใช้จ่ายในการประชุม เช่น ค่าที่พัก ค่าเดินทาง 4. แนวปฏิบัติการจำแนกประเภท วัสดุ ครุภัณฑ์ ของมหาวิทยาลัย และอธิบายหลักการสำคัญ และการบันทึกบัญชีให้ถูกต้อง 5. แนวปฏิบัติการจัดซื้อจัดจ้าง การจัดทำราคากลางงานซื้อ จ้างก่อสร้าง", "cat": "FA, CA", "agency": "มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย", "speakers": ["นายจรินพงษ์ แดงจิ๋ว", "นางสาวมัลลิกา อิธรรมะ", "นางสาวพรนภา พงษ์ศักดิ์", "นางสาวพัชรธิดา วิศรียา", "นางสาวกรกมล รุ่งแสง", "นางสาวสุทิษา สังข์รุ่ง", "นางสาวสุทัตตา สุวรรณฤทธิ์", "นายนรภัทร ฤทธิยา"], "speakerMeta": [{"n": "นายจรินพงษ์ แดงจิ๋ว", "p": "ผอก.", "u": "สตผ.22"}, {"n": "นางสาวมัลลิกา อิธรรมะ", "p": "นตง.ชก.", "u": "สตผ.22"}, {"n": "นางสาวพรนภา พงษ์ศักดิ์", "p": "นตง.ชก.", "u": "สตผ.22"}, {"n": "นางสาวพัชรธิดา วิศรียา", "p": "นตง.ชก.", "u": "สตผ.22"}, {"n": "นางสาวกรกมล รุ่งแสง", "p": "นตง.ปก.", "u": "สตผ.22"}, {"n": "นางสาวสุทิษา สังข์รุ่ง", "p": "นตง.ปก.", "u": "สตผ.22"}, {"n": "นางสาวสุทัตตา สุวรรณฤทธิ์", "p": "นตง.ปก.", "u": "สตผ.22"}, {"n": "นายนรภัทร ฤทธิยา", "p": "วศก.ปก.", "u": "สตผ.22"}], "date": "29 มิ.ย 69 / ถึง 1 ก.ค. 69", "hours": 18.0, "exec": 0, "staff": 182, "other": 0, "attendees": 182, "note": ""}, {"id": "Q4-01", "q": 4, "seq": 1, "project": "โครงการอบรมพัฒนาศักยภาพงานตรวจสอบภายใน สำหรับคณะกรรมการตรวจสอบภายใน ภาคีเครือข่ายระดับจังหวัดและระดับโรงพยาบาลศูนย์ โรงพยาบาลทั่วไป", "topic": "การตรวจสอบการบริหารงานด้านบัญชี", "cat": "FA", "agency": "สำนักงานปลัดกระทรวงสาธารณสุข", "speakers": ["นางสาวจิตรประภัทร ตันติยวรงค์", "นางสาวนฤมล สิทธิแก้ว", "นางสาวพัชรินทร์ หงษ์นวล"], "speakerMeta": [{"n": "นางสาวจิตรประภัทร ตันติยวรงค์", "p": "ผอก.", "u": "สตผ.8"}, {"n": "นางสาวนฤมล สิทธิแก้ว", "p": "นตง.ชพ.", "u": "สตผ.8"}, {"n": "นางสาวพัชรินทร์ หงษ์นวล", "p": "นตง.ชก.", "u": "สตผ.8"}], "date": "2 -3 ก.ค. 69", "hours": 12.0, "exec": 0, "staff": 290, "other": 0, "attendees": 290, "note": ""}, {"id": "Q4-02", "q": 4, "seq": 2, "project": "โครงการศึกษาอบรมหลักสูตร “เสมียนตราอำเภอ” ประจำปีงบประมาณ พ.ศ. 2569", "topic": "การทำงานและการตรวจสอบของสำนักงานตรวจเงินแผ่นดิน", "cat": "CA", "agency": "กรมการปกครอง", "speakers": ["นายพิมสอน กุตเสนา"], "speakerMeta": [{"n": "นายพิมสอน กุตเสนา", "p": "ผอก.", "u": "สตผ.1"}], "date": "6 ก.ค. 69", "hours": 3.0, "exec": 0, "staff": 102, "other": 0, "attendees": 102, "note": ""}, {"id": "Q4-03", "q": 4, "seq": 3, "project": "โครงการพัฒนาและถ่ายทอดองค์ความรู้งานบริการวิชาการ งานวิจัย และงานที่ปรึกษา รุ่นที่ 2 ประจำปีงบประมาณ พ.ศ. 2569", "topic": "1. หลักเกณฑ์และแนวปฏิบัติการบริหารงบประมาณและการเบิกจ่ายเงินงานบริการวิชาการ 2. เจาะลึกการจัดซื้อจัดจ้างและการบริหารพัสดุในงานบริการวิชาการ", "cat": "FA, CA", "agency": "มหาวิทยาลัยราชภัฏสวนสุนันทา", "speakers": ["นางสาวอภิญญา พินิจนิยม", "นายจรินพงษ์ แดงจิ๋ว"], "speakerMeta": [{"n": "นางสาวอภิญญา พินิจนิยม", "p": "ผอก.", "u": "สตผ.22"}, {"n": "นายจรินพงษ์ แดงจิ๋ว", "p": "ผอก.", "u": "สตผ.22"}], "date": "8 ก.ค. 69", "hours": 6.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q4-04", "q": 4, "seq": 4, "project": "โครงการฝึกอบรมหลักสูตร พัฒนาประสิทธิภาพการปฏิบัติงานของข้าราชการตำรวจระดับ ผู้บังคับหมู่ - รองผู้กำกับการ ประจำปีงบประมาณ พ.ศ. 2569", "topic": "สัมมนางานพัสดุ", "cat": "CA", "agency": "ศูนย์ฝึกอบรมตำรวจภูธรภาค 1 จังหวัดสระบุรี", "speakers": ["นางสาวกฤษณีวัลย์ วิทยสมิทธิ์"], "speakerMeta": [{"n": "นางสาวกฤษณีวัลย์ วิทยสมิทธิ์", "p": "ผอก.", "u": "สพต."}], "date": "8 ก.ค. 69 / 15 ก.ค. 69", "hours": 6.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q4-05", "q": 4, "seq": 5, "project": "โครงการอบรมหลักสูตรนักบริหารการงบประมาณระดับกลาง (นงก.) รุ่นที่ 8", "topic": "การมีส่วนร่วมในการรักษาเงินแผ่นดินและทรัพย์สินของรัฐ", "cat": "Other", "agency": "สำนักงบประมาณ", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "10 ก.ค. 69", "hours": 3.0, "exec": 0, "staff": 100, "other": 0, "attendees": 100, "note": ""}, {"id": "Q4-06", "q": 4, "seq": 6, "project": "โครงการฝึกอบรมหลักสูตร อำนวยการท้องถิ่นระดับกลาง รุ่นที่ 25", "topic": "ข้อสังเกตและข้อตรวจพบของสำนักงานการตรวจเงินแผ่นดินต่อ อปท.", "cat": "CA", "agency": "มหาวิทยาลัยราชภัฏสวนสุนันทา", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "13 ก.ค. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q4-07", "q": 4, "seq": 7, "project": "โครงการศึกษาอบรมหลักสูตรนักบริหารระดับกลางของกระทรวงมหาดไทย (บ.มท.) รุ่นที่ 34", "topic": "ประเด็นความเสี่ยงของการบริหารงานเชิงพื้นที่ (ด้านงบประมาณ)", "cat": "FA", "agency": "กระทรวงมหาดไทย", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "14 ก.ค. 69", "hours": 3.0, "exec": 0, "staff": 103, "other": 0, "attendees": 103, "note": ""}, {"id": "Q4-08", "q": 4, "seq": 8, "project": "โครงการอบรมหลักสูตร นักบริหารระดับสูงในกระบวนการยุติธรรมทางปกครอง (บสป.) รุ่นที่ 5", "topic": "ผู้บริหารหน่วยงานราชการกับวินัยการเงินการคลังของรัฐ", "cat": "FC", "agency": "มูลนิธิ ว.พ.ปค.", "speakers": ["นายมณเฑียร เจริญผล"], "speakerMeta": [{"n": "นายมณเฑียร เจริญผล", "p": "ผตง.", "u": "สตง."}], "date": "17 ก.ค. 69", "hours": 3.0, "exec": 125, "staff": 0, "other": 0, "attendees": 125, "note": ""}, {"id": "Q4-09", "q": 4, "seq": 9, "project": "การฝึกอบรมหลักสูตร การพัฒนานักกฎหมายท้องถิ่น รุ่นที่ 31", "topic": "1. กฎหมายว่าด้วยการตรวจเงินแผ่นดิน 2. แนวทางการตรวจสอบการยืมเงินและส่งใช้เงินยืมราชการ 3. แนวทางการตรวจสอบการบริหารสัญญาและการตรวจรับงานขององค์กรปกครอง ส่วนท้องถิ่น", "cat": "Other, FA, CA", "agency": "กรมส่งเสริมการปกครองท้องถิ่น", "speakers": ["นางสาวสุนิสา รัตนมุง", "นางสาวชณิชา เศวตวงศ์", "นางสาวนุชนลิน นิลกิจ", "นางสาวบุณยานุช หมื่นกุล", "นายฉัตรชัย โอนอ่อน", "นางสาวดัชนียา ณ มณี", "นางสาวแพรว สวัสดี", "นายสมบูรณ์ แพทย์รัตน์"], "speakerMeta": [{"n": "นางสาวสุนิสา รัตนมุง", "p": "ผอก.", "u": "สกม."}, {"n": "นางสาวชณิชา เศวตวงศ์", "p": "นตก.ชพ.", "u": "สกม."}, {"n": "นางสาวนุชนลิน นิลกิจ", "p": "นตก.ชก.", "u": "สกม."}, {"n": "นางสาวบุณยานุช หมื่นกุล", "p": "นตก.ปก.", "u": "สกม."}, {"n": "นายฉัตรชัย โอนอ่อน", "p": "ผตผ.7", "u": "สตผ.7"}, {"n": "นางสาวดัชนียา ณ มณี", "p": "นตง.ชพ.", "u": "สตผ.7"}, {"n": "นางสาวแพรว สวัสดี", "p": "นตง.ชพ.", "u": "สตผ.7"}, {"n": "นายสมบูรณ์ แพทย์รัตน์", "p": "วศก.ชก.", "u": "สตจ.ปทุมธานี"}], "date": "20 ก.ค. 69 / (เช้า) / 20 ก.ค. 69 / (บ่าย)", "hours": 8.0, "exec": 0, "staff": 108, "other": 0, "attendees": 108, "note": ""}, {"id": "Q4-10", "q": 4, "seq": 10, "project": "การฝึกอบรมหลักสูตร ประกาศนียบัตรทางการแพทย์ (ปกพ.2)", "topic": "ความรับผิดทางการคลังของหน่วยบริการสุขภาพภาครัฐ และสิ่งที่แพทย์และนักกฎหมาย ต้องรู้จากมุมมองของสำนักงานการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "สถาบันมหิตลาธิเบศร", "speakers": ["นายฉัตรชัย โอนอ่อน"], "speakerMeta": [{"n": "นายฉัตรชัย โอนอ่อน", "p": "ผตผ.7", "u": "สตผ.7"}], "date": "21 ก.ค. 69", "hours": 3.0, "exec": 90, "staff": 0, "other": 0, "attendees": 90, "note": ""}, {"id": "Q4-11", "q": 4, "seq": 11, "project": "โครงการฝึกอบรมหลักสูตร ประธานสภาเทศบาล รุ่นที่ 4", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "CA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "28 ก.ค. 69", "hours": 3.0, "exec": 0, "staff": 60, "other": 0, "attendees": 60, "note": ""}, {"id": "Q4-12", "q": 4, "seq": 12, "project": "โครงการเสริมสร้างความรู้ด้านกฎหมายเกี่ยวกับวินัยการเงินการคลัง และการตรวจสอบภายใน สำหรับผู้บริหารและผู้ปฏิบัติงาน", "topic": "1. พื้นฐานของกฎหมายและการสร้างวินัยการเงินการคลัง และมุมมองการตรวจสอบ การปฏิบัติตามกฎหมายว่าด้วยวินัยทางการเงินการคลังของรัฐ 2. ข้อสังเกตจากการตรวจสอบการเงินและการจัดซื้อจัดจ้าง กรณีศึกษาจากภาครัฐ และรัฐวิสาหกิจ", "cat": "FC, FA, CA", "agency": "บริษัท โทรคมนาคมแห่งชาติ จำกัด (มหาชน)", "speakers": ["นายสาลิเดช สัมฤทธิ์", "นางสาวดวงฤทัย บริสุทธิ์", "นางอมรพรรณ นาคศิริ", "นางสาวเพ็ญพิชชา ทวีพงษ์"], "speakerMeta": [{"n": "นายสาลิเดช สัมฤทธิ์", "p": "ผตม.3", "u": "สตม.3"}, {"n": "นางสาวดวงฤทัย บริสุทธิ์", "p": "ผอก.", "u": "สตผ.21"}, {"n": "นางอมรพรรณ นาคศิริ", "p": "นตง.ชพ.", "u": "สตผ.21"}, {"n": "นางสาวเพ็ญพิชชา ทวีพงษ์", "p": "นตง.ชก.", "u": "สตผ.21"}], "date": "3 ส.ค. 69", "hours": 6.0, "exec": 0, "staff": 200, "other": 0, "attendees": 200, "note": ""}, {"id": "Q4-13", "q": 4, "seq": 13, "project": "การเสริมสร้างสมรรถนะด้านการเงินการคลังภาครัฐ สำหรับผู้บริหาร", "topic": "การบริหารการเงินการคลังของรัฐตามพระราชบัญญัติวินัยการเงิน การคลังของรัฐ พ.ศ. 2561", "cat": "FC", "agency": "มหาวิทยาลัยนครพนม", "speakers": ["นางสาวกิดาการ แสงวิทยานุกูล", "นางลดาวัลย์ โชติมานนท์", "นางสาวปิยรัตน์ ตั้งกาญจนภาสน์"], "speakerMeta": [{"n": "นางสาวกิดาการ แสงวิทยานุกูล", "p": "รตง.", "u": "สตง."}, {"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}, {"n": "นางสาวปิยรัตน์ ตั้งกาญจนภาสน์", "p": "ผตผ. 21", "u": "สตผ. 21"}], "date": "3 - 4 ส.ค. 69", "hours": 12.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q4-14", "q": 4, "seq": 14, "project": "โครงการเสริมสร้างศักยภาพการบริหารสถานศึกษา ตำแหน่งผู้อำนวยการสถานศึกษา สังกัดสำนักงานคณะกรรมการการอาชีวศึกษา", "topic": "กรณีศึกษาและข้อสังเกตที่พบบ่อยจากการตรวจเงินแผ่นดิน", "cat": "FA, CA", "agency": "สำนักพัฒนาสมรรถนะครูและบุคลากร อาชีวศึกษา", "speakers": ["นางสาววัชรี อัศวสิทธิกิจ", "นางสาวพัชระ กาละกาญจน์", "นางสาวจรรยา วัตสุนทร", "นายปิติพนธ์ แสวงดี"], "speakerMeta": [{"n": "นางสาววัชรี อัศวสิทธิกิจ", "p": "ผอก.", "u": "สตผ.9"}, {"n": "นางสาวพัชระ กาละกาญจน์", "p": "ผอก.", "u": "สตผ.9"}, {"n": "นางสาวจรรยา วัตสุนทร", "p": "นตง.ชพ.", "u": "สตผ.9"}, {"n": "นายปิติพนธ์ แสวงดี", "p": "วศก.ชพ.", "u": "สตผ.9"}], "date": "6 ส.ค. 69", "hours": 3.0, "exec": 0, "staff": 462, "other": 0, "attendees": 462, "note": ""}, {"id": "Q4-15", "q": 4, "seq": 15, "project": "โครงการพัฒนาทักษะและสมรรถนะบุคลากรผู้ปฏิบัติงานด้านการพัสดุของกรมพัฒนาสังคม และสวัสดิการ", "topic": "ข้อตรวจพบข้อสังเกตจากการตรวจจัดซื้อจัดจ้าง", "cat": "CA", "agency": "กรมพัฒนาสังคมและสวัสดิการ", "speakers": ["นายญาณวรรธน์ ชุ่มท้วม", "นายวรชิต รุ่งพรหมประทาน", "นายธีระเดช บัวจันทร์"], "speakerMeta": [{"n": "นายญาณวรรธน์ ชุ่มท้วม", "p": "ผอก.", "u": "สตผ.16"}, {"n": "นายวรชิต รุ่งพรหมประทาน", "p": "นตง.ชก.", "u": "สตผ.16"}, {"n": "นายธีระเดช บัวจันทร์", "p": "นตง.ชก.", "u": "สตผ.16"}], "date": "6 ส.ค. 69", "hours": 3.0, "exec": 0, "staff": 128, "other": 0, "attendees": 128, "note": ""}, {"id": "Q4-16", "q": 4, "seq": 16, "project": "โครงการสัมมนาการบริหารท้องถิ่นเพื่อรับมือทุกวิกฤตในโลกปัจจุบัน", "topic": "การตรวจสอบยุคใหม่ของสำนักงานตรวจเงินแผ่นดิน", "cat": "Other", "agency": "สมาคมองค์การบริหารส่วนตำบล แห่งประเทศไทย", "speakers": ["นายคณพศ หงสาวรางกูร"], "speakerMeta": [{"n": "นายคณพศ หงสาวรางกูร", "p": "รตง.", "u": "สตง."}], "date": "6 ส.ค. 69", "hours": 1.5, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q4-17", "q": 4, "seq": 17, "project": "โครงการอบรมหลักสูตรประกาศนียบัตรผู้ตรวจสอบภายในภาครัฐ (Certified Government Internal Auditor : GCIA) หลักสูตรระดับ 3 การตรวจสอบแบบบูรณาการ (Audit Expert)", "topic": "การบริหารความเสี่ยงด้านการทุจริต (ประเด็น : การตรวจสอบภายในยุคใหม่)", "cat": "Other", "agency": "กรมบัญชีกลาง", "speakers": ["นางลดาวัลย์ โชติมานนท์"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}], "date": "7 ส.ค. 69", "hours": 3.0, "exec": 0, "staff": 80, "other": 0, "attendees": 80, "note": ""}, {"id": "Q4-18", "q": 4, "seq": 18, "project": "โครงการอบรมหลักสูตร วิชาชีพพนักงาน ป.ป.ท. ชั้นที่ 1 รุ่นที่ 9", "topic": "การจัดซื้อจัดจ้างภาครัฐ", "cat": "CA", "agency": "สำนักงาน ป.ป.ท.", "speakers": ["นางสาวชลิดา รังษีกุล"], "speakerMeta": [{"n": "นางสาวชลิดา รังษีกุล", "p": "วศก.ชก.", "u": "สตญ."}], "date": "10 ส.ค. 69", "hours": 3.0, "exec": 0, "staff": 23, "other": 0, "attendees": 23, "note": ""}, {"id": "Q4-19", "q": 4, "seq": 19, "project": "โครงการส่งเสริมประสิทธิภาพการปฏิบัติงานด้านการตรวจสอบและไต่สวน", "topic": "ข้อสังเกตจากการตรวจสอบหน่วยงานและรัฐวิสาหกิจในสังกัดกระทรวงการคลังและ กระทรวงพลังงาน", "cat": "Other", "agency": "สำนักงาน ป.ป.ช.", "speakers": ["นายโสมทัต นิธิตรีรัตน์"], "speakerMeta": [{"n": "นายโสมทัต นิธิตรีรัตน์", "p": "ผตม.1", "u": "สตม.1"}], "date": "15 ส.ค. 69", "hours": 3.0, "exec": 0, "staff": 131, "other": 0, "attendees": 131, "note": ""}, {"id": "Q4-20", "q": 4, "seq": 20, "project": "การอบรมเชิงปฏิบัติการเพื่อป้องกันการทุจริตและประพฤติมิชอบ ด้านงบประมาณ การเงิน และพัสดุ ภายใต้โครงการป้องกันการทุจริตและประพฤติมิชอบในการปฏิบัติราชการ", "topic": "แนวทางการป้องกันการทุจริตประพฤติมิชอบในการบริหารด้านงบประมาณ การเงิน และพัสดุ ของหน่วยงานภาครัฐ", "cat": "FA, CA", "agency": "กรมการปกครอง", "speakers": ["นายชาญยุทธ เชี่ยวชาญวัฒนา"], "speakerMeta": [{"n": "นายชาญยุทธ เชี่ยวชาญวัฒนา", "p": "รผต. (ภาค 7)", "u": "สตภ.7"}], "date": "25 ส.ค. 69 / (รุ่นที่ 1) / 1 ก.ย. 69 / (รุ่นที่ 2)", "hours": 7.0, "exec": 0, "staff": 240, "other": 0, "attendees": 240, "note": "ส่วนภูมิภาค"}, {"id": "Q4-21", "q": 4, "seq": 21, "project": "การสัมมนาแลกเปลี่ยนความคิดเห็นเพื่อใช้เป็นแนวทางในการเสริมสร้างความรู้ความเข้าใจ ในการไกล่เกลี่ยข้อพิพาทในคดีปกครองเพื่อให้คดีเสร็จโดยเร็ว", "topic": "การยุติข้อพิพาทในคดีปกครองด้วยกระบวนการไกล่เกลี่ย : ประสบการณ์และข้อเสนอแนะ ในการดำเนินการ", "cat": "Other", "agency": "สำนักงานศาลปกครองยะลา", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "27 ส.ค. 69", "hours": 3.0, "exec": 0, "staff": 120, "other": 0, "attendees": 120, "note": ""}, {"id": "Q4-22", "q": 4, "seq": 22, "project": "โครงการอบรมเครือข่ายนักวิชาการเงินและบัญชีของมหาวิทยาลัยมหิดล", "topic": "การบันทึกบัญชีตามมาตรฐานการบัญชีภาครัฐและนโยบายการบัญชีภาครัฐ ตามเกณฑ์คงค้าง : แนวทางปฏิบัติที่ถูกต้อง ประเด็นที่พบบ่อย และข้อควรระวังจากการตรวจสอบ", "cat": "FA", "agency": "มหาวิทยาลัยมหิดล", "speakers": ["นางสาวอภิญญา พินิจนิยม", "นายชุติวัต ปวงคำ"], "speakerMeta": [{"n": "นางสาวอภิญญา พินิจนิยม", "p": "ผอก.", "u": "สตผ.22"}, {"n": "นายชุติวัต ปวงคำ", "p": "นตง.ชก.", "u": "สตผ.22"}], "date": "27 ส.ค. 69", "hours": 6.5, "exec": 0, "staff": 125, "other": 0, "attendees": 125, "note": ""}, {"id": "Q4-23", "q": 4, "seq": 23, "project": "หลักสูตรประกาศนียบัตรชั้นสูงการเสริมสร้างสังคมสันติสุข รุ่นที่ 16", "topic": "เพศสภาพกับความเหลื่อมล้ำ (Gender Equality)", "cat": "Other", "agency": "สำนักสันติวิธีและธรรมาภิบาล สถาบันพระปกเกล้า", "speakers": ["นายสุทธิ สุนทรานุรักษ์"], "speakerMeta": [{"n": "นายสุทธิ สุนทรานุรักษ์", "p": "ผต. (ภาค 1)", "u": "สตภ.1"}], "date": "30 ส.ค. 69", "hours": 3.0, "exec": 0, "staff": 48, "other": 0, "attendees": 48, "note": "ส่วนภูมิภาค"}, {"id": "Q4-24", "q": 4, "seq": 24, "project": "หลักสูตรประกาศนียบัตรกฎหมายท้องถิ่น รุ่นที่ 13", "topic": "สตง. กับการดำเนินงานขององค์กรปกครองส่วนท้องถิ่น", "cat": "Other", "agency": "สถาบันพระปกเกล้า", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "30 ส.ค. 69", "hours": 6.0, "exec": 0, "staff": 82, "other": 0, "attendees": 82, "note": ""}, {"id": "Q4-25", "q": 4, "seq": 25, "project": "โครงการฝึกอบรมหลักสูตร อำนวยการท้องถิ่นระดับกลาง รุ่นที่ 26", "topic": "ข้อสังเกตและข้อตรวจพบของสำนักงานการตรวจเงินแผ่นดินต่อ อปท.", "cat": "CA", "agency": "มหาวิทยาลัยราชภัฏสวนสุนันทา", "speakers": ["นายชัชวาลย์ สังขดิษฐ์"], "speakerMeta": [{"n": "นายชัชวาลย์ สังขดิษฐ์", "p": "ผตน.", "u": "สตน."}], "date": "2 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 0, "other": 0, "attendees": 0, "note": ""}, {"id": "Q4-26", "q": 4, "seq": 26, "project": "โครงการฝึกอบรมหลักสูตร ประธานสภาองค์การบริหารส่วนตำบล รุ่นที่ 1", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "FA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "5 ก.ย. 69 / ช่วงเช้า", "hours": 3.0, "exec": 64, "staff": 0, "other": 0, "attendees": 64, "note": ""}, {"id": "Q4-27", "q": 4, "seq": 27, "project": "โครงการฝึกอบรมหลักสูตร นายกเทศมนตรี รุ่นที่ 9", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "FA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "5 ก.ย. 69 / ช่วงบ่าย", "hours": 3.0, "exec": 75, "staff": 0, "other": 0, "attendees": 75, "note": ""}, {"id": "Q4-28", "q": 4, "seq": 28, "project": "โครงการฝึกอบรมหลักสูตร สมาชิกสภาองค์การบริหารส่วนตำบล รุ่นที่ 1", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "FA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "6 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 82, "other": 0, "attendees": 82, "note": ""}, {"id": "Q4-29", "q": 4, "seq": 29, "project": "โครงการสัมมนาเชิงปฏิบัติการเพื่อยกระดับการต่อต้านการทุจริตและประพฤติมิชอบของ กระทรวงมหาดไทย", "topic": "ความเสี่ยงของการบริหารงานเชิงพื้นที่ (ด้านการบริหารงบประมาณ)", "cat": "FA", "agency": "กระทรวงมหาดไทย", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "7 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 205, "other": 0, "attendees": 205, "note": ""}, {"id": "Q4-30", "q": 4, "seq": 30, "project": "การสัมมนาทางวิชาการ เรื่อง “ปัญหาในทางปฏิบัติเกี่ยวกับการระงับข้อพิพาท ในคดีปกครองด้วยกระบวนการไกล่เกลี่ย”", "topic": "การไกล่เกลี่ยข้อพิพาทในคดีปกครอง และร่างระเบียบสำนักนายกรัฐมนตรีว่าด้วยหลักเกณฑ์ การไกล่เกลี่ยข้อพิพาทที่เกี่ยวกับเงินหรือทรัพย์สินในคดีปกครอง พ.ศ. ....", "cat": "Other", "agency": "สำนักงานศาลปกครอง", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "8 ก.ย. 69", "hours": 6.0, "exec": 0, "staff": 96, "other": 0, "attendees": 96, "note": ""}, {"id": "Q4-31", "q": 4, "seq": 31, "project": "โครงการฝึกอบรมหลักสูตร รองนายกเทศมนตรี รุ่นที่ 4", "topic": "ข้อสังเกตและข้อทักท้วงจากหน่วยงานตรวจสอบด้านการบริหารงานท้องถิ่น", "cat": "FA", "agency": "โครงการเสริมศึกษาเพื่อพัฒนาท้องถิ่น มหาวิทยาลัยธรรมศาสตร์", "speakers": ["นายอิสรา ครองญาติ"], "speakerMeta": [{"n": "นายอิสรา ครองญาติ", "p": "ผตจ.อ่างทอง", "u": "สตภ.1"}], "date": "9 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 55, "other": 0, "attendees": 55, "note": "ส่วนภูมิภาค"}, {"id": "Q4-32", "q": 4, "seq": 32, "project": "โครงการฝึกอบรมหลักสูตร “การพัฒนาสมรรถนะผู้บริหารมหาวิทยาลัย” รุ่นที่ 14", "topic": "การพัสดุและการจัดซื้อจัดจ้าง", "cat": "CA", "agency": "สถาบันบัณฑิตพัฒนบริหารศาสตร์", "speakers": ["นายจรินพงษ์ แดงจิ๋ว"], "speakerMeta": [{"n": "นายจรินพงษ์ แดงจิ๋ว", "p": "ผอก.", "u": "สตผ.22"}], "date": "9 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 20, "other": 0, "attendees": 20, "note": ""}, {"id": "Q4-33", "q": 4, "seq": 33, "project": "โครงการสัมมนาเสริมสร้างความรู้ด้านการบันทึกบัญชีและการปรับปรุงบัญชีสินทรัพย์ถาวร ให้แก่ข้าราชการตำรวจสังกัดกองบัญชีและหน่วยงานผู้เบิกในสังกัดสำนักงานตำรวจแห่งชาติ", "topic": "แนวทางการแก้ไขปัญหาสินทรัพย์ถาวรและข้อตรวจพบจากการตรวจสอบรายงานการเงิน ของสำนักงานตำรวจแห่งชาติ", "cat": "FA", "agency": "สำนักงานตำรวจแห่งชาติ", "speakers": ["นางลดาวัลย์ โชติมานนท์", "นายทวีศักดิ์ แซ่ตั้ง", "นางสาววัชรา ขอนกลาย", "นางสาวเกตสุดา จ่าเขียว"], "speakerMeta": [{"n": "นางลดาวัลย์ โชติมานนท์", "p": "ทตง.", "u": "สตง."}, {"n": "นายทวีศักดิ์ แซ่ตั้ง", "p": "ผอก.", "u": "สตผ.19"}, {"n": "นางสาววัชรา ขอนกลาย", "p": "นตง.ชพ.", "u": "สตผ.19"}, {"n": "นางสาวเกตสุดา จ่าเขียว", "p": "นตง.ชพ.", "u": "สตผ.19"}], "date": "9 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 497, "other": 0, "attendees": 497, "note": ""}, {"id": "Q4-34", "q": 4, "seq": 34, "project": "โครงการฝึกอบรมหลักสูตร พัฒนาศักยภาพนักสืบสวนคดีทุจริตระดับสูง", "topic": "ปัจจัยความสำเร็จในการรวบรวมพยานหลักฐานการดำเนินการกรณีร่ำรวยผิดปกติ", "cat": "Other", "agency": "สำนักงาน ป.ป.ช.", "speakers": ["นายโสมทัต นิธิตรีรัตน์"], "speakerMeta": [{"n": "นายโสมทัต นิธิตรีรัตน์", "p": "ผตม.1", "u": "สตม.1"}], "date": "11 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 30, "other": 0, "attendees": 30, "note": ""}, {"id": "Q4-35", "q": 4, "seq": 35, "project": "โครงการอบรมหลักสูตร การพัฒนาผู้บริหารคลื่นลูกใหม่ รุ่นที่ 2", "topic": "ระบบและกลไกการตรวจสอบการใช้จ่ายงบประมาณ", "cat": "FA", "agency": "มหาวิทยาลัยราชภัฏสวนสุนันทา", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "11 ก.ย. 69", "hours": 6.0, "exec": 0, "staff": 40, "other": 0, "attendees": 40, "note": ""}, {"id": "Q4-36", "q": 4, "seq": 36, "project": "โครงการสัมมนาผู้บริหารสายสนับสนุนมหาวิทยาลัยมหาสารคาม", "topic": "รู้กฎ ลดเสี่ยง บริหารงบอย่างมั่นใจ : มุมมองจากการตรวจเงินแผ่นดิน", "cat": "FA", "agency": "มหาวิทยาลัยมหาสารคาม", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "12 ก.ย. 69", "hours": 6.0, "exec": 1, "staff": 43, "other": 0, "attendees": 44, "note": ""}, {"id": "Q4-37", "q": 4, "seq": 37, "project": "การสัมมนาแลกเปลี่ยนความคิดเห็นเพื่อใช้เป็นแนวทางในการเสริมสร้างความรู้ความเข้าใจ ในการไกล่เกลี่ยข้อพิพาทในคดีปกครองเพื่อให้คดีเสร็จโดยเร็ว", "topic": "การยุติข้อพิพาทในคดีปกครองด้วยกระบวนการไกล่เกลี่ย : ประสบการณ์และข้อเสนอแนะ ในการดำเนินการ", "cat": "Other", "agency": "สำนักงานศาลปกครองสุพรรณบุรี", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "15 ก.ย. 69", "hours": 3.0, "exec": 0, "staff": 120, "other": 0, "attendees": 120, "note": ""}, {"id": "Q4-38", "q": 4, "seq": 38, "project": "โครงการฝึกอบรมเพื่อยกระดับการปฏิบัติงานสู่การขับเคลื่อนภารกิจของ สำนักงานพระพุทธศาสนาแห่งชาติในอนาคต", "topic": "การยกระดับระบบงานธรรมาภิบาลและประสิทธิภาพในการปฏิบัติงาน (ควรระวัง ข้อสังเกต ในการปฏิบัติงานเกี่ยวกับบัญชี การเงิน และพัสดุ)", "cat": "FA, CA", "agency": "สำนักงานพระพุทธศาสนาแห่งชาติ", "speakers": ["นายญาณวรรธน์ ชุ่มท้วม", "นางสาวพนิดา ทองด้วง"], "speakerMeta": [{"n": "นายญาณวรรธน์ ชุ่มท้วม", "p": "ผอก.", "u": "สตผ.16"}, {"n": "นางสาวพนิดา ทองด้วง", "p": "นตง.ชก.", "u": "สตผ.16"}], "date": "20 ก.ย. 69", "hours": 2.0, "exec": 0, "staff": 700, "other": 0, "attendees": 700, "note": ""}, {"id": "Q4-39", "q": 4, "seq": 39, "project": "โครงการอบรมหลักสูตร การพัฒนาความรู้ ทักษะ และสมรรถนะด้านความเป็นผู้นำ และสมรรถนะตามภารกิจการบริหารจัดการทรัพยากรน้ำทั้งระบบ", "topic": "การตรวจสอบการใช้จ่ายงบประมาณ ความคุ้มค่า และการประเมินผลสัมฤทธิ์ สำหรับโครงการภาครัฐด้านการบริหารจัดการน้ำ", "cat": "FA", "agency": "สำนักงานทรัพยากรน้ำแห่งชาติ", "speakers": ["นายสุทธิพงษ์ บุญนิธิ"], "speakerMeta": [{"n": "นายสุทธิพงษ์ บุญนิธิ", "p": "รตง.", "u": "สตง."}], "date": "28 ก.ย. 69", "hours": 1.5, "exec": 0, "staff": 200, "other": 0, "attendees": 200, "note": ""}, {"id": "Q4-40", "q": 4, "seq": 40, "project": "โครงการอบรมการทบทวนระบบบัญชีอิเล็กทรอนิกส์ (ระบบ POZO) และการยกระดับคุณภาพ การจัดทำงบการเงินและการปิดข้อสังเกตจากการตรวจสอบของสำนักงานการตรวจเงินแผ่นดิน", "topic": "ข้อสังเกตและประเด็นที่เกี่ยวข้องกับการจัดทำงบการเงินให้เป็นไปตามมาตรฐาน การรายงานทางการเงินและมาตรฐานบัญชี และกฎหมายที่เกี่ยวข้อง", "cat": "FA", "agency": "องค์การสวนสัตว์แห่งประเทศไทย", "speakers": ["นางสาวพิกุลรัตน์ คลิ้งคล้าย", "นางสาวสุพัตรา เกี่ยวบ้านหัน"], "speakerMeta": [{"n": "นางสาวพิกุลรัตน์ คลิ้งคล้าย", "p": "ผอก.", "u": "สตผ.12"}, {"n": "นางสาวสุพัตรา เกี่ยวบ้านหัน", "p": "นตง.ชพ.", "u": ""}], "date": "29 ก.ย. 69", "hours": 6.5, "exec": 0, "staff": 68, "other": 0, "attendees": 68, "note": ""}];
+
+    let allData = JSON.parse(JSON.stringify(EMBEDDED_MASTER_DATA));
+    let currentQuarter = 'ALL';
+    let currentTab = 'overview';
+    let charts = {};
+
+    const CAT_LABELS = {
+      'CA': 'พัสดุ / จัดซื้อจัดจ้าง (CA)',
+      'FA': 'การเงินและบัญชี (FA)',
+      'FC': 'วินัยการเงินการคลังฯ (FC)',
+      'PA': 'ตรวจสอบการดำเนินงาน (PA)',
+      'Other': 'อื่นๆ / กฎหมาย / ธรรมาภิบาล',
+      'N/A': 'ไม่ระบุ (N/A)'
+    };
+
+    const CAT_COLORS = {
+      'CA': '#2563eb',
+      'FA': '#10b981',
+      'FC': '#f59e0b',
+      'PA': '#8b5cf6',
+      'Other': '#64748b',
+      'N/A': '#ef4444'
+    };
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString('th-TH');
+    }
+
+    function fmtHours(h) {
+      const val = Number(h || 0);
+      return Number.isInteger(val) ? val.toLocaleString('th-TH') : val.toLocaleString('th-TH', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function getFilteredData() {
+      if (currentQuarter === 'ALL') return allData;
+      return allData.filter(d => Number(d.q) === Number(currentQuarter));
+    }
+
+    function renderCatBadges(catStr) {
+      const parts = String(catStr || 'N/A').split(',').map(s => s.trim()).filter(Boolean);
+      return parts.map(c => {
+        const cls = c === 'N/A' ? 'badge-NA' : (['CA','FA','FC','PA','Other'].includes(c) ? 'badge-' + c : 'badge-Other');
+        return `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-display font-medium ${cls}">${escapeHtml(c)}</span>`;
+      }).join(' ');
+    }
+
+    // ==================== NAVIGATION & FILTERING ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      ['overview', 'speakers', 'sessions'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      renderCurrentTab();
+    }
+
+    function setQuarter(q) {
+      currentQuarter = q;
+      ['ALL', 1, 2, 3, 4].forEach(val => {
+        const el = document.getElementById('q-' + val);
+        if (String(val) === String(q)) {
+          el.classList.add('active');
+          el.classList.remove('text-slate-600');
+        } else {
+          el.classList.remove('active');
+          el.classList.add('text-slate-600');
+        }
+      });
+      populateAgencyFilter();
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (currentTab === 'overview') renderOverview();
+      else if (currentTab === 'speakers') renderSpeakersView();
+      else if (currentTab === 'sessions') renderSessionsView();
+    }
+
+    // ==================== AGGREGATION HELPERS ====================
+    function aggregateSpeakers(dataset) {
+      const map = new Map();
+      dataset.forEach(item => {
+        const metaMap = {};
+        (item.speakerMeta || []).forEach(m => { metaMap[m.n] = m; });
+        (item.speakers || []).forEach(name => {
+          if (!map.has(name)) {
+            map.set(name, {
+              name,
+              pos: '',
+              unit: '',
+              sessions: 0,
+              attendees: 0,
+              hours: 0,
+              agencies: new Set(),
+              cats: new Set(),
+              items: []
+            });
+          }
+          const rec = map.get(name);
+          const m = metaMap[name];
+          if (m) {
+            if (!rec.pos && m.p) rec.pos = m.p;
+            if (!rec.unit && m.u) rec.unit = m.u;
+          }
+          rec.sessions += 1;
+          rec.attendees += Number(item.attendees || 0);
+          rec.hours = Math.round((rec.hours + Number(item.hours || 0)) * 100) / 100;
+          if (item.agency) rec.agencies.add(item.agency);
+          String(item.cat || 'N/A').split(',').map(s => s.trim()).filter(Boolean).forEach(c => rec.cats.add(c));
+          rec.items.push(item);
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    // ==================== TAB 1: OVERVIEW ====================
+    function renderOverview() {
+      const data = getFilteredData();
+      const totalSessions = data.length;
+      const totalAttendees = data.reduce((s, d) => s + Number(d.attendees || 0), 0);
+      const totalExec = data.reduce((s, d) => s + Number(d.exec || 0), 0);
+      const totalStaff = data.reduce((s, d) => s + Number(d.staff || 0), 0);
+      const totalHours = data.reduce((s, d) => s + Number(d.hours || 0), 0);
+      const speakersList = aggregateSpeakers(data);
+      const uniqueAgencies = new Set(data.map(d => d.agency).filter(Boolean));
+
+      document.getElementById('kpi-sessions').textContent = fmtNum(totalSessions);
+      document.getElementById('kpi-sessions-sub').textContent = currentQuarter === 'ALL'
+        ? `เฉลี่ย ${(totalSessions / 4).toFixed(1)} ครั้ง / ไตรมาส`
+        : `คิดเป็น ${allData.length ? ((totalSessions / allData.length) * 100).toFixed(1) : 0}% ของทั้งปีงบประมาณ`;
+
+      document.getElementById('kpi-attendees').textContent = fmtNum(totalAttendees);
+      document.getElementById('kpi-attendees-sub').textContent = `ผู้บริหาร ${fmtNum(totalExec)} คน | ผู้ปฏิบัติงาน ${fmtNum(totalStaff)} คน`;
+
+      document.getElementById('kpi-speakers').textContent = fmtNum(speakersList.length);
+      document.getElementById('kpi-hours-sub').textContent = `ชั่วโมงบรรยายรวม ${fmtHours(totalHours)} ชั่วโมง`;
+
+      document.getElementById('kpi-agencies').textContent = fmtNum(uniqueAgencies.size);
+      document.getElementById('kpi-agencies-sub').textContent = totalSessions > 0
+        ? `เฉลี่ย ${fmtNum(Math.round(totalAttendees / totalSessions))} คน / ครั้ง`
+        : 'ไม่มีข้อมูล';
+
+      renderQuarterlyChart();
+      renderCategoryChart(data);
+      renderTopSpeakersChart(speakersList);
+      renderTopAgenciesChart(data);
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) {
+        charts[id].destroy();
+        delete charts[id];
+      }
+    }
+
+    function renderQuarterlyChart() {
+      destroyChart('quarterly');
+      const quarters = [1, 2, 3, 4];
+      const qSessions = quarters.map(q => allData.filter(d => Number(d.q) === q).length);
+      const qAttendees = quarters.map(q => allData.filter(d => Number(d.q) === q).reduce((s, d) => s + Number(d.attendees || 0), 0));
+      const barColors = quarters.map(q =>
+        (currentQuarter === 'ALL' || Number(currentQuarter) === q) ? 'rgba(37, 99, 235, 0.85)' : 'rgba(148, 163, 184, 0.35)'
+      );
+
+      const ctx = document.getElementById('quarterlyChart').getContext('2d');
+      charts['quarterly'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['ไตรมาสที่ 1 (ต.ค.-ธ.ค.)', 'ไตรมาสที่ 2 (ม.ค.-มี.ค.)', 'ไตรมาสที่ 3 (เม.ย.-มิ.ย.)', 'ไตรมาสที่ 4 (ก.ค.-ก.ย.)'],
+          datasets: [
+            {
+              label: 'จำนวนครั้งที่ส่งวิทยากร',
+              data: qSessions,
+              backgroundColor: barColors,
+              borderRadius: 8,
+              maxBarThickness: 56,
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              label: 'จำนวนผู้รับฟัง (คน)',
+              data: qAttendees,
+              type: 'line',
+              borderColor: '#d97706',
+              backgroundColor: '#f59e0b',
+              borderWidth: 3,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              tension: 0.3,
+              yAxisID: 'y1',
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onHover: (evt, elems) => {
+            evt.native.target.style.cursor = elems.length ? 'pointer' : 'default';
+          },
+          onClick: (evt, elems) => {
+            if (elems.length > 0) {
+              const clickedQ = elems[0].index + 1;
+              setQuarter(Number(currentQuarter) === clickedQ ? 'ALL' : clickedQ);
+            }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Prompt', size: 12 } } },
+            tooltip: {
+              titleFont: { family: 'Prompt' },
+              bodyFont: { family: 'Sarabun' }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'จำนวนครั้ง', font: { family: 'Prompt', size: 11 } },
+              grid: { color: '#f1f5f9' }
+            },
+            y1: {
+              beginAtZero: true,
+              position: 'right',
+              title: { display: true, text: 'จำนวนผู้รับฟัง (คน)', font: { family: 'Prompt', size: 11 } },
+              grid: { drawOnChartArea: false }
+            },
+            x: {
+              ticks: { font: { family: 'Prompt', size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCategoryChart(data) {
+      destroyChart('category');
+      const counts = { CA: 0, FA: 0, FC: 0, PA: 0, Other: 0, 'N/A': 0 };
+      data.forEach(d => {
+        const parts = String(d.cat || 'N/A').split(',').map(s => s.trim()).filter(Boolean);
+        parts.forEach(p => {
+          if (counts[p] !== undefined) counts[p] += 1;
+          else counts['Other'] += 1;
+        });
+      });
+      const entries = Object.entries(counts).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+      const totalTags = entries.reduce((s, [, v]) => s + v, 0);
+
+      const ctx = document.getElementById('categoryChart').getContext('2d');
+      charts['category'] = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: entries.map(([k]) => CAT_LABELS[k] || k),
+          datasets: [{
+            data: entries.map(([, v]) => v),
+            backgroundColor: entries.map(([k]) => CAT_COLORS[k] || '#94a3b8'),
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const pct = totalTags ? ((ctx.raw / totalTags) * 100).toFixed(1) : 0;
+                  return ` ${ctx.label}: ${ctx.raw} ครั้ง (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      document.getElementById('categoryLegend').innerHTML = entries.map(([k, v]) => {
+        const pct = totalTags ? ((v / totalTags) * 100).toFixed(1) : 0;
+        return `
+          <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+            <span class="flex items-center gap-1.5 truncate">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${CAT_COLORS[k]}"></span>
+              <span class="font-display font-medium text-slate-700">${escapeHtml(k)}</span>
+            </span>
+            <span class="text-slate-600 font-semibold">${v} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTopSpeakersChart(speakersList) {
+      destroyChart('topSpeakers');
+      const top = [...speakersList].sort((a, b) => b.sessions - a.sessions || b.attendees - a.attendees).slice(0, 10);
+      const ctx = document.getElementById('topSpeakersChart').getContext('2d');
+      charts['topSpeakers'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: top.map(s => s.name),
+          datasets: [{
+            label: 'จำนวนครั้ง',
+            data: top.map(s => s.sessions),
+            backgroundColor: '#1d4ed8',
+            hoverBackgroundColor: '#1e40af',
+            borderRadius: 6,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onHover: (evt, elems) => {
+            evt.native.target.style.cursor = elems.length ? 'pointer' : 'default';
+          },
+          onClick: (evt, elems) => {
+            if (elems.length > 0) {
+              const sp = top[elems[0].index];
+              if (sp) openSpeakerModal(sp.name);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  const s = top[ctx.dataIndex];
+                  return `ผู้รับฟังรวม: ${fmtNum(s.attendees)} คน | ${fmtHours(s.hours)} ชม.`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
+            y: { ticks: { font: { family: 'Sarabun', size: 12 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderTopAgenciesChart(data) {
+      destroyChart('topAgencies');
+      const agMap = new Map();
+      data.forEach(d => {
+        if (!d.agency) return;
+        if (!agMap.has(d.agency)) agMap.set(d.agency, { name: d.agency, sessions: 0, attendees: 0 });
+        const r = agMap.get(d.agency);
+        r.sessions += 1;
+        r.attendees += Number(d.attendees || 0);
+      });
+      const top = Array.from(agMap.values()).sort((a, b) => b.sessions - a.sessions || b.attendees - a.attendees).slice(0, 10);
+
+      const ctx = document.getElementById('topAgenciesChart').getContext('2d');
+      charts['topAgencies'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: top.map(a => a.name.length > 36 ? a.name.slice(0, 35) + '…' : a.name),
+          datasets: [{
+            label: 'จำนวนครั้ง',
+            data: top.map(a => a.sessions),
+            backgroundColor: '#059669',
+            hoverBackgroundColor: '#047857',
+            borderRadius: 6,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onHover: (evt, elems) => {
+            evt.native.target.style.cursor = elems.length ? 'pointer' : 'default';
+          },
+          onClick: (evt, elems) => {
+            if (elems.length > 0) {
+              const ag = top[elems[0].index];
+              if (ag) {
+                switchTab('sessions');
+                document.getElementById('sessionAgencyFilter').value = ag.name;
+                renderSessionsView();
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => top[items[0].dataIndex].name,
+                afterLabel: (ctx) => `ผู้รับฟังรวม: ${fmtNum(top[ctx.dataIndex].attendees)} คน`
+              }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
+            y: { ticks: { font: { family: 'Sarabun', size: 12 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ==================== TAB 2: SPEAKERS VIEW ====================
+    function renderSpeakersView() {
+      const data = getFilteredData();
+      let list = aggregateSpeakers(data);
+      const q = (document.getElementById('speakerSearch').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('speakerSort').value;
+
+      if (q) {
+        list = list.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          (s.pos || '').toLowerCase().includes(q) ||
+          (s.unit || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (sortBy === 'sessions') list.sort((a, b) => b.sessions - a.sessions || b.attendees - a.attendees);
+      else if (sortBy === 'attendees') list.sort((a, b) => b.attendees - a.attendees || b.sessions - a.sessions);
+      else if (sortBy === 'hours') list.sort((a, b) => b.hours - a.hours || b.sessions - a.sessions);
+      else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'th'));
+
+      const tbody = document.getElementById('speakersTableBody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">ไม่พบข้อมูลวิทยากรที่ตรงกับคำค้นหา</td></tr>`;
+      } else {
+        tbody.innerHTML = list.map((s, idx) => `
+          <tr class="hover:bg-blue-50/40 transition">
+            <td class="px-4 py-3 text-slate-400 font-display text-xs">${idx + 1}</td>
+            <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(s.name)}</td>
+            <td class="px-4 py-3 text-xs text-slate-600">${escapeHtml([s.pos, s.unit].filter(Boolean).join(' / ') || '-')}</td>
+            <td class="px-4 py-3 text-center">
+              <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-display font-bold bg-blue-100 text-blue-800">${s.sessions}</span>
+            </td>
+            <td class="px-4 py-3 text-center text-slate-700">${s.agencies.size}</td>
+            <td class="px-4 py-3 text-right text-slate-700">${fmtHours(s.hours)}</td>
+            <td class="px-4 py-3 text-right font-semibold text-emerald-700">${fmtNum(s.attendees)}</td>
+            <td class="px-4 py-3">${renderCatBadges(Array.from(s.cats).join(', '))}</td>
+            <td class="px-4 py-3 text-center no-print">
+              <button data-speaker="${encodeURIComponent(s.name)}" onclick="openSpeakerModal(decodeURIComponent(this.dataset.speaker))" class="px-3 py-1 rounded-lg text-xs font-display font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">
+                ดูประวัติ
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('speakersSummaryFooter').innerHTML = `<span>แสดงทั้งหมด <strong>${list.length}</strong> ท่าน</span>`;
+    }
+
+    // ==================== TAB 3: SESSIONS VIEW ====================
+    function populateAgencyFilter() {
+      const sel = document.getElementById('sessionAgencyFilter');
+      const prev = sel.value;
+      const agencies = Array.from(new Set(getFilteredData().map(d => d.agency).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'th'));
+      sel.innerHTML = '<option value="ALL">ทุกหน่วยงานภายนอก (' + agencies.length + ')</option>' +
+        agencies.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+      if (agencies.includes(prev)) sel.value = prev;
+    }
+
+    function resetSessionFilters() {
+      document.getElementById('sessionSearch').value = '';
+      document.getElementById('sessionCatFilter').value = 'ALL';
+      document.getElementById('sessionAgencyFilter').value = 'ALL';
+      renderSessionsView();
+    }
+
+    function renderSessionsView() {
+      let list = getFilteredData();
+      const q = (document.getElementById('sessionSearch').value || '').trim().toLowerCase();
+      const cat = document.getElementById('sessionCatFilter').value;
+      const agency = document.getElementById('sessionAgencyFilter').value;
+
+      if (cat !== 'ALL') {
+        list = list.filter(d => String(d.cat || 'N/A').split(',').map(s => s.trim()).includes(cat));
+      }
+      if (agency !== 'ALL') {
+        list = list.filter(d => d.agency === agency);
+      }
+      if (q) {
+        list = list.filter(d =>
+          (d.agency || '').toLowerCase().includes(q) ||
+          (d.project || '').toLowerCase().includes(q) ||
+          (d.topic || '').toLowerCase().includes(q) ||
+          (d.speakers || []).some(s => s.toLowerCase().includes(q)) ||
+          (d.id || '').toLowerCase().includes(q)
+        );
+      }
+
+      const sumAtt = list.reduce((s, d) => s + Number(d.attendees || 0), 0);
+      const sumHrs = list.reduce((s, d) => s + Number(d.hours || 0), 0);
+      document.getElementById('sessionsCountBar').innerHTML =
+        `พบข้อมูล <strong>${fmtNum(list.length)}</strong> รายการ | ผู้รับฟังรวม <strong>${fmtNum(sumAtt)}</strong> คน | ชั่วโมงบรรยายรวม <strong>${fmtHours(sumHrs)}</strong> ชม.`;
+
+      const tbody = document.getElementById('sessionsTableBody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(d => {
+        const spButtons = (d.speakers || []).map(name =>
+          `<button data-speaker="${encodeURIComponent(name)}" onclick="openSpeakerModal(decodeURIComponent(this.dataset.speaker))" class="block text-left text-blue-700 hover:text-blue-900 hover:underline text-xs leading-5 cursor-pointer">${escapeHtml(name)}</button>`
+        ).join('');
+        const attDetail = (d.exec > 0 || d.staff > 0)
+          ? `<div class="text-[11px] text-slate-400">ผบห. ${fmtNum(d.exec)} / ปฏิบัติ ${fmtNum(d.staff)}</div>`
+          : '';
+        return `
+          <tr class="hover:bg-slate-50 align-top">
+            <td class="px-3 py-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-display text-xs font-semibold">${escapeHtml(d.id)}</span>
+            </td>
+            <td class="px-3 py-3 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(d.date || '-')}</td>
+            <td class="px-3 py-3 text-xs font-medium text-slate-800">${escapeHtml(d.agency || '-')}</td>
+            <td class="px-3 py-3">
+              <div class="text-xs font-semibold text-slate-900">${escapeHtml(d.topic || '-')}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(d.project || '')}</div>
+            </td>
+            <td class="px-3 py-3 text-center">${renderCatBadges(d.cat)}</td>
+            <td class="px-3 py-3">${spButtons || '-'}</td>
+            <td class="px-3 py-3 text-right text-xs text-slate-700 whitespace-nowrap">${d.hours > 0 ? fmtHours(d.hours) : '-'}</td>
+            <td class="px-3 py-3 text-right whitespace-nowrap">
+              <div class="font-semibold text-slate-900">${d.attendees > 0 ? fmtNum(d.attendees) : '-'}</div>
+              ${attDetail}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== SPEAKER DETAIL MODAL ====================
+    function openSpeakerModal(speakerName) {
+      const data = getFilteredData();
+      const spList = aggregateSpeakers(data);
+      const sp = spList.find(s => s.name === speakerName);
+      if (!sp) return;
+
+      document.getElementById('modalSpeakerName').textContent = sp.name;
+      document.getElementById('modalSpeakerMeta').textContent =
+        [sp.pos ? 'ตำแหน่ง: ' + sp.pos : '', sp.unit ? 'สังกัด: ' + sp.unit : ''].filter(Boolean).join(' | ') || 'วิทยากรสำนักงานการตรวจเงินแผ่นดิน (ส่วนกลาง)';
+      document.getElementById('ms-sessions').textContent = fmtNum(sp.sessions);
+      document.getElementById('ms-attendees').textContent = fmtNum(sp.attendees);
+      document.getElementById('ms-hours').textContent = fmtHours(sp.hours);
+      document.getElementById('ms-agencies').textContent = fmtNum(sp.agencies.size);
+
+      document.getElementById('modalSpeakerRows').innerHTML = sp.items.map(item => `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-display text-[11px] font-semibold">Q${item.q}</span>
+            <div class="text-xs text-slate-600 mt-0.5">${escapeHtml(item.date || '-')}</div>
+          </td>
+          <td class="px-3 py-2.5 text-xs font-medium text-slate-800">${escapeHtml(item.agency)}</td>
+          <td class="px-3 py-2.5">
+            <div class="text-xs font-semibold text-slate-900">${escapeHtml(item.topic)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.project)}</div>
+          </td>
+          <td class="px-3 py-2.5 text-center">${renderCatBadges(item.cat)}</td>
+          <td class="px-3 py-2.5 text-right text-xs text-slate-700 whitespace-nowrap">${item.hours > 0 ? fmtHours(item.hours) : '-'}</td>
+          <td class="px-3 py-2.5 text-right text-xs font-semibold text-emerald-700 whitespace-nowrap">${item.attendees > 0 ? fmtNum(item.attendees) : '-'}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('speakerModal').classList.remove('hidden');
+    }
+
+    function closeSpeakerModal() {
+      document.getElementById('speakerModal').classList.add('hidden');
+    }
+
+    // ==================== ADD SESSION MODAL ====================
+    function openAddModal() {
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+    }
+
+    function handleAddSession(e) {
+      e.preventDefault();
+      const q = Number(document.getElementById('addQ').value);
+      const qCount = allData.filter(d => Number(d.q) === q).length + 1;
+      const speakers = document.getElementById('addSpeakers').value.split(';').map(s => s.trim()).filter(Boolean);
+      const exec = Number(document.getElementById('addExec').value || 0);
+      const staff = Number(document.getElementById('addStaff').value || 0);
+      const newRec = {
+        id: `Q${q}-${String(qCount).padStart(2, '0')}`,
+        q,
+        seq: qCount,
+        date: document.getElementById('addDate').value.trim(),
+        agency: document.getElementById('addAgency').value.trim(),
+        project: document.getElementById('addProject').value.trim(),
+        topic: document.getElementById('addTopic').value.trim(),
+        cat: document.getElementById('addCat').value,
+        speakers,
+        speakerMeta: speakers.map(n => ({ n, p: '', u: '' })),
+        hours: Number(document.getElementById('addHours').value || 0),
+        exec,
+        staff,
+        other: 0,
+        attendees: exec + staff,
+        note: 'เพิ่มผ่านหน้าเว็บ'
+      };
+      allData.push(newRec);
+      document.getElementById('addSessionForm').reset();
+      closeAddModal();
+      populateAgencyFilter();
+      renderCurrentTab();
+    }
+
+    // ==================== CSV EXPORT ====================
+    function toCSVString(rows) {
+      const header = ['id', 'quarter', 'seq', 'date', 'agency', 'project', 'topic', 'category', 'speakers', 'positions', 'units', 'hours', 'exec', 'staff', 'other', 'attendees', 'note'];
+      const esc = (v) => {
+        const s = String(v === null || v === undefined ? '' : v);
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [header.join(',')];
+      rows.forEach(r => {
+        lines.push([
+          r.id, r.q, r.seq, r.date, r.agency, r.project, r.topic, r.cat,
+          (r.speakers || []).join('; '),
+          (r.speakerMeta || []).map(m => m.p).join('; '),
+          (r.speakerMeta || []).map(m => m.u).join('; '),
+          r.hours, r.exec, r.staff, r.other || 0, r.attendees, r.note || ''
+        ].map(esc).join(','));
+      });
+      return '\uFEFF' + lines.join('\r\n');
+    }
+
+    function downloadCSV(filename, rows) {
+      const blob = new Blob([toCSVString(rows)], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCurrentCSV() {
+      const suffix = currentQuarter === 'ALL' ? 'FY2569_ALL' : `FY2569_Q${currentQuarter}`;
+      downloadCSV(`speaker_report_${suffix}.csv`, getFilteredData());
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      populateAgencyFilter();
+      renderOverview();
+    });
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSpeakerModal();
+        closeAddModal();
+      }
+    });
+  </script>
+</body>
+</html>

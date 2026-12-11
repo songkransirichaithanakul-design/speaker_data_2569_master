@@ -1,0 +1,204 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'songkran.sirichaithanakul@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        isBootstrappedAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints (Validation Synchronicity with firebase-blueprint.json) ---
+    function isValidAdminUser(data, adminUid) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'role', 'createdAt'])
+        && data.uid is string
+        && data.uid == adminUid
+        && isValidId(data.uid)
+        && data.role is string
+        && data.role == 'admin'
+        && data.createdAt == request.time;
+    }
+
+    function isValidReportMeta(data) {
+      return data.keys().hasAll([
+          'fiscalYear', 'title', 'expectedCount', 'expectedAttendees',
+          'expectedHours', 'version', 'published', 'updatedByUid', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fiscalYear', 'title', 'expectedCount', 'expectedAttendees',
+          'expectedHours', 'version', 'published', 'updatedByUid', 'updatedAt'
+        ])
+        && data.fiscalYear is int
+        && data.fiscalYear >= 2560 && data.fiscalYear <= 2650
+        && data.title is string
+        && data.title.size() >= 1 && data.title.size() <= 300
+        && data.expectedCount is int
+        && data.expectedCount >= 0 && data.expectedCount <= 10000
+        && data.expectedAttendees is int
+        && data.expectedAttendees >= 0 && data.expectedAttendees <= 10000000
+        && data.expectedHours is number
+        && data.expectedHours >= 0 && data.expectedHours <= 1000000
+        && data.version is int
+        && data.version >= 1 && data.version <= 1000000
+        && data.published is bool
+        && data.updatedByUid is string
+        && isValidId(data.updatedByUid)
+        && data.updatedByUid == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidLectureRecord(data, recordId) {
+      return data.keys().hasAll([
+          'id', 'fiscalYear', 'q', 'seq', 'date', 'agency', 'project', 'topic',
+          'cat', 'speakers', 'speakerMeta', 'hours', 'exec', 'staff', 'other',
+          'attendees', 'note', 'published', 'updatedByUid', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'fiscalYear', 'q', 'seq', 'date', 'agency', 'project', 'topic',
+          'cat', 'speakers', 'speakerMeta', 'hours', 'exec', 'staff', 'other',
+          'attendees', 'note', 'published', 'updatedByUid', 'updatedAt'
+        ])
+        && data.id is string
+        && data.id.size() >= 1 && data.id.size() <= 32
+        && data.id == recordId
+        && data.fiscalYear is int
+        && data.fiscalYear >= 2560 && data.fiscalYear <= 2650
+        && data.q is int
+        && data.q >= 1 && data.q <= 4
+        && data.seq is int
+        && data.seq >= 1 && data.seq <= 1000
+        && data.date is string
+        && data.date.size() <= 120
+        && data.agency is string
+        && data.agency.size() >= 1 && data.agency.size() <= 300
+        && data.project is string
+        && data.project.size() <= 500
+        && data.topic is string
+        && data.topic.size() <= 1000
+        && data.cat is string
+        && data.cat.size() >= 1 && data.cat.size() <= 40
+        && data.speakers is list
+        && data.speakers.size() <= 25
+        && (data.speakers.size() == 0 || (data.speakers[0] is string && data.speakers[0].size() <= 150))
+        && data.speakerMeta is list
+        && data.speakerMeta.size() <= 25
+        && (data.speakerMeta.size() == 0 || data.speakerMeta[0] is map)
+        && data.hours is number
+        && data.hours >= 0 && data.hours <= 1000
+        && data.exec is int
+        && data.exec >= 0 && data.exec <= 100000
+        && data.staff is int
+        && data.staff >= 0 && data.staff <= 100000
+        && data.other is int
+        && data.other >= 0 && data.other <= 100000
+        && data.attendees is int
+        && data.attendees >= 0 && data.attendees <= 100000
+        && data.note is string
+        && data.note.size() <= 300
+        && data.published is bool
+        && data.updatedByUid is string
+        && isValidId(data.updatedByUid)
+        && data.updatedByUid == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    // --- Collection: admins (Private Admin Registry) ---
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && (
+        request.auth.uid == adminUid || isBootstrappedAdmin()
+      );
+      allow list: if isBootstrappedAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming(), adminUid)
+        && isBootstrappedAdmin();
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(adminUid) && isBootstrappedAdmin();
+    }
+
+    // --- Collection: report_meta (Authoritative Executive Report Metadata) ---
+    match /report_meta/{reportId} {
+      allow get: if isValidId(reportId) && (
+        resource == null || existing().published == true || isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidReportMeta(incoming())
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidReportMeta(incoming())
+        && incoming().fiscalYear == existing().fiscalYear
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'expectedCount', 'expectedAttendees', 'expectedHours',
+          'version', 'published', 'updatedByUid', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(reportId) && isAdmin();
+    }
+
+    // --- Collection: lecture_records (Official FY 2569 Lecturer Dispatches) ---
+    match /lecture_records/{recordId} {
+      allow get: if isValidId(recordId) && (
+        resource == null || existing().published == true || isAdmin()
+      );
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(recordId)
+        && isValidLectureRecord(incoming(), recordId)
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(recordId)
+        && isValidLectureRecord(incoming(), recordId)
+        && incoming().id == existing().id
+        && incoming().fiscalYear == existing().fiscalYear
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'q', 'seq', 'date', 'agency', 'project', 'topic', 'cat',
+          'speakers', 'speakerMeta', 'hours', 'exec', 'staff', 'other',
+          'attendees', 'note', 'published', 'updatedByUid', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(recordId) && isAdmin();
+    }
+
+    // --- Startup Connection Health Check ---
+    match /test/connection {
+      allow get: if resource == null;
+      allow list, write: if false;
+    }
+  }
+}
