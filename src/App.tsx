@@ -633,7 +633,7 @@ export default function App() {
             {fmtNum(totalSessionsAll)} ครั้ง | {fmtNum(totalAttendeesAll)} คน)
           </span>
           <span>
-            หมายเหตุรหัสวิชา: CA=พัสดุ | FA=การเงินและบัญชี | FC=วินัยการเงินการคลังฯ | PA=ดำเนินงาน | Other=อื่นๆ
+            หมายเหตุรหัสวิชา: CA=พัสดุ | FA=การเงินและบัญชี | FC=วินัยการเงินการคลังฯ | PA=ดำเนินงาน | Other=อื่นๆ | N/A=ไม่มีข้อมูล
           </span>
         </div>
       </footer>
