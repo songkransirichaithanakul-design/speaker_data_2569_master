@@ -6,6 +6,7 @@ import {
   getCatBadgeClass,
   parseCategories,
 } from '../utils/reportHelpers';
+import { SpeakerGroupBadge } from './AffiliationBadge';
 
 interface SpeakerModalProps {
   speaker: AggregatedSpeaker | null;
@@ -30,7 +31,10 @@ export const SpeakerModal: React.FC<SpeakerModalProps> = ({ speaker, onClose }) 
       speaker.unit ? `สังกัด: ${speaker.unit}` : '',
     ]
       .filter(Boolean)
-      .join(' | ') || 'วิทยากรสำนักงานการตรวจเงินแผ่นดิน (ส่วนกลาง)';
+      .join(' | ') ||
+    (speaker.group === 'REGIONAL'
+      ? 'วิทยากรสำนักงานการตรวจเงินแผ่นดิน (ส่วนภูมิภาค)'
+      : 'วิทยากรสำนักงานการตรวจเงินแผ่นดิน (ส่วนกลาง)');
 
   return (
     <div
@@ -46,10 +50,13 @@ export const SpeakerModal: React.FC<SpeakerModalProps> = ({ speaker, onClose }) 
       >
         <div className="bg-gradient-to-r from-navy-900 to-navy-700 text-white px-6 py-4 flex items-start justify-between gap-4">
           <div>
-            <span className="text-xs font-display text-amber-300 uppercase tracking-wider">
-              ประวัติการปฏิบัติหน้าที่วิทยากรรายบุคคล
-            </span>
-            <h3 className="text-xl font-display font-bold mt-0.5">{speaker.name}</h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-display text-amber-300 uppercase tracking-wider">
+                ประวัติการปฏิบัติหน้าที่วิทยากรรายบุคคล
+              </span>
+              <SpeakerGroupBadge group={speaker.group} dark />
+            </div>
+            <h3 className="text-xl font-display font-bold mt-1">{speaker.name}</h3>
             <p className="text-xs text-slate-300 mt-0.5">{metaLine}</p>
           </div>
           <button

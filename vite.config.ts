@@ -24,7 +24,7 @@ export default defineConfig(() => {
           name: 'รายงานการจัดส่งบุคลากรไปเป็นวิทยากรภายนอก พ.ศ. 2569 | สตง.',
           short_name: 'สตง. 2569',
           description:
-            'รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก (ส่วนกลาง) ประจำปีงบประมาณ พ.ศ. 2569 ไตรมาสที่ 1 – 4 สำนักงานการตรวจเงินแผ่นดิน',
+            'รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก (ส่วนกลางและส่วนภูมิภาค) ประจำปีงบประมาณ พ.ศ. 2569 ไตรมาสที่ 1 – 4 สำนักงานการตรวจเงินแผ่นดิน',
           theme_color: '#0b1528',
           background_color: '#0b1528',
           display: 'standalone',
@@ -53,7 +53,11 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['**/assets/aistudio/*.html', '**/assets/aistudio/*.pdf'],
+          globIgnores: [
+            '**/assets/aistudio/*.html',
+            '**/assets/aistudio/*.pdf',
+            '**/assets/aistudio/image_*.png',
+          ],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: '/index.html',
           runtimeCaching: [
@@ -92,6 +96,25 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      // Prune non-runtime uploads (source PDFs, HTML exports, chat screenshots) from published dist/
+      {
+        name: 'sanitize-published-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const allowedRuntimeAssets = new Set(['logoSAO-TH-02_edc626df.png']);
+          const distAistudioDir = path.resolve(__dirname, 'dist/assets/aistudio');
+          if (fs.existsSync(distAistudioDir)) {
+            for (const entry of fs.readdirSync(distAistudioDir)) {
+              if (!allowedRuntimeAssets.has(entry)) {
+                fs.rmSync(path.join(distAistudioDir, entry), {recursive: true, force: true});
+              }
+            }
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

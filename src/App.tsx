@@ -9,15 +9,19 @@ import {
   validateAndNormalizeDataset,
 } from './services/firestoreReportService';
 import {
+  AffiliationFilter,
   QuarterFilter,
   aggregateSpeakers,
+  computeAffiliationComparison,
   fmtNum,
+  matchesAffiliationFilter,
 } from './utils/reportHelpers';
 import { OverviewSection } from './components/OverviewSection';
 import { SpeakersSection } from './components/SpeakersSection';
 import { SessionsSection } from './components/SessionsSection';
 import { SpeakerModal } from './components/SpeakerModal';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { AllGroupsIcon, CentralIcon, RegionalIcon } from './components/AffiliationBadge';
 
 type TabKey = 'overview' | 'speakers' | 'sessions';
 
@@ -30,6 +34,7 @@ export default function App() {
   const [dataVersion, setDataVersion] = useState<number>(1);
   const [currentTab, setCurrentTab] = useState<TabKey>('overview');
   const [currentQuarter, setCurrentQuarter] = useState<QuarterFilter>('ALL');
+  const [affiliationFilter, setAffiliationFilter] = useState<AffiliationFilter>('ALL');
   const [autoPlay, setAutoPlay] = useState(false);
 
   // Firebase Auth & Admin Sync state
@@ -84,16 +89,35 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, [autoPlay, selectedSpeakerName]);
 
-  const filteredData = useMemo(() => {
+  const quarterScopedData = useMemo(() => {
     if (currentQuarter === 'ALL') return allData;
     return allData.filter((d) => Number(d.q) === Number(currentQuarter));
   }, [allData, currentQuarter]);
 
+  const affiliationScopedData = useMemo(() => {
+    if (affiliationFilter === 'ALL') return allData;
+    return allData.filter((d) => matchesAffiliationFilter(d, affiliationFilter));
+  }, [allData, affiliationFilter]);
+
+  const filteredData = useMemo(() => {
+    if (affiliationFilter === 'ALL') return quarterScopedData;
+    return quarterScopedData.filter((d) => matchesAffiliationFilter(d, affiliationFilter));
+  }, [quarterScopedData, affiliationFilter]);
+
+  const affiliationStats = useMemo(
+    () => computeAffiliationComparison(quarterScopedData),
+    [quarterScopedData]
+  );
+
   const activeModalSpeaker = useMemo(() => {
     if (!selectedSpeakerName) return null;
-    const spList = aggregateSpeakers(filteredData);
-    return spList.find((s) => s.name === selectedSpeakerName) || null;
-  }, [selectedSpeakerName, filteredData]);
+    const scopedList = aggregateSpeakers(filteredData, affiliationFilter);
+    const direct = scopedList.find((s) => s.name === selectedSpeakerName);
+    if (direct) return direct;
+    // Fallback for co-lecturers clicked inside a joint Central+Regional session
+    const quarterList = aggregateSpeakers(quarterScopedData, 'ALL');
+    return quarterList.find((s) => s.name === selectedSpeakerName) || null;
+  }, [selectedSpeakerName, filteredData, affiliationFilter, quarterScopedData]);
 
   const totalSessionsAll = allData.length;
   const totalAttendeesAll = useMemo(
@@ -205,22 +229,37 @@ export default function App() {
     setSessionSpeakerFilter('ALL');
   };
 
+  const reconcileSessionFilters = (nextData: LectureRecord[]) => {
+    if (sessionAgencyFilter !== 'ALL' && !nextData.some((d) => d.agency === sessionAgencyFilter)) {
+      setSessionAgencyFilter('ALL');
+    }
+    if (
+      sessionSpeakerFilter !== 'ALL' &&
+      !nextData.some((d) => (d.speakers || []).includes(sessionSpeakerFilter))
+    ) {
+      setSessionSpeakerFilter('ALL');
+    }
+  };
+
   const handleQuarterChange = (q: QuarterFilter) => {
     setAutoPlay(false);
     setCurrentQuarter(q);
-    // Reset agency/speaker filter if the currently selected value is absent in the new quarter
-    if (q !== 'ALL') {
-      const qData = allData.filter((d) => Number(d.q) === Number(q));
-      if (sessionAgencyFilter !== 'ALL' && !qData.some((d) => d.agency === sessionAgencyFilter)) {
-        setSessionAgencyFilter('ALL');
-      }
-      if (
-        sessionSpeakerFilter !== 'ALL' &&
-        !qData.some((d) => (d.speakers || []).includes(sessionSpeakerFilter))
-      ) {
-        setSessionSpeakerFilter('ALL');
-      }
-    }
+    const qData = q === 'ALL' ? allData : allData.filter((d) => Number(d.q) === Number(q));
+    const nextData =
+      affiliationFilter === 'ALL'
+        ? qData
+        : qData.filter((d) => matchesAffiliationFilter(d, affiliationFilter));
+    reconcileSessionFilters(nextData);
+  };
+
+  const handleAffiliationChange = (aff: AffiliationFilter) => {
+    setAutoPlay(false);
+    setAffiliationFilter(aff);
+    const nextData =
+      aff === 'ALL'
+        ? quarterScopedData
+        : quarterScopedData.filter((d) => matchesAffiliationFilter(d, aff));
+    reconcileSessionFilters(nextData);
   };
 
   const handleToggleAutoPlay = () => {
@@ -261,12 +300,22 @@ export default function App() {
                     ·
                   </span>
                   <span className="text-emerald-300">ข้อมูลจริงครบ 4 ไตรมาส (FY 2569)</span>
+                  <span aria-hidden="true" className="text-slate-400">
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-sky-200">
+                    <CentralIcon className="w-3.5 h-3.5 text-sky-300" />
+                    ส่วนกลาง
+                    <span className="text-slate-400">/</span>
+                    <RegionalIcon className="w-3.5 h-3.5 text-teal-300" />
+                    ส่วนภูมิภาค
+                  </span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-display font-bold tracking-tight mt-1">
-                  รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก (ส่วนกลาง)
+                  รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก
                 </h1>
                 <p className="text-slate-300 text-sm mt-0.5">
-                  ประจำปีงบประมาณ พ.ศ. 2569 (ไตรมาสที่ 1 – 4) | สำนักงานการตรวจเงินแผ่นดิน
+                  ประจำปีงบประมาณ พ.ศ. 2569 (ไตรมาสที่ 1 – 4) จำแนกวิทยากรสังกัดส่วนกลางและส่วนภูมิภาค | สำนักงานการตรวจเงินแผ่นดิน
                 </p>
               </div>
             </div>
@@ -411,6 +460,105 @@ export default function App() {
               </button>
             </div>
           </div>
+          {/* AFFILIATION GROUP FILTER BAR (CENTRAL VS REGIONAL) */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-2 border-t border-slate-100">
+            <div className="flex items-center gap-2 overflow-x-auto">
+              <span className="text-[11px] font-display font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap shrink-0">
+                กลุ่มสังกัดวิทยากร:
+              </span>
+              <div className="inline-flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => handleAffiliationChange('ALL')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold whitespace-nowrap transition cursor-pointer ${
+                    affiliationFilter === 'ALL'
+                      ? 'bg-navy-900 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                  }`}
+                >
+                  <AllGroupsIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>ทั้งหมด</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                      affiliationFilter === 'ALL'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {fmtNum(affiliationStats.totalSessions)}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleAffiliationChange('CENTRAL')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold whitespace-nowrap transition cursor-pointer ${
+                    affiliationFilter === 'CENTRAL'
+                      ? 'bg-blue-700 text-white shadow-sm'
+                      : 'text-blue-800 hover:bg-blue-50'
+                  }`}
+                >
+                  <CentralIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>ส่วนกลาง</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                      affiliationFilter === 'CENTRAL'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-blue-100 text-blue-800'
+                    }`}
+                  >
+                    {fmtNum(affiliationStats.central.sessions)}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleAffiliationChange('REGIONAL')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold whitespace-nowrap transition cursor-pointer ${
+                    affiliationFilter === 'REGIONAL'
+                      ? 'bg-teal-600 text-white shadow-sm'
+                      : 'text-teal-800 hover:bg-teal-50'
+                  }`}
+                >
+                  <RegionalIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>ส่วนภูมิภาค</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                      affiliationFilter === 'REGIONAL'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-teal-100 text-teal-800'
+                    }`}
+                  >
+                    {fmtNum(affiliationStats.regional.sessions)}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div className="hidden lg:flex items-center gap-3 text-[11px] text-slate-500 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-blue-700 font-medium">
+                <CentralIcon className="w-3.5 h-3.5" />
+                ส่วนกลาง ({fmtNum(affiliationStats.central.speakers)} ท่าน)
+              </span>
+              <span aria-hidden="true" className="text-slate-300">
+                |
+              </span>
+              <span className="inline-flex items-center gap-1 text-teal-700 font-medium">
+                <RegionalIcon className="w-3.5 h-3.5" />
+                ส่วนภูมิภาค ({fmtNum(affiliationStats.regional.speakers)} ท่าน)
+              </span>
+              {affiliationStats.jointSessions > 0 && (
+                <>
+                  <span aria-hidden="true" className="text-slate-300">
+                    |
+                  </span>
+                  <span className="text-amber-700 font-medium">
+                    บรรยายร่วม {fmtNum(affiliationStats.jointSessions)} ครั้ง
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -419,10 +567,13 @@ export default function App() {
         {currentTab === 'overview' && (
           <div key="tab-overview" className="animate-tab-in">
             <OverviewSection
-              allData={allData}
+              allData={affiliationScopedData}
+              quarterScopedData={quarterScopedData}
               filteredData={filteredData}
               currentQuarter={currentQuarter}
+              affiliationFilter={affiliationFilter}
               onSelectQuarter={handleQuarterChange}
+              onSelectAffiliation={handleAffiliationChange}
               onOpenSpeaker={(name) => setSelectedSpeakerName(name)}
               onSelectAgency={(agency) => {
                 setAutoPlay(false);
@@ -448,6 +599,7 @@ export default function App() {
           <div key="tab-speakers" className="animate-tab-in">
             <SpeakersSection
               filteredData={filteredData}
+              affiliationFilter={affiliationFilter}
               onOpenSpeaker={(name) => setSelectedSpeakerName(name)}
             />
           </div>
@@ -457,6 +609,7 @@ export default function App() {
           <div key="tab-sessions" className="animate-tab-in">
             <SessionsSection
               filteredData={filteredData}
+              affiliationFilter={affiliationFilter}
               search={sessionSearch}
               catFilter={sessionCatFilter}
               agencyFilter={sessionAgencyFilter}
@@ -476,7 +629,7 @@ export default function App() {
       <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <span>
-            ระบบรายงานการจัดส่งวิทยากรภายนอก (ส่วนกลาง) ประจำปีงบประมาณ พ.ศ. 2569 — ข้อมูลครบ 4 ไตรมาส (
+            ระบบรายงานการจัดส่งวิทยากรภายนอก (จำแนกส่วนกลางและส่วนภูมิภาค) ประจำปีงบประมาณ พ.ศ. 2569 — ข้อมูลครบ 4 ไตรมาส (
             {fmtNum(totalSessionsAll)} ครั้ง | {fmtNum(totalAttendeesAll)} คน)
           </span>
           <span>

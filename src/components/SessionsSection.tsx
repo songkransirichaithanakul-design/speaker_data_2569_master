@@ -1,15 +1,20 @@
 import React, { useMemo } from 'react';
 import { LectureRecord } from '../data/masterData';
 import {
+  AffiliationFilter,
   aggregateSpeakers,
   fmtHours,
   fmtNum,
   getCatBadgeClass,
+  getSessionAffiliation,
+  getSpeakerGroupInRecord,
   parseCategories,
 } from '../utils/reportHelpers';
+import { CentralIcon, RegionalIcon, SessionAffiliationBadge } from './AffiliationBadge';
 
 interface SessionsSectionProps {
   filteredData: LectureRecord[];
+  affiliationFilter: AffiliationFilter;
   search: string;
   catFilter: string;
   agencyFilter: string;
@@ -24,6 +29,7 @@ interface SessionsSectionProps {
 
 export const SessionsSection: React.FC<SessionsSectionProps> = ({
   filteredData,
+  affiliationFilter,
   search,
   catFilter,
   agencyFilter,
@@ -45,10 +51,10 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
 
   const speakersOptions = useMemo(
     () =>
-      aggregateSpeakers(filteredData).sort(
+      aggregateSpeakers(filteredData, affiliationFilter).sort(
         (a, b) => b.sessions - a.sessions || a.name.localeCompare(b.name, 'th')
       ),
-    [filteredData]
+    [filteredData, affiliationFilter]
   );
 
   const displayedList = useMemo(() => {
@@ -71,6 +77,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
           (d.project || '').toLowerCase().includes(q) ||
           (d.topic || '').toLowerCase().includes(q) ||
           (d.speakers || []).some((s) => s.toLowerCase().includes(q)) ||
+          (d.speakerMeta || []).some((m) => (m.u || '').toLowerCase().includes(q)) ||
           (d.id || '').toLowerCase().includes(q)
       );
     }
@@ -94,7 +101,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
             ฐานข้อมูลการบรรยายทั้งหมด
           </h2>
           <p className="text-xs text-slate-500">
-            ตรวจสอบรายละเอียดโครงการ หัวข้อวิชา หน่วยงาน วิทยากร และจำนวนผู้รับฟังครบทุกรายการ
+            ตรวจสอบรายละเอียดโครงการ หัวข้อวิชา หน่วยงาน วิทยากร (แยกสังกัดส่วนกลางและส่วนภูมิภาคชัดเจน) และจำนวนผู้รับฟังครบทุกรายการ
           </p>
         </div>
 
@@ -105,7 +112,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="ค้นหาชื่อวิทยากร, หน่วยงาน, โครงการ, หัวข้อวิชา..."
+              placeholder="ค้นหาชื่อวิทยากร, สังกัด (สตภ./สตจ.), หน่วยงาน, หัวข้อ..."
               className="pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
             />
             <svg
@@ -131,6 +138,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
             <option value="ALL">วิทยากรทั้งหมด ({speakersOptions.length} ท่าน)</option>
             {speakersOptions.map((sp) => (
               <option key={sp.name} value={sp.name}>
+                {sp.group === 'REGIONAL' ? '[ภูมิภาค] ' : '[กลาง] '}
                 {sp.name} ({sp.sessions} ครั้ง)
               </option>
             ))}
@@ -186,24 +194,29 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
               <tr>
                 <th className="px-3 py-3 text-left w-20">รหัส</th>
                 <th className="px-3 py-3 text-left w-28">วันที่บรรยาย</th>
-                <th className="px-3 py-3 text-left min-w-[200px]">หน่วยงานที่ขอสนับสนุน</th>
-                <th className="px-3 py-3 text-left min-w-[280px]">โครงการ / หัวข้อเรื่อง</th>
+                <th className="px-3 py-3 text-left w-36">กลุ่มสังกัด</th>
+                <th className="px-3 py-3 text-left min-w-[190px]">หน่วยงานที่ขอสนับสนุน</th>
+                <th className="px-3 py-3 text-left min-w-[260px]">โครงการ / หัวข้อเรื่อง</th>
                 <th className="px-3 py-3 text-center w-24">ประเภท</th>
-                <th className="px-3 py-3 text-left min-w-[190px]">วิทยากร</th>
-                <th className="px-3 py-3 text-right w-20">ชม.</th>
+                <th className="px-3 py-3 text-left min-w-[200px]">วิทยากร</th>
+                <th className="px-3 py-3 text-right w-16">ชม.</th>
                 <th className="px-3 py-3 text-right w-28">ผู้เข้าฟัง (คน)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
               {displayedList.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-8 text-center text-slate-400">
+                  <td colSpan={9} className="px-4 py-8 text-center text-slate-400">
                     ไม่พบรายการที่ตรงกับเงื่อนไข
                   </td>
                 </tr>
               ) : (
                 displayedList.map((d) => {
                   const cats = parseCategories(d.cat);
+                  const sessionAff = getSessionAffiliation(d);
+                  const unitBySpeaker = new Map(
+                    (d.speakerMeta || []).map((m) => [m.n, m.u] as const)
+                  );
                   return (
                     <tr key={d.id} className="hover:bg-slate-50 align-top">
                       <td className="px-3 py-3 whitespace-nowrap">
@@ -213,6 +226,9 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
                       </td>
                       <td className="px-3 py-3 text-xs text-slate-600 whitespace-nowrap">
                         {d.date || '-'}
+                      </td>
+                      <td className="px-3 py-3 whitespace-nowrap">
+                        <SessionAffiliationBadge affiliation={sessionAff} />
                       </td>
                       <td className="px-3 py-3 text-xs font-medium text-slate-800">
                         {d.agency || '-'}
@@ -241,17 +257,36 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
                       </td>
                       <td className="px-3 py-3">
                         {(d.speakers || []).length > 0 ? (
-                          <div>
-                            {d.speakers.map((name) => (
-                              <button
-                                key={`${d.id}-${name}`}
-                                type="button"
-                                onClick={() => onOpenSpeaker(name)}
-                                className="block text-left text-blue-700 hover:text-blue-900 hover:underline text-xs leading-5 cursor-pointer"
-                              >
-                                {name}
-                              </button>
-                            ))}
+                          <div className="space-y-0.5">
+                            {d.speakers.map((name) => {
+                              const grp = getSpeakerGroupInRecord(d, name);
+                              const unit = unitBySpeaker.get(name);
+                              const isReg = grp === 'REGIONAL';
+                              return (
+                                <button
+                                  key={`${d.id}-${name}`}
+                                  type="button"
+                                  onClick={() => onOpenSpeaker(name)}
+                                  className={`flex items-center gap-1 text-left hover:underline text-xs leading-5 cursor-pointer ${
+                                    isReg
+                                      ? 'text-teal-700 hover:text-teal-900 font-medium'
+                                      : 'text-blue-700 hover:text-blue-900'
+                                  }`}
+                                >
+                                  {isReg ? (
+                                    <RegionalIcon className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                                  ) : (
+                                    <CentralIcon className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                                  )}
+                                  <span>
+                                    {name}
+                                    {isReg && unit ? (
+                                      <span className="text-[10px] text-teal-600 ml-1">({unit})</span>
+                                    ) : null}
+                                  </span>
+                                </button>
+                              );
+                            })}
                             {d.speakers.length > 1 && (
                               <div className="text-[10px] text-slate-400 mt-0.5">
                                 วิทยากรร่วม {d.speakers.length} ท่าน (ผู้ฟังชุดเดียวกัน)

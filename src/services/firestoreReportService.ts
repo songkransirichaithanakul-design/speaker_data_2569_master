@@ -18,7 +18,7 @@ const REPORT_ID = 'fy2569';
 const FISCAL_YEAR = 2569;
 const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
 const REPORT_TITLE =
-  'รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก (ส่วนกลาง) ประจำปีงบประมาณ พ.ศ. 2569';
+  'รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก (ส่วนกลางและส่วนภูมิภาค) ประจำปีงบประมาณ พ.ศ. 2569';
 
 export interface ReportMetaDoc {
   fiscalYear: number;
@@ -140,43 +140,50 @@ function isPermissionDeniedError(err: unknown): boolean {
   return msg.includes('Missing or insufficient permissions') || msg.includes('permission-denied');
 }
 
+function parseReportMeta(rawMeta: Record<string, unknown>): ReportMetaDoc {
+  return {
+    fiscalYear: toSafeInt(rawMeta.fiscalYear, 2560, 2650),
+    title: clampString(rawMeta.title, 300),
+    expectedCount: toSafeInt(rawMeta.expectedCount, 0, 10000),
+    expectedAttendees: toSafeInt(rawMeta.expectedAttendees, 0, 10000000),
+    expectedHours: toSafeNumber(rawMeta.expectedHours, 0, 1000000),
+    version: toSafeInt(rawMeta.version, 1, 1000000),
+    published: rawMeta.published === true,
+  };
+}
+
 /**
  * Loads the official FY 2569 report from Firebase Firestore with strict integrity verification.
  * Falls back cleanly to the verified embedded master dataset whenever Firestore has not been
  * seeded yet, is offline without cache, or fails checksum verification — guaranteeing zero distortion.
  */
-export async function loadVerifiedReportFromFirestore(): Promise<VerifiedReportResult> {
+export async function loadVerifiedReportFromFirestore(
+  prefetchedMeta?: ReportMetaDoc | null
+): Promise<VerifiedReportResult> {
   const metaPath = `report_meta/${REPORT_ID}`;
-  let metaData: ReportMetaDoc | null = null;
+  let metaData: ReportMetaDoc | null = prefetchedMeta ?? null;
 
-  try {
-    const metaSnap = await getDoc(doc(db, 'report_meta', REPORT_ID));
-    if (!metaSnap.exists()) {
+  if (!metaData) {
+    try {
+      const metaSnap = await getDoc(doc(db, 'report_meta', REPORT_ID));
+      if (!metaSnap.exists()) {
+        return {
+          source: 'verified-local',
+          records: EMBEDDED_MASTER_DATA,
+          version: 1,
+        };
+      }
+      metaData = parseReportMeta(metaSnap.data() as Record<string, unknown>);
+    } catch (error) {
+      if (isPermissionDeniedError(error)) {
+        handleFirestoreError(error, OperationType.GET, metaPath);
+      }
       return {
         source: 'verified-local',
         records: EMBEDDED_MASTER_DATA,
         version: 1,
       };
     }
-    const rawMeta = metaSnap.data() as Record<string, unknown>;
-    metaData = {
-      fiscalYear: toSafeInt(rawMeta.fiscalYear, 2560, 2650),
-      title: clampString(rawMeta.title, 300),
-      expectedCount: toSafeInt(rawMeta.expectedCount, 0, 10000),
-      expectedAttendees: toSafeInt(rawMeta.expectedAttendees, 0, 10000000),
-      expectedHours: toSafeNumber(rawMeta.expectedHours, 0, 1000000),
-      version: toSafeInt(rawMeta.version, 1, 1000000),
-      published: rawMeta.published === true,
-    };
-  } catch (error) {
-    if (isPermissionDeniedError(error)) {
-      handleFirestoreError(error, OperationType.GET, metaPath);
-    }
-    return {
-      source: 'verified-local',
-      records: EMBEDDED_MASTER_DATA,
-      version: 1,
-    };
   }
 
   if (!metaData || !metaData.published || metaData.expectedCount <= 0) {
@@ -200,12 +207,16 @@ export async function loadVerifiedReportFromFirestore(): Promise<VerifiedReportR
     const actualAttendees = normalized.reduce((s, r) => s + r.attendees, 0);
     const actualHours = Math.round(normalized.reduce((s, r) => s + r.hours, 0) * 10) / 10;
     const expectedHoursRounded = Math.round(metaData.expectedHours * 10) / 10;
+    const allSpeakerMetaValid = normalized.every(
+      (r) => r.speakers.length === 0 || r.speakerMeta.length > 0
+    );
 
-    // Strict Integrity Guard: only use cloud records if count, attendees, and hours match checksums exactly
+    // Strict Integrity Guard: only use cloud records if count, attendees, hours, and speaker metadata match checksums
     const isIntegrityValid =
       normalized.length === metaData.expectedCount &&
       actualAttendees === metaData.expectedAttendees &&
-      Math.abs(actualHours - expectedHoursRounded) < 0.2;
+      Math.abs(actualHours - expectedHoursRounded) < 0.2 &&
+      allSpeakerMetaValid;
 
     if (!isIntegrityValid) {
       return {
@@ -350,11 +361,9 @@ export function subscribeToReportUpdates(
         return;
       }
 
-      const raw = metaSnap.data() as Record<string, unknown>;
-      const published = raw.published === true;
-      const version = toSafeInt(raw.version, 1, 1000000);
+      const parsedMeta = parseReportMeta(metaSnap.data() as Record<string, unknown>);
 
-      if (!published) {
+      if (!parsedMeta.published) {
         if (lastLoadedVersion !== 0) {
           lastLoadedVersion = 0;
           onUpdate({
@@ -366,12 +375,12 @@ export function subscribeToReportUpdates(
         return;
       }
 
-      if (lastLoadedVersion === version) {
+      if (lastLoadedVersion === parsedMeta.version) {
         return;
       }
-      lastLoadedVersion = version;
+      lastLoadedVersion = parsedMeta.version;
 
-      void loadVerifiedReportFromFirestore()
+      void loadVerifiedReportFromFirestore(parsedMeta)
         .then((res) => {
           if (!cancelled) {
             onUpdate(res);

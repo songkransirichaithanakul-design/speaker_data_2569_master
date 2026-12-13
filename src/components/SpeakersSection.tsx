@@ -1,14 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import { LectureRecord } from '../data/masterData';
 import {
+  AffiliationFilter,
   aggregateSpeakers,
   fmtHours,
   fmtNum,
   getCatBadgeClass,
 } from '../utils/reportHelpers';
+import { CentralIcon, RegionalIcon, SpeakerGroupBadge } from './AffiliationBadge';
 
 interface SpeakersSectionProps {
   filteredData: LectureRecord[];
+  affiliationFilter: AffiliationFilter;
   onOpenSpeaker: (name: string) => void;
 }
 
@@ -16,20 +19,22 @@ type SpeakerSort = 'sessions' | 'attendees' | 'hours' | 'name';
 
 export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
   filteredData,
+  affiliationFilter,
   onOpenSpeaker,
 }) => {
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<SpeakerSort>('sessions');
 
   const list = useMemo(() => {
-    let items = aggregateSpeakers(filteredData);
+    let items = aggregateSpeakers(filteredData, affiliationFilter);
     const q = search.trim().toLowerCase();
     if (q) {
       items = items.filter(
         (s) =>
           s.name.toLowerCase().includes(q) ||
           (s.pos || '').toLowerCase().includes(q) ||
-          (s.unit || '').toLowerCase().includes(q)
+          (s.unit || '').toLowerCase().includes(q) ||
+          (s.group === 'REGIONAL' ? 'ส่วนภูมิภาค' : 'ส่วนกลาง').includes(q)
       );
     }
 
@@ -43,7 +48,16 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
       items.sort((a, b) => a.name.localeCompare(b.name, 'th'));
     }
     return items;
-  }, [filteredData, search, sortBy]);
+  }, [filteredData, affiliationFilter, search, sortBy]);
+
+  const centralCount = useMemo(
+    () => list.filter((s) => s.group === 'CENTRAL').length,
+    [list]
+  );
+  const regionalCount = useMemo(
+    () => list.filter((s) => s.group === 'REGIONAL').length,
+    [list]
+  );
 
   return (
     <section className="space-y-5">
@@ -54,7 +68,7 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
               ทำเนียบและสถิติวิทยากรรายบุคคล
             </h2>
             <p className="text-xs text-slate-500">
-              แสดงจำนวนครั้ง หน่วยงานที่ไปบรรยาย ชั่วโมงบรรยาย และยอดผู้รับฟังสะสมของแต่ละบุคคล (กรณีบรรยายร่วมกันเป็นทีม ยอดผู้รับฟังจะแสดงตรงกันในวิทยากรแต่ละท่านของรอบนั้น)
+              แสดงจำนวนครั้ง หน่วยงานที่ไปบรรยาย ชั่วโมงบรรยาย กลุ่มสังกัดส่วนกลาง/ส่วนภูมิภาค และยอดผู้รับฟังสะสมของแต่ละบุคคล
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 no-print">
@@ -93,12 +107,28 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
           </div>
         </div>
 
+        {/* Summary strip showing Central vs Regional lecturer counts */}
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-display text-slate-600">
+          <span>
+            รวม <strong className="text-slate-900 tabular-nums">{fmtNum(list.length)}</strong> ท่าน
+          </span>
+          <span className="inline-flex items-center gap-1 text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md tabular-nums">
+            <CentralIcon className="w-3.5 h-3.5" />
+            ส่วนกลาง {fmtNum(centralCount)} ท่าน
+          </span>
+          <span className="inline-flex items-center gap-1 text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-md tabular-nums">
+            <RegionalIcon className="w-3.5 h-3.5" />
+            ส่วนภูมิภาค {fmtNum(regionalCount)} ท่าน
+          </span>
+        </div>
+
         <div className="mt-4 overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50 text-slate-600 font-display text-xs uppercase">
               <tr>
                 <th className="px-4 py-3 text-left w-12">#</th>
                 <th className="px-4 py-3 text-left">ชื่อ-สกุล วิทยากร</th>
+                <th className="px-4 py-3 text-left">กลุ่มสังกัด</th>
                 <th className="px-4 py-3 text-left">ตำแหน่ง / สังกัด</th>
                 <th className="px-4 py-3 text-center">จำนวนครั้ง</th>
                 <th className="px-4 py-3 text-center">หน่วยงาน</th>
@@ -111,8 +141,8 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
             <tbody className="divide-y divide-slate-100 bg-white">
               {list.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-slate-400">
-                    ไม่พบข้อมูลวิทยากรที่ตรงกับคำค้นหา
+                  <td colSpan={10} className="px-4 py-8 text-center text-slate-400">
+                    ไม่พบข้อมูลวิทยากรที่ตรงกับเงื่อนไข
                   </td>
                 </tr>
               ) : (
@@ -133,11 +163,20 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
                         </div>
                       )}
                     </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      <SpeakerGroupBadge group={s.group} />
+                    </td>
                     <td className="px-4 py-3 text-xs text-slate-600">
                       {[s.pos, s.unit].filter(Boolean).join(' / ') || '-'}
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-display font-bold bg-blue-100 text-blue-800 tabular-nums">
+                      <span
+                        className={`inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-display font-bold tabular-nums ${
+                          s.group === 'REGIONAL'
+                            ? 'bg-teal-100 text-teal-800'
+                            : 'bg-blue-100 text-blue-800'
+                        }`}
+                      >
                         {s.sessions}
                       </span>
                     </td>

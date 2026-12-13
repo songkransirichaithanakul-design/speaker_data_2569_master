@@ -2,21 +2,27 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Chart from 'chart.js/auto';
 import { LectureRecord } from '../data/masterData';
 import {
+  AffiliationFilter,
   AggregatedSpeaker,
   CAT_COLORS,
   CAT_LABELS,
   QuarterFilter,
   aggregateSpeakers,
+  computeAffiliationComparison,
   fmtHours,
   fmtNum,
   parseCategories,
 } from '../utils/reportHelpers';
+import { CentralIcon, RegionalIcon } from './AffiliationBadge';
 
 interface OverviewSectionProps {
   allData: LectureRecord[];
+  quarterScopedData: LectureRecord[];
   filteredData: LectureRecord[];
   currentQuarter: QuarterFilter;
+  affiliationFilter: AffiliationFilter;
   onSelectQuarter: (q: QuarterFilter) => void;
+  onSelectAffiliation: (aff: AffiliationFilter) => void;
   onOpenSpeaker: (name: string) => void;
   onSelectAgency: (agency: string) => void;
   onSelectCategory: (cat: string) => void;
@@ -45,7 +51,6 @@ const AnimatedNumber: React.FC<{
 
     const tick = (now: number) => {
       const progress = Math.min(1, (now - startTime) / duration);
-      // Cubic ease-out for crisp executive deceleration
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = startVal + (endVal - startVal) * eased;
       setDisplay(progress < 1 ? current : endVal);
@@ -68,9 +73,12 @@ const AnimatedNumber: React.FC<{
 
 export const OverviewSection: React.FC<OverviewSectionProps> = ({
   allData,
+  quarterScopedData,
   filteredData,
   currentQuarter,
+  affiliationFilter,
   onSelectQuarter,
+  onSelectAffiliation,
   onOpenSpeaker,
   onSelectAgency,
   onSelectCategory,
@@ -82,13 +90,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   const topSpeakersRef = useRef<HTMLCanvasElement | null>(null);
   const topAgenciesRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Persistent Chart.js instances so updates morph smoothly in real time without flicker
   const quarterlyChartRef = useRef<Chart | null>(null);
   const categoryChartRef = useRef<Chart | null>(null);
   const topSpeakersChartRef = useRef<Chart | null>(null);
   const topAgenciesChartRef = useRef<Chart | null>(null);
 
-  // Latest callbacks & lookup refs for persistent Chart.js click handlers
   const callbacksRef = useRef({
     currentQuarter,
     onSelectQuarter,
@@ -111,7 +117,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   const topSpeakersDataRef = useRef<AggregatedSpeaker[]>([]);
   const topAgenciesDataRef = useRef<{ name: string; sessions: number; attendees: number }[]>([]);
 
-  const speakersList = useMemo(() => aggregateSpeakers(filteredData), [filteredData]);
+  const speakersList = useMemo(
+    () => aggregateSpeakers(filteredData, affiliationFilter),
+    [filteredData, affiliationFilter]
+  );
+
+  const comparison = useMemo(
+    () => computeAffiliationComparison(quarterScopedData),
+    [quarterScopedData]
+  );
 
   const stats = useMemo(() => {
     const totalSessions = filteredData.length;
@@ -147,7 +161,6 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   }, [filteredData]);
   categoryEntriesRef.current = categoryEntries;
 
-  // Cleanup all 4 persistent charts only on unmount
   useEffect(() => {
     return () => {
       quarterlyChartRef.current?.destroy();
@@ -161,7 +174,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     };
   }, []);
 
-  // Chart 1: Quarterly Trend (Mixed Bar + Line) — Smooth real-time morphing
+  // Chart 1: Quarterly Trend (Mixed Bar + Line)
   useEffect(() => {
     const canvas = quarterlyRef.current;
     if (!canvas) return;
@@ -172,9 +185,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         .filter((d) => Number(d.q) === q)
         .reduce((s, d) => s + Number(d.attendees || 0), 0)
     );
+    const activeBarColor =
+      affiliationFilter === 'REGIONAL' ? 'rgba(13, 148, 136, 0.88)' : 'rgba(37, 99, 235, 0.88)';
     const barColors = quarters.map((q) =>
       currentQuarter === 'ALL' || Number(currentQuarter) === q
-        ? 'rgba(37, 99, 235, 0.88)'
+        ? activeBarColor
         : 'rgba(148, 163, 184, 0.3)'
     );
     const pointRadii = quarters.map((q) =>
@@ -253,6 +268,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         scales: {
           y: {
             beginAtZero: true,
+            ticks: { precision: 0 },
             title: { display: true, text: 'จำนวนครั้ง', font: { family: 'Prompt', size: 11 } },
             grid: { color: '#f1f5f9' },
           },
@@ -273,9 +289,9 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         },
       },
     });
-  }, [allData, currentQuarter]);
+  }, [allData, currentQuarter, affiliationFilter]);
 
-  // Chart 2: Category Doughnut — Smooth real-time arc morphing
+  // Chart 2: Category Doughnut
   useEffect(() => {
     const canvas = categoryRef.current;
     if (!canvas) return;
@@ -345,7 +361,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     });
   }, [categoryEntries]);
 
-  // Chart 3: Top 10 Speakers Horizontal Bar — Smooth real-time morphing
+  // Chart 3: Top 10 Speakers Horizontal Bar (color-coded by Central Blue vs Regional Teal)
   useEffect(() => {
     const canvas = topSpeakersRef.current;
     if (!canvas) return;
@@ -356,11 +372,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
     const labels = top.map((s) => s.name);
     const data = top.map((s) => s.sessions);
+    const bgColors = top.map((s) => (s.group === 'REGIONAL' ? '#0d9488' : '#1d4ed8'));
+    const hoverColors = top.map((s) => (s.group === 'REGIONAL' ? '#0f766e' : '#1e40af'));
 
     if (topSpeakersChartRef.current) {
       const chart = topSpeakersChartRef.current;
       chart.data.labels = labels;
       chart.data.datasets[0].data = data;
+      chart.data.datasets[0].backgroundColor = bgColors;
+      chart.data.datasets[0].hoverBackgroundColor = hoverColors;
       chart.update();
       return;
     }
@@ -373,8 +393,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           {
             label: 'จำนวนครั้ง',
             data,
-            backgroundColor: '#1d4ed8',
-            hoverBackgroundColor: '#1e40af',
+            backgroundColor: bgColors,
+            hoverBackgroundColor: hoverColors,
             borderRadius: 6,
             barThickness: 18,
           },
@@ -405,7 +425,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               afterLabel: (ctx) => {
                 const s = topSpeakersDataRef.current[ctx.dataIndex];
                 if (!s) return '';
-                return `ผู้รับฟังรวม: ${fmtNum(s.attendees)} คน | ${fmtHours(s.hours)} ชม.`;
+                const grpLabel = s.group === 'REGIONAL' ? 'ส่วนภูมิภาค' : 'ส่วนกลาง';
+                return `สังกัด: ${grpLabel}${s.unit ? ` (${s.unit})` : ''} | ผู้ฟัง: ${fmtNum(s.attendees)} คน | ${fmtHours(s.hours)} ชม.`;
               },
             },
           },
@@ -418,7 +439,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     });
   }, [speakersList]);
 
-  // Chart 4: Top 10 Agencies Horizontal Bar — Smooth real-time morphing
+  // Chart 4: Top 10 Agencies Horizontal Bar
   useEffect(() => {
     const canvas = topAgenciesRef.current;
     if (!canvas) return;
@@ -498,6 +519,20 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     });
   }, [filteredData]);
 
+  const centralPct = comparison.totalSessions
+    ? ((comparison.central.sessions / comparison.totalSessions) * 100).toFixed(1)
+    : '0';
+  const regionalPct = comparison.totalSessions
+    ? ((comparison.regional.sessions / comparison.totalSessions) * 100).toFixed(1)
+    : '0';
+
+  const groupLabel =
+    affiliationFilter === 'CENTRAL'
+      ? 'วิทยากรสังกัดส่วนกลาง'
+      : affiliationFilter === 'REGIONAL'
+        ? 'วิทยากรสังกัดส่วนภูมิภาค'
+        : 'วิทยากรทั้งหมด (ส่วนกลางและส่วนภูมิภาค)';
+
   return (
     <section className="space-y-6">
       {/* 4 ANIMATED KPI CARDS */}
@@ -527,7 +562,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               ? `เฉลี่ย ${(stats.totalSessions / 4).toFixed(1)} ครั้ง / ไตรมาส`
               : `คิดเป็น ${
                   allData.length ? ((stats.totalSessions / allData.length) * 100).toFixed(1) : '0'
-                }% ของทั้งปีงบประมาณ`}
+                }% ของกลุ่มที่เลือก`}
           </p>
         </div>
 
@@ -610,13 +645,200 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         </div>
       </div>
 
+      {/* CENTRAL VS REGIONAL EXECUTIVE COMPARISON STRIP */}
+      <div className="card p-5 animate-card-rise animate-delay-1">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 className="text-base font-display font-semibold text-slate-900">
+              จำแนกกลุ่มวิทยากรตามสังกัด: ส่วนกลาง และ ส่วนภูมิภาค
+            </h3>
+            <p className="text-xs text-slate-500">
+              คลิกที่การ์ดแต่ละกลุ่มเพื่อกรองข้อมูลทั้งแดชบอร์ดแบบเชื่อมโยงทันที
+              {comparison.jointSessions > 0 && (
+                <span>
+                  {' '}
+                  (มีการบรรยายร่วมคณะส่วนกลาง–ภูมิภาค{' '}
+                  <strong className="text-amber-700 font-semibold">
+                    {fmtNum(comparison.jointSessions)} ครั้ง
+                  </strong>{' '}
+                  โดยยอดรวมทั้งหมดยังคงเป็น {fmtNum(comparison.totalSessions)} ครั้งไม่นับซ้ำ)
+                </span>
+              )}
+            </p>
+          </div>
+          {affiliationFilter !== 'ALL' && (
+            <button
+              type="button"
+              onClick={() => onSelectAffiliation('ALL')}
+              className="text-xs font-display font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap self-start sm:self-auto"
+            >
+              แสดงรวมทั้งสองกลุ่ม
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Central Group Card */}
+          <button
+            type="button"
+            onClick={() =>
+              onSelectAffiliation(affiliationFilter === 'CENTRAL' ? 'ALL' : 'CENTRAL')
+            }
+            className={`text-left rounded-xl p-4 border-2 transition cursor-pointer ${
+              affiliationFilter === 'CENTRAL'
+                ? 'border-blue-600 bg-blue-50/70 shadow-sm'
+                : 'border-slate-200 bg-slate-50/60 hover:border-blue-300 hover:bg-blue-50/30'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                  <CentralIcon className="w-6 h-6" />
+                </span>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-display font-bold text-slate-900 text-base">
+                      วิทยากรสังกัดส่วนกลาง
+                    </span>
+                    {affiliationFilter === 'CENTRAL' && (
+                      <span className="text-[10px] font-display font-semibold bg-blue-600 text-white px-2 py-0.5 rounded-md">
+                        กำลังแสดง
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    สตง. / สตผ. / สตส. / สตม. / สตน. / สกม. และสำนักส่วนกลาง
+                  </p>
+                </div>
+              </div>
+              <div className="text-right shrink-0">
+                <div className="text-2xl font-display font-bold text-blue-700 tabular-nums">
+                  <AnimatedNumber
+                    value={comparison.central.sessions}
+                    formatter={(n) => fmtNum(Math.round(n))}
+                  />
+                  <span className="text-xs font-normal text-slate-500 ml-1">ครั้ง</span>
+                </div>
+                <div className="text-[11px] font-display text-blue-600 tabular-nums">
+                  {centralPct}% ของรอบบรรยาย
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3 h-2 w-full bg-slate-200/80 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-blue-600 rounded-full transition-all duration-700"
+                style={{ width: `${Math.min(100, Number(centralPct))}%` }}
+              />
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+              <div>
+                <span className="text-slate-500 block">จำนวนวิทยากร</span>
+                <strong className="font-display text-slate-900">
+                  {fmtNum(comparison.central.speakers)} ท่าน
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">ผู้รับฟังรวม</span>
+                <strong className="font-display text-slate-900">
+                  {fmtNum(comparison.central.attendees)} คน
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">ชั่วโมงบรรยาย</span>
+                <strong className="font-display text-slate-900">
+                  {fmtHours(comparison.central.hours)} ชม.
+                </strong>
+              </div>
+            </div>
+          </button>
+
+          {/* Regional Group Card */}
+          <button
+            type="button"
+            onClick={() =>
+              onSelectAffiliation(affiliationFilter === 'REGIONAL' ? 'ALL' : 'REGIONAL')
+            }
+            className={`text-left rounded-xl p-4 border-2 transition cursor-pointer ${
+              affiliationFilter === 'REGIONAL'
+                ? 'border-teal-600 bg-teal-50/80 shadow-sm'
+                : 'border-slate-200 bg-slate-50/60 hover:border-teal-300 hover:bg-teal-50/30'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-11 h-11 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                  <RegionalIcon className="w-6 h-6" />
+                </span>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-display font-bold text-slate-900 text-base">
+                      วิทยากรสังกัดส่วนภูมิภาค
+                    </span>
+                    {affiliationFilter === 'REGIONAL' && (
+                      <span className="text-[10px] font-display font-semibold bg-teal-600 text-white px-2 py-0.5 rounded-md">
+                        กำลังแสดง
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    สำนักตรวจเงินแผ่นดินจังหวัด (สตจ.) และสำนักตรวจเงินแผ่นดินภูมิภาค (สตภ.)
+                  </p>
+                </div>
+              </div>
+              <div className="text-right shrink-0">
+                <div className="text-2xl font-display font-bold text-teal-700 tabular-nums">
+                  <AnimatedNumber
+                    value={comparison.regional.sessions}
+                    formatter={(n) => fmtNum(Math.round(n))}
+                  />
+                  <span className="text-xs font-normal text-slate-500 ml-1">ครั้ง</span>
+                </div>
+                <div className="text-[11px] font-display text-teal-700 tabular-nums">
+                  {regionalPct}% ของรอบบรรยาย
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3 h-2 w-full bg-slate-200/80 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-teal-600 rounded-full transition-all duration-700"
+                style={{ width: `${Math.min(100, Number(regionalPct))}%` }}
+              />
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+              <div>
+                <span className="text-slate-500 block">จำนวนวิทยากร</span>
+                <strong className="font-display text-slate-900">
+                  {fmtNum(comparison.regional.speakers)} ท่าน
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">ผู้รับฟังรวม</span>
+                <strong className="font-display text-slate-900">
+                  {fmtNum(comparison.regional.attendees)} คน
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">ชั่วโมงบรรยาย</span>
+                <strong className="font-display text-slate-900">
+                  {fmtHours(comparison.regional.hours)} ชม.
+                </strong>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
       {/* CHARTS ROW 1: QUARTERLY TREND + CATEGORY BREAKDOWN */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="card p-5 lg:col-span-2 animate-card-rise animate-delay-2">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h3 className="text-base font-display font-semibold text-slate-900">
-                แนวโน้มการจัดส่งวิทยากรและผู้รับฟังรายไตรมาส (ปีงบประมาณ 2569)
+                แนวโน้มการจัดส่งวิทยากรและผู้รับฟังรายไตรมาส — {groupLabel}
               </h3>
               <p className="text-xs text-slate-500">
                 เปรียบเทียบจำนวนครั้ง (แท่ง) และจำนวนผู้รับฟังการบรรยาย (เส้น) — คลิกแท่งกราฟเพื่อกรองไตรมาส
@@ -675,10 +897,18 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           <div className="flex items-center justify-between mb-4 gap-2">
             <div>
               <h3 className="text-base font-display font-semibold text-slate-900">
-                10 อันดับวิทยากรที่ปฏิบัติหน้าที่มากที่สุด
+                {affiliationFilter === 'REGIONAL'
+                  ? 'อันดับวิทยากรสังกัดส่วนภูมิภาคทั้งหมด'
+                  : '10 อันดับวิทยากรที่ปฏิบัติหน้าที่มากที่สุด'}
               </h3>
-              <p className="text-xs text-slate-500">
-                คลิกที่แท่งกราฟเพื่อดูประวัติการบรรยายและรายชื่อหน่วยงานทั้งหมด
+              <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>คลิกที่แท่งกราฟเพื่อดูประวัติการบรรยาย</span>
+                <span className="inline-flex items-center gap-1 text-blue-700 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-blue-700 inline-block" /> ส่วนกลาง
+                </span>
+                <span className="inline-flex items-center gap-1 text-teal-700 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-teal-600 inline-block" /> ส่วนภูมิภาค
+                </span>
               </p>
             </div>
             <button
