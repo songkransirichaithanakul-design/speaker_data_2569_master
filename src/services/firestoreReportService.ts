@@ -186,7 +186,12 @@ export async function loadVerifiedReportFromFirestore(
     }
   }
 
-  if (!metaData || !metaData.published || metaData.expectedCount <= 0) {
+  if (
+    !metaData ||
+    !metaData.published ||
+    metaData.expectedCount <= 0 ||
+    metaData.expectedCount < EMBEDDED_MASTER_DATA.length
+  ) {
     return {
       source: 'verified-local',
       records: EMBEDDED_MASTER_DATA,
@@ -199,7 +204,7 @@ export async function loadVerifiedReportFromFirestore(
     const q = query(
       collection(db, recordsPath),
       where('published', '==', true),
-      limit(250)
+      limit(1000)
     );
     const snap = await getDocs(q);
     const normalized = validateAndNormalizeDataset(snap.docs.map((d) => d.data()));
@@ -244,11 +249,13 @@ export async function loadVerifiedReportFromFirestore(
 }
 
 /**
- * Atomically publishes all 165 official FY 2569 records and integrity metadata into Firestore
- * using a single WriteBatch so partial/corrupted writes are impossible.
+ * Publishes all validated report records (either official embedded dataset or verified Excel import)
+ * and integrity metadata into Firestore, removing stale IDs so checksums always match cleanly.
  * Requires verified admin sign-in.
  */
-export async function syncOfficialDatasetToFirestore(): Promise<{
+export async function syncOfficialDatasetToFirestore(
+  recordsToSync: LectureRecord[] = EMBEDDED_MASTER_DATA
+): Promise<{
   count: number;
   attendees: number;
   hours: number;
@@ -259,7 +266,11 @@ export async function syncOfficialDatasetToFirestore(): Promise<{
     throw new Error('กรุณาเข้าสู่ระบบด้วยบัญชีผู้ดูแลที่ยืนยันตัวตนแล้วก่อนซิงค์ข้อมูล');
   }
 
-  const sanitized = validateAndNormalizeDataset(EMBEDDED_MASTER_DATA);
+  const sanitized = validateAndNormalizeDataset(recordsToSync);
+  if (sanitized.length === 0) {
+    throw new Error('ไม่พบข้อมูลที่ถูกต้องสำหรับซิงค์ขึ้น Firebase');
+  }
+
   const totalAttendees = sanitized.reduce((s, r) => s + r.attendees, 0);
   const totalHours = Math.round(sanitized.reduce((s, r) => s + r.hours, 0) * 100) / 100;
 
@@ -276,51 +287,84 @@ export async function syncOfficialDatasetToFirestore(): Promise<{
     }
   }
 
-  // Atomic batch commit (165 lecture records + 1 metadata doc = 166 operations <= 500 Firestore batch limit)
-  const batch = writeBatch(db);
-  const ts = serverTimestamp();
-
-  for (const rec of sanitized) {
-    const ref = doc(db, 'lecture_records', rec.id);
-    batch.set(ref, {
-      id: rec.id,
-      fiscalYear: FISCAL_YEAR,
-      q: rec.q,
-      seq: rec.seq,
-      date: rec.date,
-      agency: rec.agency,
-      project: rec.project,
-      topic: rec.topic,
-      cat: rec.cat,
-      speakers: rec.speakers,
-      speakerMeta: rec.speakerMeta,
-      hours: rec.hours,
-      exec: rec.exec,
-      staff: rec.staff,
-      other: rec.other,
-      attendees: rec.attendees,
-      note: rec.note,
-      published: true,
-      updatedByUid: currentUser.uid,
-      updatedAt: ts,
-    });
+  // Identify stale records in Firestore that are absent from the new dataset
+  const newIdSet = new Set(sanitized.map((r) => r.id));
+  const staleIds: string[] = [];
+  try {
+    const existingSnap = await getDocs(query(collection(db, 'lecture_records'), limit(1000)));
+    for (const d of existingSnap.docs) {
+      if (!newIdSet.has(d.id)) {
+        staleIds.push(d.id);
+      }
+    }
+  } catch (error) {
+    if (isPermissionDeniedError(error)) {
+      handleFirestoreError(error, OperationType.LIST, 'lecture_records');
+    }
   }
 
-  const metaRef = doc(db, 'report_meta', REPORT_ID);
-  batch.set(metaRef, {
-    fiscalYear: FISCAL_YEAR,
-    title: REPORT_TITLE,
-    expectedCount: sanitized.length,
-    expectedAttendees: totalAttendees,
-    expectedHours: totalHours,
-    version: nextVersion,
-    published: true,
-    updatedByUid: currentUser.uid,
-    updatedAt: ts,
-  });
+  const ts = serverTimestamp();
+  const MAX_OPS_PER_BATCH = 450;
+
+  // Build ordered list of write/delete operations; commit metadata doc in the final batch
+  type BatchOp =
+    | { kind: 'setRecord'; rec: LectureRecord }
+    | { kind: 'deleteStale'; id: string }
+    | { kind: 'setMeta' };
+
+  const ops: BatchOp[] = [
+    ...sanitized.map((rec): BatchOp => ({ kind: 'setRecord', rec })),
+    ...staleIds.map((id): BatchOp => ({ kind: 'deleteStale', id })),
+    { kind: 'setMeta' },
+  ];
 
   try {
-    await batch.commit();
+    for (let i = 0; i < ops.length; i += MAX_OPS_PER_BATCH) {
+      const chunk = ops.slice(i, i + MAX_OPS_PER_BATCH);
+      const batch = writeBatch(db);
+      for (const op of chunk) {
+        if (op.kind === 'setRecord') {
+          const rec = op.rec;
+          batch.set(doc(db, 'lecture_records', rec.id), {
+            id: rec.id,
+            fiscalYear: FISCAL_YEAR,
+            q: rec.q,
+            seq: rec.seq,
+            date: rec.date,
+            agency: rec.agency,
+            project: rec.project,
+            topic: rec.topic,
+            cat: rec.cat,
+            speakers: rec.speakers,
+            speakerMeta: rec.speakerMeta,
+            hours: rec.hours,
+            exec: rec.exec,
+            staff: rec.staff,
+            other: rec.other,
+            attendees: rec.attendees,
+            note: rec.note,
+            published: true,
+            updatedByUid: currentUser.uid,
+            updatedAt: ts,
+          });
+        } else if (op.kind === 'deleteStale') {
+          batch.delete(doc(db, 'lecture_records', op.id));
+        } else {
+          batch.set(doc(db, 'report_meta', REPORT_ID), {
+            fiscalYear: FISCAL_YEAR,
+            title: REPORT_TITLE,
+            expectedCount: sanitized.length,
+            expectedAttendees: totalAttendees,
+            expectedHours: totalHours,
+            version: nextVersion,
+            published: true,
+            updatedByUid: currentUser.uid,
+            updatedAt: ts,
+          });
+        }
+      }
+      await batch.commit();
+    }
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, 'lecture_records+report_meta');
   }

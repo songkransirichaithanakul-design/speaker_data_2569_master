@@ -3,6 +3,7 @@ import { LectureRecord } from '../data/masterData';
 import {
   AffiliationFilter,
   aggregateSpeakers,
+  countUniqueProjects,
   fmtHours,
   fmtNum,
   getCatBadgeClass,
@@ -84,6 +85,10 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
     return list;
   }, [filteredData, search, catFilter, agencyFilter, speakerFilter]);
 
+  const uniqueProjects = useMemo(
+    () => countUniqueProjects(displayedList),
+    [displayedList]
+  );
   const sumAtt = useMemo(
     () => displayedList.reduce((s, d) => s + Number(d.attendees || 0), 0),
     [displayedList]
@@ -154,6 +159,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
             <option value="FA">FA — การเงินและการบัญชี</option>
             <option value="FC">FC — วินัยการเงินการคลังภาครัฐ</option>
             <option value="PA">PA — การตรวจสอบการดำเนินงาน</option>
+            <option value="IC">IC — การควบคุมภายใน</option>
             <option value="Other">Other — อื่นๆ</option>
             <option value="N/A">N/A — ไม่ระบุ</option>
           </select>
@@ -183,7 +189,8 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
         </div>
 
         <div className="mt-3 text-xs text-slate-500 font-display tabular-nums">
-          พบข้อมูล <strong>{fmtNum(displayedList.length)}</strong> รายการ | ผู้รับฟังรวม{' '}
+          พบข้อมูล <strong>{fmtNum(displayedList.length)}</strong> ครั้ง/รุ่น (
+          <strong>{fmtNum(uniqueProjects)}</strong> โครงการ/หลักสูตร) | ผู้รับฟังรวม{' '}
           <strong>{fmtNum(sumAtt)}</strong> คน | ชั่วโมงบรรยายรวม{' '}
           <strong>{fmtHours(sumHrs)}</strong> ชม.
         </div>

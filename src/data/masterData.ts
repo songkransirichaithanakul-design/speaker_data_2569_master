@@ -1,3 +1,5 @@
+import { REGIONAL_MASTER_DATA } from './regionalMasterData';
+
 export interface SpeakerMeta {
   n: string;
   p: string;
@@ -23,7 +25,7 @@ export interface LectureRecord {
   note: string;
 }
 
-export const EMBEDDED_MASTER_DATA: LectureRecord[] = [
+const BASE_MASTER_DATA: LectureRecord[] = [
   {
     "id": "Q1-01",
     "q": 1,
@@ -4434,7 +4436,7 @@ export const EMBEDDED_MASTER_DATA: LectureRecord[] = [
     "seq": 20,
     "project": "การอบรมเชิงปฏิบัติการเพื่อป้องกันการทุจริตและประพฤติมิชอบ ด้านงบประมาณ การเงิน และพัสดุ ภายใต้โครงการป้องกันการทุจริตและประพฤติมิชอบในการปฏิบัติราชการ",
     "topic": "แนวทางการป้องกันการทุจริตประพฤติมิชอบในการบริหารด้านงบประมาณ การเงิน และพัสดุ ของหน่วยงานภาครัฐ",
-    "cat": "FA, CA",
+    "cat": "FA, CA, FC",
     "agency": "กรมการปกครอง",
     "speakers": [
       "นายชาญยุทธ เชี่ยวชาญวัฒนา"
@@ -4446,13 +4448,13 @@ export const EMBEDDED_MASTER_DATA: LectureRecord[] = [
         "u": "สตภ.7"
       }
     ],
-    "date": "25 ส.ค. 69 / (รุ่นที่ 1) / 1 ก.ย. 69 / (รุ่นที่ 2)",
-    "hours": 7,
+    "date": "25 ส.ค. 69 (รุ่นที่ 1) / 1 ก.ย. 69 (รุ่นที่ 2)",
+    "hours": 16,
     "exec": 0,
     "staff": 240,
     "other": 0,
     "attendees": 240,
-    "note": "ส่วนภูมิภาค"
+    "note": "ส่วนภูมิภาค (2 รุ่น)"
   },
   {
     "id": "Q4-21",
@@ -5011,3 +5013,8 @@ export const EMBEDDED_MASTER_DATA: LectureRecord[] = [
     "note": ""
   }
 ];
+
+export const EMBEDDED_MASTER_DATA: LectureRecord[] = [
+  ...BASE_MASTER_DATA,
+  ...REGIONAL_MASTER_DATA,
+].sort((a, b) => a.q - b.q || a.seq - b.seq || a.id.localeCompare(b.id));

@@ -13,6 +13,7 @@ import {
   QuarterFilter,
   aggregateSpeakers,
   computeAffiliationComparison,
+  countUniqueProjects,
   fmtNum,
   matchesAffiliationFilter,
 } from './utils/reportHelpers';
@@ -120,6 +121,7 @@ export default function App() {
   }, [selectedSpeakerName, filteredData, affiliationFilter, quarterScopedData]);
 
   const totalSessionsAll = allData.length;
+  const totalProjectsAll = useMemo(() => countUniqueProjects(allData), [allData]);
   const totalAttendeesAll = useMemo(
     () => allData.reduce((s, d) => s + Number(d.attendees || 0), 0),
     [allData]
@@ -325,6 +327,7 @@ export default function App() {
               isAdmin={isAdmin}
               dataSource={dataSource}
               dataVersion={dataVersion}
+              recordCount={EMBEDDED_MASTER_DATA.length}
               syncing={syncing}
               syncMessage={syncMessage}
               syncError={syncError}
@@ -630,10 +633,10 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <span>
             ระบบรายงานการจัดส่งวิทยากรภายนอก (จำแนกส่วนกลางและส่วนภูมิภาค) ประจำปีงบประมาณ พ.ศ. 2569 — ข้อมูลครบ 4 ไตรมาส (
-            {fmtNum(totalSessionsAll)} ครั้ง | {fmtNum(totalAttendeesAll)} คน)
+            {fmtNum(totalProjectsAll)} โครงการ/หลักสูตร | {fmtNum(totalSessionsAll)} ครั้ง/รุ่น | {fmtNum(totalAttendeesAll)} คน)
           </span>
           <span>
-            หมายเหตุรหัสวิชา: CA=พัสดุ | FA=การเงินและบัญชี | FC=วินัยการเงินการคลังฯ | PA=ดำเนินงาน | Other=อื่นๆ | N/A=ไม่มีข้อมูล
+            หมายเหตุรหัสวิชา: CA=พัสดุ | FA=การเงินและบัญชี | FC=วินัยการเงินการคลังฯ | PA=ดำเนินงาน | IC=ควบคุมภายใน | Other=อื่นๆ | N/A=ไม่มีข้อมูล
           </span>
         </div>
       </footer>

@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { User } from 'firebase/auth';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
+import { fmtNum } from '../utils/reportHelpers';
 
 export interface FirebaseAdminSyncProps {
   user: User | null;
   isAdmin: boolean;
   dataSource: 'firebase' | 'verified-local';
   dataVersion: number;
+  recordCount: number;
   syncing: boolean;
   syncMessage: string | null;
   syncError: string | null;
@@ -20,6 +22,7 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
   isAdmin,
   dataSource,
   dataVersion,
+  recordCount,
   syncing,
   syncMessage,
   syncError,
@@ -275,8 +278,8 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                         className="w-full py-2.5 px-4 rounded-lg text-xs font-display font-semibold bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white shadow-sm transition cursor-pointer"
                       >
                         {syncing
-                          ? 'กำลังซิงค์ข้อมูล 165 รายการขึ้น Firebase...'
-                          : 'ซิงค์ฐานข้อมูลหลัก (165 รายการ) ขึ้น Firebase Firestore'}
+                          ? `กำลังซิงค์ข้อมูล ${fmtNum(recordCount)} รายการขึ้น Firebase...`
+                          : `ซิงค์ฐานข้อมูลหลัก (${fmtNum(recordCount)} รายการ) ขึ้น Firebase Firestore`}
                       </button>
                     ) : (
                       <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">

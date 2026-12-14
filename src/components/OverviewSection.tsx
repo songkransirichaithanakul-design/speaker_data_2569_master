@@ -9,6 +9,7 @@ import {
   QuarterFilter,
   aggregateSpeakers,
   computeAffiliationComparison,
+  countUniqueProjects,
   fmtHours,
   fmtNum,
   parseCategories,
@@ -129,6 +130,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
   const stats = useMemo(() => {
     const totalSessions = filteredData.length;
+    const uniqueProjects = countUniqueProjects(filteredData);
     const totalAttendees = filteredData.reduce((s, d) => s + Number(d.attendees || 0), 0);
     const totalExec = filteredData.reduce((s, d) => s + Number(d.exec || 0), 0);
     const totalStaff = filteredData.reduce((s, d) => s + Number(d.staff || 0), 0);
@@ -136,6 +138,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     const uniqueAgencies = new Set(filteredData.map((d) => d.agency).filter(Boolean)).size;
     return {
       totalSessions,
+      uniqueProjects,
       totalAttendees,
       totalExec,
       totalStaff,
@@ -146,7 +149,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   }, [filteredData, speakersList]);
 
   const categoryEntries = useMemo(() => {
-    const counts: Record<string, number> = { CA: 0, FA: 0, FC: 0, PA: 0, Other: 0, 'N/A': 0 };
+    const counts: Record<string, number> = {
+      CA: 0,
+      FA: 0,
+      FC: 0,
+      PA: 0,
+      IC: 0,
+      Other: 0,
+      'N/A': 0,
+    };
     filteredData.forEach((d) => {
       parseCategories(d.cat).forEach((p) => {
         if (counts[p] !== undefined) counts[p] += 1;
@@ -540,7 +551,9 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         {/* KPI 1 */}
         <div className="card card-hover p-5 relative overflow-hidden animate-card-rise">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-display font-medium text-slate-500">จำนวนครั้งที่ส่งวิทยากร</p>
+            <p className="text-sm font-display font-medium text-slate-500">
+              จำนวนครั้ง / โครงการที่ส่งวิทยากร
+            </p>
             <span className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
@@ -555,12 +568,17 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             <h2 className="text-3xl font-display font-bold text-slate-900 tabular-nums">
               <AnimatedNumber value={stats.totalSessions} formatter={(n) => fmtNum(Math.round(n))} />
             </h2>
-            <span className="text-sm text-slate-500 font-display">ครั้ง</span>
+            <span className="text-sm text-slate-500 font-display">ครั้ง/รุ่น</span>
           </div>
-          <p className="text-xs text-slate-500 mt-2">
+          <p className="text-xs text-slate-500 mt-2 tabular-nums">
+            <strong className="font-display font-semibold text-blue-700">
+              <AnimatedNumber value={stats.uniqueProjects} formatter={(n) => fmtNum(Math.round(n))} />{' '}
+              โครงการ/หลักสูตร
+            </strong>{' '}
+            <span className="text-slate-300">|</span>{' '}
             {currentQuarter === 'ALL'
-              ? `เฉลี่ย ${(stats.totalSessions / 4).toFixed(1)} ครั้ง / ไตรมาส`
-              : `คิดเป็น ${
+              ? `เฉลี่ย ${(stats.totalSessions / 4).toFixed(1)} ครั้ง/ไตรมาส`
+              : `${
                   allData.length ? ((stats.totalSessions / allData.length) * 100).toFixed(1) : '0'
                 }% ของกลุ่มที่เลือก`}
           </p>
@@ -732,7 +750,13 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               />
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+              <div>
+                <span className="text-slate-500 block">โครงการ/หลักสูตร</span>
+                <strong className="font-display text-slate-900">
+                  {fmtNum(comparison.central.projects)} โครงการ
+                </strong>
+              </div>
               <div>
                 <span className="text-slate-500 block">จำนวนวิทยากร</span>
                 <strong className="font-display text-slate-900">
@@ -808,7 +832,13 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               />
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+              <div>
+                <span className="text-slate-500 block">โครงการ/หลักสูตร</span>
+                <strong className="font-display text-slate-900">
+                  {fmtNum(comparison.regional.projects)} โครงการ
+                </strong>
+              </div>
               <div>
                 <span className="text-slate-500 block">จำนวนวิทยากร</span>
                 <strong className="font-display text-slate-900">
@@ -898,7 +928,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             <div>
               <h3 className="text-base font-display font-semibold text-slate-900">
                 {affiliationFilter === 'REGIONAL'
-                  ? 'อันดับวิทยากรสังกัดส่วนภูมิภาคทั้งหมด'
+                  ? '10 อันดับวิทยากรสังกัดส่วนภูมิภาคที่ปฏิบัติหน้าที่มากที่สุด'
                   : '10 อันดับวิทยากรที่ปฏิบัติหน้าที่มากที่สุด'}
               </h3>
               <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">

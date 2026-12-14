@@ -21,6 +21,7 @@ export interface AggregatedSpeaker {
 
 export interface AffiliationGroupStats {
   sessions: number;
+  projects: number;
   exclusiveSessions: number;
   jointSessions: number;
   speakers: number;
@@ -31,6 +32,7 @@ export interface AffiliationGroupStats {
 
 export interface AffiliationComparison {
   totalSessions: number;
+  totalProjects: number;
   jointSessions: number;
   central: AffiliationGroupStats;
   regional: AffiliationGroupStats;
@@ -41,6 +43,7 @@ export const CAT_LABELS: Record<string, string> = {
   FA: 'การเงินและบัญชี (FA)',
   FC: 'วินัยการเงินการคลังฯ (FC)',
   PA: 'ตรวจสอบการดำเนินงาน (PA)',
+  IC: 'การควบคุมภายใน (IC)',
   Other: 'อื่นๆ / กฎหมาย / ธรรมาภิบาล',
   'N/A': 'ไม่ระบุ (N/A)',
 };
@@ -50,6 +53,7 @@ export const CAT_COLORS: Record<string, string> = {
   FA: '#10b981',
   FC: '#f59e0b',
   PA: '#8b5cf6',
+  IC: '#06b6d4',
   Other: '#64748b',
   'N/A': '#ef4444',
 };
@@ -67,15 +71,74 @@ export function fmtHours(h: number | undefined | null): string {
 
 export function getCatBadgeClass(cat: string): string {
   if (cat === 'N/A') return 'badge-NA';
-  if (['CA', 'FA', 'FC', 'PA', 'Other'].includes(cat)) return `badge-${cat}`;
+  if (['CA', 'FA', 'FC', 'PA', 'IC', 'Other'].includes(cat)) return `badge-${cat}`;
   return 'badge-Other';
 }
 
 export function parseCategories(catStr: string | undefined): string[] {
-  return String(catStr || 'N/A')
+  const raw = String(catStr || 'N/A').trim();
+  if (!raw || raw.toUpperCase() === 'N/A') return ['N/A'];
+
+  const parsed = raw
     .split(',')
-    .map((s) => s.trim())
+    .flatMap((part) => {
+      const trimmed = part.trim();
+      if (!trimmed) return [];
+      if (trimmed.toUpperCase() === 'N/A') return ['N/A'];
+      return trimmed.split('/');
+    })
+    .map((s) => {
+      const trimmed = s.trim();
+      if (!trimmed) return '';
+      const upper = trimmed.toUpperCase();
+      if (upper === 'OTHER' || trimmed === 'อื่นๆ') return 'Other';
+      if (upper === 'N/A') return 'N/A';
+      if (['CA', 'FA', 'FC', 'PA', 'IC'].includes(upper)) return upper;
+      return trimmed;
+    })
     .filter(Boolean);
+  return parsed.length > 0 ? Array.from(new Set(parsed)) : ['N/A'];
+}
+
+const THAI_DIGITS = '๐๑๒๓๔๕๖๗๘๙';
+
+function toArabicDigits(input: string): string {
+  return input.replace(/[๐-๙]/g, (d) => String(THAI_DIGITS.indexOf(d)));
+}
+
+/**
+ * Normalizes a project/course name together with its requesting agency so that
+ * multiple batches/rounds (รุ่นที่ 1, รุ่นที่ 2, ครั้งที่ 1, กิจกรรมที่ 1) or
+ * multi-topic/multi-speaker sessions under the same course count as 1 unique project.
+ */
+export function getNormalizedProjectKey(record: LectureRecord): string {
+  const normAgency = toArabicDigits(String(record.agency || ''))
+    .toLowerCase()
+    .replace(/["'“”‘’]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const rawTitle = String(record.project || record.topic || '');
+  const normTitle = toArabicDigits(rawTitle)
+    .toLowerCase()
+    .replace(/["'“”‘’]/g, '')
+    .replace(/\(\s*(รุ่นที่|ครั้งที่|กลุ่มที่|กลุ่มเป้าหมายที่|กิจกรรมที่)[^)]*\)/g, ' ')
+    .replace(/(รุ่นที่|ครั้งที่|กลุ่มที่|กลุ่มเป้าหมายที่|กิจกรรมที่)\s*\d+(\s*[-–/]\s*\d+)?/g, ' ')
+    .replace(/ประจำปี(งบประมาณ)?(\s*พ\.ศ\.)?\s*\d{2,4}/g, ' ')
+    .replace(/ปี(งบประมาณ)?(\s*พ\.ศ\.)?\s*\d{2,4}/g, ' ')
+    .replace(/[()[\].,;:\-–—/]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return `${normAgency}::${normTitle || record.id}`;
+}
+
+export function countUniqueProjects(dataset: LectureRecord[]): number {
+  const keys = new Set<string>();
+  for (const record of dataset) {
+    keys.add(getNormalizedProjectKey(record));
+  }
+  return keys.size;
 }
 
 /**
@@ -193,9 +256,11 @@ export function computeAffiliationComparison(dataset: LectureRecord[]): Affiliat
 
   return {
     totalSessions: dataset.length,
+    totalProjects: countUniqueProjects(dataset),
     jointSessions: jointSessions.length,
     central: {
       sessions: centralSessions.length,
+      projects: countUniqueProjects(centralSessions),
       exclusiveSessions: centralSessions.length - jointSessions.length,
       jointSessions: jointSessions.length,
       speakers: centralSpeakers.length,
@@ -205,6 +270,7 @@ export function computeAffiliationComparison(dataset: LectureRecord[]): Affiliat
     },
     regional: {
       sessions: regionalSessions.length,
+      projects: countUniqueProjects(regionalSessions),
       exclusiveSessions: regionalSessions.length - jointSessions.length,
       jointSessions: jointSessions.length,
       speakers: regionalSpeakers.length,
