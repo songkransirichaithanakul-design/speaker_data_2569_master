@@ -383,7 +383,7 @@ export default function App() {
                 className={`tab-btn px-4 py-2 rounded-lg text-sm font-display whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                   currentTab === 'overview'
                     ? 'active'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
                 }`}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -405,7 +405,7 @@ export default function App() {
                 className={`tab-btn px-4 py-2 rounded-lg text-sm font-display whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                   currentTab === 'speakers'
                     ? 'active'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
                 }`}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -427,7 +427,7 @@ export default function App() {
                 className={`tab-btn px-4 py-2 rounded-lg text-sm font-display whitespace-nowrap flex items-center gap-2 cursor-pointer ${
                   currentTab === 'sessions'
                     ? 'active'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
                 }`}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -443,7 +443,7 @@ export default function App() {
 
             {/* Quarter Selector + Live Auto-Presentation Toggle */}
             <div className="flex items-center gap-2 overflow-x-auto">
-              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <div className="flex items-center gap-1.5 bg-zinc-100 p-1 rounded-xl">
                 {quarters.map((q) => {
                   const active = String(currentQuarter) === String(q.value);
                   return (
@@ -452,7 +452,7 @@ export default function App() {
                       type="button"
                       onClick={() => handleQuarterChange(q.value)}
                       className={`q-pill relative overflow-hidden px-3 py-1.5 rounded-lg text-xs font-display font-medium whitespace-nowrap cursor-pointer ${
-                        active ? 'active' : 'text-slate-600 hover:text-slate-900'
+                        active ? 'active' : 'text-zinc-600 hover:text-zinc-900'
                       }`}
                     >
                       {q.label}
@@ -551,7 +551,7 @@ export default function App() {
                   onClick={() => handleAffiliationChange('REGIONAL')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold whitespace-nowrap transition cursor-pointer ${
                     affiliationFilter === 'REGIONAL'
-                      ? 'bg-blue-700 text-white shadow-sm'
+                      ? 'bg-[#1d64b8] text-white shadow-sm'
                       : 'text-blue-800 hover:bg-blue-50'
                   }`}
                 >

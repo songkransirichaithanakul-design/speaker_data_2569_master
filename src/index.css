@@ -25,7 +25,7 @@
 @layer base {
   body {
     font-family: "Sarabun", sans-serif;
-    background-color: #f6f5f9;
+    background-color: #f4f5f8;
     color: #18181b;
     user-select: none;
     -webkit-user-select: none;
@@ -58,17 +58,18 @@
 }
 
 .hero-obsidian {
-  background-color: #0b0812;
+  background-color: #0b0712;
   background-image:
-    radial-gradient(ellipse 68% 95% at 14% 28%, rgba(190, 18, 60, 0.24) 0%, rgba(88, 12, 82, 0.16) 42%, transparent 74%),
-    radial-gradient(ellipse 52% 80% at 88% 18%, rgba(37, 99, 235, 0.14) 0%, transparent 65%),
-    linear-gradient(125deg, #1a0822 0%, #110918 46%, #08080e 100%);
+    radial-gradient(ellipse 68% 95% at 14% 28%, rgba(190, 18, 60, 0.28) 0%, rgba(88, 12, 82, 0.18) 42%, transparent 74%),
+    radial-gradient(ellipse 52% 80% at 88% 18%, rgba(37, 99, 235, 0.16) 0%, transparent 65%),
+    linear-gradient(125deg, #1b0824 0%, #110818 46%, #07070d 100%);
 }
 
 .card {
   background: #ffffff;
+  color: #18181b;
   border-radius: 1rem;
-  border: 1px solid #e7e5ee;
+  border: 1px solid #e6e7ee;
   box-shadow: 0 2px 6px rgba(17, 9, 24, 0.04), 0 10px 24px rgba(17, 9, 24, 0.03);
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
 }
@@ -152,7 +153,7 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4f3f8;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;

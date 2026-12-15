@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { User } from 'firebase/auth';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
 import { fmtNum } from '../utils/reportHelpers';
@@ -105,13 +106,15 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
         </button>
       </div>
 
-      {showModal && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowModal(false);
-          }}
-        >
+      {showModal &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowModal(false);
+            }}
+          >
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-zinc-200 text-zinc-800">
             {/* Header */}
             <div className="hero-obsidian text-white px-6 py-4 flex items-center justify-between border-b-2 border-rose-600 sticky top-0 z-10">
@@ -309,8 +312,9 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 };
