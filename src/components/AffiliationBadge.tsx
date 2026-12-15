@@ -88,8 +88,8 @@ export const SpeakerGroupBadge: React.FC<{
           compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-[11px]'
         } ${
           dark
-            ? 'bg-teal-500/20 text-teal-200 border-teal-400/40'
-            : 'bg-teal-50 text-teal-800 border-teal-200'
+            ? 'bg-blue-500/20 text-blue-200 border-blue-400/40'
+            : 'bg-blue-50 text-blue-800 border-blue-200'
         }`}
       >
         <RegionalIcon className={compact ? 'w-3 h-3 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
@@ -104,8 +104,8 @@ export const SpeakerGroupBadge: React.FC<{
         compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-[11px]'
       } ${
         dark
-          ? 'bg-sky-500/20 text-sky-200 border-sky-400/40'
-          : 'bg-blue-50 text-blue-800 border-blue-200'
+          ? 'bg-rose-500/20 text-rose-200 border-rose-400/40'
+          : 'bg-rose-50 text-rose-800 border-rose-200'
       }`}
     >
       <CentralIcon className={compact ? 'w-3 h-3 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
@@ -119,7 +119,7 @@ export const SessionAffiliationBadge: React.FC<{
 }> = ({ affiliation }) => {
   if (affiliation === 'REGIONAL') {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-display font-medium bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-display font-medium bg-blue-50 text-blue-800 border border-blue-200 whitespace-nowrap">
         <RegionalIcon className="w-3.5 h-3.5 shrink-0" />
         ส่วนภูมิภาค
       </span>
@@ -139,7 +139,7 @@ export const SessionAffiliationBadge: React.FC<{
   }
 
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-display font-medium bg-blue-50 text-blue-800 border border-blue-200 whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-display font-medium bg-rose-50 text-rose-800 border border-rose-200 whitespace-nowrap">
       <CentralIcon className="w-3.5 h-3.5 shrink-0" />
       ส่วนกลาง
     </span>

@@ -197,11 +197,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         .reduce((s, d) => s + Number(d.attendees || 0), 0)
     );
     const activeBarColor =
-      affiliationFilter === 'REGIONAL' ? 'rgba(13, 148, 136, 0.88)' : 'rgba(37, 99, 235, 0.88)';
+      affiliationFilter === 'REGIONAL' ? 'rgba(29, 100, 184, 0.88)' : 'rgba(225, 29, 72, 0.88)';
     const barColors = quarters.map((q) =>
       currentQuarter === 'ALL' || Number(currentQuarter) === q
         ? activeBarColor
-        : 'rgba(148, 163, 184, 0.3)'
+        : 'rgba(161, 161, 170, 0.28)'
     );
     const pointRadii = quarters.map((q) =>
       currentQuarter !== 'ALL' && Number(currentQuarter) === q ? 8 : 5
@@ -383,8 +383,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
     const labels = top.map((s) => s.name);
     const data = top.map((s) => s.sessions);
-    const bgColors = top.map((s) => (s.group === 'REGIONAL' ? '#0d9488' : '#1d4ed8'));
-    const hoverColors = top.map((s) => (s.group === 'REGIONAL' ? '#0f766e' : '#1e40af'));
+    const bgColors = top.map((s) => (s.group === 'REGIONAL' ? '#1d64b8' : '#e11d48'));
+    const hoverColors = top.map((s) => (s.group === 'REGIONAL' ? '#1e40af' : '#be123c'));
 
     if (topSpeakersChartRef.current) {
       const chart = topSpeakersChartRef.current;
@@ -551,10 +551,10 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         {/* KPI 1 */}
         <div className="card card-hover p-5 relative overflow-hidden animate-card-rise">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-display font-medium text-slate-500">
+            <p className="text-sm font-display font-medium text-zinc-500">
               จำนวนครั้ง / โครงการที่ส่งวิทยากร
             </p>
-            <span className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -565,17 +565,17 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <h2 className="text-3xl font-display font-bold text-slate-900 tabular-nums">
+            <h2 className="text-3xl font-display font-bold text-zinc-900 tabular-nums">
               <AnimatedNumber value={stats.totalSessions} formatter={(n) => fmtNum(Math.round(n))} />
             </h2>
-            <span className="text-sm text-slate-500 font-display">ครั้ง/รุ่น</span>
+            <span className="text-sm text-zinc-500 font-display">ครั้ง/รุ่น</span>
           </div>
-          <p className="text-xs text-slate-500 mt-2 tabular-nums">
-            <strong className="font-display font-semibold text-blue-700">
+          <p className="text-xs text-zinc-500 mt-2 tabular-nums">
+            <strong className="font-display font-semibold text-rose-700">
               <AnimatedNumber value={stats.uniqueProjects} formatter={(n) => fmtNum(Math.round(n))} />{' '}
               โครงการ/หลักสูตร
             </strong>{' '}
-            <span className="text-slate-300">|</span>{' '}
+            <span className="text-zinc-300">|</span>{' '}
             {currentQuarter === 'ALL'
               ? `เฉลี่ย ${(stats.totalSessions / 4).toFixed(1)} ครั้ง/ไตรมาส`
               : `${
@@ -587,8 +587,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         {/* KPI 2 */}
         <div className="card card-hover p-5 relative overflow-hidden animate-card-rise animate-delay-1">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-display font-medium text-slate-500">ผู้รับฟังการบรรยายรวม</p>
-            <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <p className="text-sm font-display font-medium text-zinc-500">ผู้รับฟังการบรรยายรวม</p>
+            <span className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -599,12 +599,12 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <h2 className="text-3xl font-display font-bold text-slate-900 tabular-nums">
+            <h2 className="text-3xl font-display font-bold text-zinc-900 tabular-nums">
               <AnimatedNumber value={stats.totalAttendees} formatter={(n) => fmtNum(Math.round(n))} />
             </h2>
-            <span className="text-sm text-slate-500 font-display">คน</span>
+            <span className="text-sm text-zinc-500 font-display">คน</span>
           </div>
-          <p className="text-xs text-slate-500 mt-2 tabular-nums">
+          <p className="text-xs text-zinc-500 mt-2 tabular-nums">
             ผู้บริหาร <AnimatedNumber value={stats.totalExec} formatter={(n) => fmtNum(Math.round(n))} /> คน | ผู้ปฏิบัติงาน{' '}
             <AnimatedNumber value={stats.totalStaff} formatter={(n) => fmtNum(Math.round(n))} /> คน
           </p>
@@ -613,7 +613,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         {/* KPI 3 */}
         <div className="card card-hover p-5 relative overflow-hidden animate-card-rise animate-delay-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-display font-medium text-slate-500">บุคลากรที่ปฏิบัติหน้าที่วิทยากร</p>
+            <p className="text-sm font-display font-medium text-zinc-500">บุคลากรที่ปฏิบัติหน้าที่วิทยากร</p>
             <span className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
@@ -625,12 +625,12 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <h2 className="text-3xl font-display font-bold text-slate-900 tabular-nums">
+            <h2 className="text-3xl font-display font-bold text-zinc-900 tabular-nums">
               <AnimatedNumber value={stats.uniqueSpeakers} formatter={(n) => fmtNum(Math.round(n))} />
             </h2>
-            <span className="text-sm text-slate-500 font-display">ท่าน</span>
+            <span className="text-sm text-zinc-500 font-display">ท่าน</span>
           </div>
-          <p className="text-xs text-slate-500 mt-2 tabular-nums">
+          <p className="text-xs text-zinc-500 mt-2 tabular-nums">
             ชั่วโมงบรรยายรวม <AnimatedNumber value={stats.totalHours} formatter={fmtHours} /> ชั่วโมง
           </p>
         </div>
@@ -638,8 +638,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         {/* KPI 4 */}
         <div className="card card-hover p-5 relative overflow-hidden animate-card-rise animate-delay-3">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-display font-medium text-slate-500">หน่วยงานภายนอกที่รับบริการ</p>
-            <span className="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+            <p className="text-sm font-display font-medium text-zinc-500">หน่วยงานภายนอกที่รับบริการ</p>
+            <span className="w-10 h-10 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center shrink-0">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -650,12 +650,12 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             </span>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <h2 className="text-3xl font-display font-bold text-slate-900 tabular-nums">
+            <h2 className="text-3xl font-display font-bold text-zinc-900 tabular-nums">
               <AnimatedNumber value={stats.uniqueAgencies} formatter={(n) => fmtNum(Math.round(n))} />
             </h2>
-            <span className="text-sm text-slate-500 font-display">หน่วยงาน</span>
+            <span className="text-sm text-zinc-500 font-display">หน่วยงาน</span>
           </div>
-          <p className="text-xs text-slate-500 mt-2 tabular-nums">
+          <p className="text-xs text-zinc-500 mt-2 tabular-nums">
             {stats.totalSessions > 0
               ? `เฉลี่ย ${fmtNum(Math.round(stats.totalAttendees / stats.totalSessions))} คน / ครั้ง`
               : 'ไม่มีข้อมูล'}
@@ -688,7 +688,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             <button
               type="button"
               onClick={() => onSelectAffiliation('ALL')}
-              className="text-xs font-display font-medium text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap self-start sm:self-auto"
+              className="text-xs font-display font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap self-start sm:self-auto"
             >
               แสดงรวมทั้งสองกลุ่ม
             </button>
@@ -704,74 +704,74 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             }
             className={`text-left rounded-xl p-4 border-2 transition cursor-pointer ${
               affiliationFilter === 'CENTRAL'
-                ? 'border-blue-600 bg-blue-50/70 shadow-sm'
-                : 'border-slate-200 bg-slate-50/60 hover:border-blue-300 hover:bg-blue-50/30'
+                ? 'border-rose-600 bg-rose-50/60 shadow-sm'
+                : 'border-zinc-200 bg-zinc-50/60 hover:border-rose-300 hover:bg-rose-50/30'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <span className="w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
                   <CentralIcon className="w-6 h-6" />
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-display font-bold text-slate-900 text-base">
+                    <span className="font-display font-bold text-zinc-900 text-base">
                       วิทยากรสังกัดส่วนกลาง
                     </span>
                     {affiliationFilter === 'CENTRAL' && (
-                      <span className="text-[10px] font-display font-semibold bg-blue-600 text-white px-2 py-0.5 rounded-md">
+                      <span className="text-[10px] font-display font-semibold bg-rose-600 text-white px-2 py-0.5 rounded-md">
                         กำลังแสดง
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-zinc-500">
                     สตง. / สตผ. / สตส. / สตม. / สตน. / สกม. และสำนักส่วนกลาง
                   </p>
                 </div>
               </div>
               <div className="text-right shrink-0">
-                <div className="text-2xl font-display font-bold text-blue-700 tabular-nums">
+                <div className="text-2xl font-display font-bold text-rose-700 tabular-nums">
                   <AnimatedNumber
                     value={comparison.central.sessions}
                     formatter={(n) => fmtNum(Math.round(n))}
                   />
-                  <span className="text-xs font-normal text-slate-500 ml-1">ครั้ง</span>
+                  <span className="text-xs font-normal text-zinc-500 ml-1">ครั้ง</span>
                 </div>
-                <div className="text-[11px] font-display text-blue-600 tabular-nums">
+                <div className="text-[11px] font-display text-rose-600 tabular-nums">
                   {centralPct}% ของรอบบรรยาย
                 </div>
               </div>
             </div>
 
-            <div className="mt-3 h-2 w-full bg-slate-200/80 rounded-full overflow-hidden">
+            <div className="mt-3 h-2 w-full bg-zinc-200/80 rounded-full overflow-hidden">
               <div
-                className="h-full bg-blue-600 rounded-full transition-all duration-700"
+                className="h-full bg-rose-600 rounded-full transition-all duration-700"
                 style={{ width: `${Math.min(100, Number(centralPct))}%` }}
               />
             </div>
 
-            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-zinc-200/70 text-xs tabular-nums">
               <div>
-                <span className="text-slate-500 block">โครงการ/หลักสูตร</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">โครงการ/หลักสูตร</span>
+                <strong className="font-display text-zinc-900">
                   {fmtNum(comparison.central.projects)} โครงการ
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">จำนวนวิทยากร</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">จำนวนวิทยากร</span>
+                <strong className="font-display text-zinc-900">
                   {fmtNum(comparison.central.speakers)} ท่าน
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">ผู้รับฟังรวม</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">ผู้รับฟังรวม</span>
+                <strong className="font-display text-zinc-900">
                   {fmtNum(comparison.central.attendees)} คน
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">ชั่วโมงบรรยาย</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">ชั่วโมงบรรยาย</span>
+                <strong className="font-display text-zinc-900">
                   {fmtHours(comparison.central.hours)} ชม.
                 </strong>
               </div>
@@ -786,74 +786,74 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             }
             className={`text-left rounded-xl p-4 border-2 transition cursor-pointer ${
               affiliationFilter === 'REGIONAL'
-                ? 'border-teal-600 bg-teal-50/80 shadow-sm'
-                : 'border-slate-200 bg-slate-50/60 hover:border-teal-300 hover:bg-teal-50/30'
+                ? 'border-blue-700 bg-blue-50/70 shadow-sm'
+                : 'border-zinc-200 bg-zinc-50/60 hover:border-blue-300 hover:bg-blue-50/30'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <span className="w-11 h-11 rounded-xl bg-[#1d64b8] text-white flex items-center justify-center shadow-sm shrink-0">
                   <RegionalIcon className="w-6 h-6" />
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-display font-bold text-slate-900 text-base">
+                    <span className="font-display font-bold text-zinc-900 text-base">
                       วิทยากรสังกัดส่วนภูมิภาค
                     </span>
                     {affiliationFilter === 'REGIONAL' && (
-                      <span className="text-[10px] font-display font-semibold bg-teal-600 text-white px-2 py-0.5 rounded-md">
+                      <span className="text-[10px] font-display font-semibold bg-[#1d64b8] text-white px-2 py-0.5 rounded-md">
                         กำลังแสดง
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-zinc-500">
                     สำนักตรวจเงินแผ่นดินจังหวัด (สตจ.) และสำนักตรวจเงินแผ่นดินภูมิภาค (สตภ.)
                   </p>
                 </div>
               </div>
               <div className="text-right shrink-0">
-                <div className="text-2xl font-display font-bold text-teal-700 tabular-nums">
+                <div className="text-2xl font-display font-bold text-blue-700 tabular-nums">
                   <AnimatedNumber
                     value={comparison.regional.sessions}
                     formatter={(n) => fmtNum(Math.round(n))}
                   />
-                  <span className="text-xs font-normal text-slate-500 ml-1">ครั้ง</span>
+                  <span className="text-xs font-normal text-zinc-500 ml-1">ครั้ง</span>
                 </div>
-                <div className="text-[11px] font-display text-teal-700 tabular-nums">
+                <div className="text-[11px] font-display text-blue-700 tabular-nums">
                   {regionalPct}% ของรอบบรรยาย
                 </div>
               </div>
             </div>
 
-            <div className="mt-3 h-2 w-full bg-slate-200/80 rounded-full overflow-hidden">
+            <div className="mt-3 h-2 w-full bg-zinc-200/80 rounded-full overflow-hidden">
               <div
-                className="h-full bg-teal-600 rounded-full transition-all duration-700"
+                className="h-full bg-[#1d64b8] rounded-full transition-all duration-700"
                 style={{ width: `${Math.min(100, Number(regionalPct))}%` }}
               />
             </div>
 
-            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-slate-200/70 text-xs tabular-nums">
+            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 border-t border-zinc-200/70 text-xs tabular-nums">
               <div>
-                <span className="text-slate-500 block">โครงการ/หลักสูตร</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">โครงการ/หลักสูตร</span>
+                <strong className="font-display text-zinc-900">
                   {fmtNum(comparison.regional.projects)} โครงการ
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">จำนวนวิทยากร</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">จำนวนวิทยากร</span>
+                <strong className="font-display text-zinc-900">
                   {fmtNum(comparison.regional.speakers)} ท่าน
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">ผู้รับฟังรวม</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">ผู้รับฟังรวม</span>
+                <strong className="font-display text-zinc-900">
                   {fmtNum(comparison.regional.attendees)} คน
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">ชั่วโมงบรรยาย</span>
-                <strong className="font-display text-slate-900">
+                <span className="text-zinc-500 block">ชั่วโมงบรรยาย</span>
+                <strong className="font-display text-zinc-900">
                   {fmtHours(comparison.regional.hours)} ชม.
                 </strong>
               </div>
@@ -902,17 +902,17 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   key={k}
                   type="button"
                   onClick={() => onSelectCategory(k)}
-                  className="flex items-center justify-between bg-slate-50 hover:bg-blue-50/70 px-2.5 py-1.5 rounded-lg border border-slate-100 transition cursor-pointer text-left"
+                  className="flex items-center justify-between bg-zinc-50 hover:bg-rose-50/70 px-2.5 py-1.5 rounded-lg border border-zinc-100 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-1.5 truncate">
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: CAT_COLORS[k] || '#94a3b8' }}
                     />
-                    <span className="font-display font-medium text-slate-700">{k}</span>
+                    <span className="font-display font-medium text-zinc-700">{k}</span>
                   </span>
-                  <span className="text-slate-600 font-semibold tabular-nums">
-                    {v} <span className="text-slate-400 font-normal">({pct}%)</span>
+                  <span className="text-zinc-600 font-semibold tabular-nums">
+                    {v} <span className="text-zinc-400 font-normal">({pct}%)</span>
                   </span>
                 </button>
               );
@@ -926,25 +926,25 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         <div className="card p-5 animate-card-rise animate-delay-3">
           <div className="flex items-center justify-between mb-4 gap-2">
             <div>
-              <h3 className="text-base font-display font-semibold text-slate-900">
+              <h3 className="text-base font-display font-semibold text-zinc-900">
                 {affiliationFilter === 'REGIONAL'
                   ? '10 อันดับวิทยากรสังกัดส่วนภูมิภาคที่ปฏิบัติหน้าที่มากที่สุด'
                   : '10 อันดับวิทยากรที่ปฏิบัติหน้าที่มากที่สุด'}
               </h3>
-              <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="text-xs text-zinc-500 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span>คลิกที่แท่งกราฟเพื่อดูประวัติการบรรยาย</span>
-                <span className="inline-flex items-center gap-1 text-blue-700 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-blue-700 inline-block" /> ส่วนกลาง
+                <span className="inline-flex items-center gap-1 text-rose-700 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-rose-600 inline-block" /> ส่วนกลาง
                 </span>
-                <span className="inline-flex items-center gap-1 text-teal-700 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-teal-600 inline-block" /> ส่วนภูมิภาค
+                <span className="inline-flex items-center gap-1 text-blue-700 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-[#1d64b8] inline-block" /> ส่วนภูมิภาค
                 </span>
               </p>
             </div>
             <button
               type="button"
               onClick={onGoToSpeakers}
-              className="text-xs font-display font-medium text-blue-600 hover:text-blue-800 no-print cursor-pointer whitespace-nowrap shrink-0"
+              className="text-xs font-display font-medium text-rose-600 hover:text-rose-800 no-print cursor-pointer whitespace-nowrap shrink-0"
             >
               ดูทั้งหมด &rarr;
             </button>
@@ -957,17 +957,17 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         <div className="card p-5 animate-card-rise animate-delay-4">
           <div className="flex items-center justify-between mb-4 gap-2">
             <div>
-              <h3 className="text-base font-display font-semibold text-slate-900">
+              <h3 className="text-base font-display font-semibold text-zinc-900">
                 10 อันดับหน่วยงานภายนอกที่ขอสนับสนุนมากที่สุด
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-zinc-500">
                 คลิกที่แท่งกราฟเพื่อดูรายการโครงการและหัวข้อของหน่วยงานนั้น
               </p>
             </div>
             <button
               type="button"
               onClick={onGoToSessions}
-              className="text-xs font-display font-medium text-blue-600 hover:text-blue-800 no-print cursor-pointer whitespace-nowrap shrink-0"
+              className="text-xs font-display font-medium text-rose-600 hover:text-rose-800 no-print cursor-pointer whitespace-nowrap shrink-0"
             >
               ดูทั้งหมด &rarr;
             </button>

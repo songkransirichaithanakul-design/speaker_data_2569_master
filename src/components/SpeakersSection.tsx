@@ -78,10 +78,10 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="ค้นหาชื่อ, ตำแหน่ง, สังกัด..."
-                className="pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-60"
+                className="pl-9 pr-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 w-60"
               />
               <svg
-                className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none"
+                className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5 pointer-events-none"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -97,7 +97,7 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SpeakerSort)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+              className="px-3 py-2 text-sm border border-zinc-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
             >
               <option value="sessions">เรียงตามจำนวนครั้งมากสุด</option>
               <option value="attendees">เรียงตามจำนวนผู้ฟังมากสุด</option>
@@ -108,15 +108,15 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
         </div>
 
         {/* Summary strip showing Central vs Regional lecturer counts */}
-        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-display text-slate-600">
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-display text-zinc-600">
           <span>
-            รวม <strong className="text-slate-900 tabular-nums">{fmtNum(list.length)}</strong> ท่าน
+            รวม <strong className="text-zinc-900 tabular-nums">{fmtNum(list.length)}</strong> ท่าน
           </span>
-          <span className="inline-flex items-center gap-1 text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md tabular-nums">
+          <span className="inline-flex items-center gap-1 text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-md tabular-nums">
             <CentralIcon className="w-3.5 h-3.5" />
             ส่วนกลาง {fmtNum(centralCount)} ท่าน
           </span>
-          <span className="inline-flex items-center gap-1 text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-md tabular-nums">
+          <span className="inline-flex items-center gap-1 text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md tabular-nums">
             <RegionalIcon className="w-3.5 h-3.5" />
             ส่วนภูมิภาค {fmtNum(regionalCount)} ท่าน
           </span>
@@ -150,15 +150,15 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
                   <tr
                     key={s.name}
                     onClick={() => onOpenSpeaker(s.name)}
-                    className="hover:bg-blue-50/40 transition cursor-pointer"
+                    className="hover:bg-rose-50/35 transition cursor-pointer"
                   >
-                    <td className="px-4 py-3 text-slate-400 font-display text-xs tabular-nums">
+                    <td className="px-4 py-3 text-zinc-400 font-display text-xs tabular-nums">
                       {idx + 1}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                    <td className="px-4 py-3 font-semibold text-zinc-900">
                       <div>{s.name}</div>
                       {s.coLecturedCount > 0 && (
-                        <div className="text-[11px] font-normal text-slate-400">
+                        <div className="text-[11px] font-normal text-zinc-400">
                           บรรยายร่วมคณะ {s.coLecturedCount} จาก {s.sessions} ครั้ง
                         </div>
                       )}
@@ -166,24 +166,24 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
                     <td className="px-4 py-3 whitespace-nowrap">
                       <SpeakerGroupBadge group={s.group} />
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-zinc-600">
                       {[s.pos, s.unit].filter(Boolean).join(' / ') || '-'}
                     </td>
                     <td className="px-4 py-3 text-center">
                       <span
                         className={`inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-display font-bold tabular-nums ${
                           s.group === 'REGIONAL'
-                            ? 'bg-teal-100 text-teal-800'
-                            : 'bg-blue-100 text-blue-800'
+                            ? 'bg-blue-100 text-blue-800'
+                            : 'bg-rose-100 text-rose-800'
                         }`}
                       >
                         {s.sessions}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-center text-slate-700 tabular-nums">
+                    <td className="px-4 py-3 text-center text-zinc-700 tabular-nums">
                       {s.agencies.size}
                     </td>
-                    <td className="px-4 py-3 text-right text-slate-700 tabular-nums">
+                    <td className="px-4 py-3 text-right text-zinc-700 tabular-nums">
                       {fmtHours(s.hours)}
                     </td>
                     <td className="px-4 py-3 text-right font-semibold text-emerald-700 tabular-nums">
@@ -210,7 +210,7 @@ export const SpeakersSection: React.FC<SpeakersSectionProps> = ({
                           e.stopPropagation();
                           onOpenSpeaker(s.name);
                         }}
-                        className="px-3 py-1 rounded-lg text-xs font-display font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition cursor-pointer whitespace-nowrap"
+                        className="px-3 py-1 rounded-lg text-xs font-display font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer whitespace-nowrap"
                       >
                         ดูประวัติ
                       </button>

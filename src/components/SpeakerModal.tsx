@@ -38,32 +38,32 @@ export const SpeakerModal: React.FC<SpeakerModalProps> = ({ speaker, onClose }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={`ประวัติวิทยากร ${speaker.name}`}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden"
+        className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-zinc-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-gradient-to-r from-navy-900 to-navy-700 text-white px-6 py-4 flex items-start justify-between gap-4">
+        <div className="hero-obsidian text-white px-6 py-4 flex items-start justify-between gap-4 border-b-2 border-rose-600">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-display text-amber-300 uppercase tracking-wider">
+              <span className="text-xs font-display text-rose-300 tracking-wide">
                 ประวัติการปฏิบัติหน้าที่วิทยากรรายบุคคล
               </span>
               <SpeakerGroupBadge group={speaker.group} dark />
             </div>
             <h3 className="text-xl font-display font-bold mt-1">{speaker.name}</h3>
-            <p className="text-xs text-slate-300 mt-0.5">{metaLine}</p>
+            <p className="text-xs text-zinc-300 mt-0.5">{metaLine}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่าง"
-            className="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
+            className="text-zinc-300 hover:text-white p-1 rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -73,27 +73,27 @@ export const SpeakerModal: React.FC<SpeakerModalProps> = ({ speaker, onClose }) 
 
         <div className="p-6 overflow-y-auto space-y-5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-center">
-              <p className="text-xs text-blue-700 font-display">จำนวนครั้ง</p>
-              <p className="text-2xl font-display font-bold text-blue-900 mt-0.5 tabular-nums">
+            <div className="bg-rose-50/70 border border-rose-200/80 rounded-xl p-3 text-center">
+              <p className="text-xs text-rose-700 font-display">จำนวนครั้ง</p>
+              <p className="text-2xl font-display font-bold text-rose-900 mt-0.5 tabular-nums">
                 {fmtNum(speaker.sessions)}
               </p>
             </div>
-            <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center">
-              <p className="text-xs text-emerald-700 font-display">ผู้รับฟังสะสม (คน)</p>
-              <p className="text-2xl font-display font-bold text-emerald-900 mt-0.5 tabular-nums">
+            <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3 text-center">
+              <p className="text-xs text-blue-700 font-display">ผู้รับฟังสะสม (คน)</p>
+              <p className="text-2xl font-display font-bold text-blue-900 mt-0.5 tabular-nums">
                 {fmtNum(speaker.attendees)}
               </p>
             </div>
-            <div className="bg-amber-50 border border-amber-100 rounded-xl p-3 text-center">
+            <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-center">
               <p className="text-xs text-amber-700 font-display">ชั่วโมงบรรยายรวม</p>
               <p className="text-2xl font-display font-bold text-amber-900 mt-0.5 tabular-nums">
                 {fmtHours(speaker.hours)}
               </p>
             </div>
-            <div className="bg-violet-50 border border-violet-100 rounded-xl p-3 text-center">
-              <p className="text-xs text-violet-700 font-display">จำนวนหน่วยงาน</p>
-              <p className="text-2xl font-display font-bold text-violet-900 mt-0.5 tabular-nums">
+            <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3 text-center">
+              <p className="text-xs text-zinc-600 font-display">จำนวนหน่วยงาน</p>
+              <p className="text-2xl font-display font-bold text-zinc-900 mt-0.5 tabular-nums">
                 {fmtNum(speaker.agencies.size)}
               </p>
             </div>
@@ -126,19 +126,19 @@ export const SpeakerModal: React.FC<SpeakerModalProps> = ({ speaker, onClose }) 
                   return (
                     <tr key={item.id} className="hover:bg-slate-50 align-top">
                       <td className="px-3 py-2.5 whitespace-nowrap">
-                        <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-display text-[11px] font-semibold">
+                        <span className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 font-display text-[11px] font-semibold">
                           Q{item.q}
                         </span>
-                        <div className="text-xs text-slate-600 mt-0.5">{item.date || '-'}</div>
+                        <div className="text-xs text-zinc-600 mt-0.5">{item.date || '-'}</div>
                       </td>
-                      <td className="px-3 py-2.5 text-xs font-medium text-slate-800">
+                      <td className="px-3 py-2.5 text-xs font-medium text-zinc-800">
                         {item.agency}
                       </td>
                       <td className="px-3 py-2.5">
-                        <div className="text-xs font-semibold text-slate-900">{item.topic}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5">{item.project}</div>
+                        <div className="text-xs font-semibold text-zinc-900">{item.topic}</div>
+                        <div className="text-[11px] text-zinc-500 mt-0.5">{item.project}</div>
                         {peers.length > 0 && (
-                          <div className="text-[11px] text-blue-700 mt-1">
+                          <div className="text-[11px] text-rose-700 mt-1">
                             ร่วมบรรยายกับ: {peers.join(', ')}
                           </div>
                         )}

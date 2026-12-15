@@ -285,39 +285,71 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* TOP EXECUTIVE HEADER */}
-      <header className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 text-white shadow-lg border-b-4 border-amber-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <header className="hero-obsidian text-white shadow-xl border-b-2 border-rose-600/90 relative overflow-hidden">
+        {/* Subtle tech circuit-line motif inspired by dark executive theme */}
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full opacity-[0.14]"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          viewBox="0 0 1440 220"
+        >
+          <g stroke="currentColor" strokeWidth="1" fill="none">
+            <path d="M0 44 H220 L256 80 H460" className="text-rose-400" />
+            <circle cx="460" cy="80" r="3" fill="currentColor" className="text-rose-400" />
+            <path d="M1440 52 H1190 L1150 92 H960" className="text-blue-400" />
+            <circle cx="960" cy="92" r="3" fill="currentColor" className="text-blue-400" />
+            <path d="M1080 220 V152 L1120 112 H1440" className="text-rose-500/80" />
+            <path d="M120 220 V164 L162 122 H340" className="text-zinc-400/60" />
+            <circle cx="340" cy="122" r="2.5" fill="currentColor" className="text-zinc-300" />
+          </g>
+        </svg>
+
+        {/* Top Sleek Utility Strip */}
+        <div className="relative z-10 bg-black/35 border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-display text-zinc-300">
+            <div className="flex items-center gap-2">
+              <span className="text-rose-400 font-semibold">EXECUTIVE DASHBOARD</span>
+              <span aria-hidden="true" className="text-zinc-600">
+                ·
+              </span>
+              <span>สำนักงานการตรวจเงินแผ่นดิน</span>
+            </div>
+            <div className="flex items-center gap-2 text-zinc-300">
+              <span className="text-zinc-200">ปีงบประมาณ พ.ศ. 2569 (ครบ 4 ไตรมาส)</span>
+              <span aria-hidden="true" className="text-zinc-600">
+                ·
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CentralIcon className="w-3.5 h-3.5 text-rose-400" />
+                <span>ส่วนกลาง</span>
+                <span className="text-zinc-500">/</span>
+                <RegionalIcon className="w-3.5 h-3.5 text-blue-400" />
+                <span>ส่วนภูมิภาค</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Hero Header */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="flex items-center gap-4">
               <img
                 src="/assets/aistudio/logoSAO-TH-02_edc626df.png"
                 alt="ตราสัญลักษณ์สำนักงานการตรวจเงินแผ่นดิน"
                 draggable={false}
-                className="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] select-none"
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-[0_4px_14px_rgba(225,29,72,0.32)] select-none"
               />
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-display text-amber-300">
-                  <span className="font-semibold tracking-wide">EXECUTIVE DASHBOARD</span>
-                  <span aria-hidden="true" className="text-slate-400">
-                    ·
-                  </span>
-                  <span className="text-emerald-300">ข้อมูลจริงครบ 4 ไตรมาส (FY 2569)</span>
-                  <span aria-hidden="true" className="text-slate-400">
-                    ·
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-sky-200">
-                    <CentralIcon className="w-3.5 h-3.5 text-sky-300" />
-                    ส่วนกลาง
-                    <span className="text-slate-400">/</span>
-                    <RegionalIcon className="w-3.5 h-3.5 text-teal-300" />
-                    ส่วนภูมิภาค
-                  </span>
-                </div>
-                <h1 className="text-xl sm:text-2xl font-display font-bold tracking-tight mt-1">
+                <h1 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-white [text-wrap:balance]">
                   รายงานการจัดส่งบุคลากรไปเป็นวิทยากรให้หน่วยงานภายนอก
                 </h1>
-                <p className="text-slate-300 text-sm mt-0.5">
-                  ประจำปีงบประมาณ พ.ศ. 2569 (ไตรมาสที่ 1 – 4) จำแนกวิทยากรสังกัดส่วนกลางและส่วนภูมิภาค | สำนักงานการตรวจเงินแผ่นดิน
+                <p className="text-zinc-300 text-sm mt-1">
+                  ประจำปีงบประมาณ พ.ศ. 2569 (ไตรมาสที่ 1 – 4){' '}
+                  <span className="text-rose-400 font-medium">
+                    จำแนกวิทยากรสังกัดส่วนกลางและส่วนภูมิภาค
+                  </span>
                 </p>
               </div>
             </div>
@@ -340,7 +372,7 @@ export default function App() {
       </header>
 
       {/* STICKY NAVIGATION & QUARTER FILTER BAR */}
-      <div className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+      <div className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-zinc-200/90 shadow-sm no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 py-2.5">
             {/* Main View Tabs */}
@@ -427,7 +459,7 @@ export default function App() {
                       {active && autoPlay && !selectedSpeakerName && (
                         <span
                           key={`progress-${String(q.value)}`}
-                          className="animate-quarter-progress absolute bottom-0 left-0 right-0 h-0.5 bg-amber-400"
+                          className="animate-quarter-progress absolute bottom-0 left-0 right-0 h-0.5 bg-white/90"
                         />
                       )}
                     </button>
@@ -441,20 +473,20 @@ export default function App() {
                 title="สลับการนำเสนอรายไตรมาสแบบเคลื่อนไหวอัตโนมัติ"
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-medium whitespace-nowrap transition cursor-pointer border ${
                   autoPlay
-                    ? 'bg-amber-500 text-navy-900 border-amber-500 shadow-sm'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-[#14091d] text-white border-[#14091d] shadow-sm'
+                    : 'bg-white text-zinc-700 border-zinc-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'
                 }`}
               >
                 {autoPlay ? (
                   <>
-                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
                     </svg>
                     หยุดเล่น
                   </>
                 ) : (
                   <>
-                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-3.5 h-3.5 text-rose-600" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M8 5v14l11-7z" />
                     </svg>
                     เล่นอัตโนมัติ
@@ -464,28 +496,28 @@ export default function App() {
             </div>
           </div>
           {/* AFFILIATION GROUP FILTER BAR (CENTRAL VS REGIONAL) */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-2 border-t border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-2 border-t border-zinc-100">
             <div className="flex items-center gap-2 overflow-x-auto">
-              <span className="text-[11px] font-display font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap shrink-0">
+              <span className="text-[11px] font-display font-semibold text-zinc-500 tracking-wide whitespace-nowrap shrink-0">
                 กลุ่มสังกัดวิทยากร:
               </span>
-              <div className="inline-flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl">
+              <div className="inline-flex items-center gap-1.5 bg-zinc-100/90 p-1 rounded-xl">
                 <button
                   type="button"
                   onClick={() => handleAffiliationChange('ALL')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold whitespace-nowrap transition cursor-pointer ${
                     affiliationFilter === 'ALL'
-                      ? 'bg-navy-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                      ? 'bg-[#14091d] text-white shadow-sm'
+                      : 'text-zinc-600 hover:bg-white hover:text-zinc-900'
                   }`}
                 >
                   <AllGroupsIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>ทั้งหมด</span>
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
                       affiliationFilter === 'ALL'
                         ? 'bg-white/20 text-white'
-                        : 'bg-slate-200 text-slate-700'
+                        : 'bg-zinc-200 text-zinc-700'
                     }`}
                   >
                     {fmtNum(affiliationStats.totalSessions)}
@@ -497,17 +529,17 @@ export default function App() {
                   onClick={() => handleAffiliationChange('CENTRAL')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold whitespace-nowrap transition cursor-pointer ${
                     affiliationFilter === 'CENTRAL'
-                      ? 'bg-blue-700 text-white shadow-sm'
-                      : 'text-blue-800 hover:bg-blue-50'
+                      ? 'bg-rose-600 text-white shadow-sm'
+                      : 'text-rose-700 hover:bg-rose-50'
                   }`}
                 >
                   <CentralIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>ส่วนกลาง</span>
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
                       affiliationFilter === 'CENTRAL'
                         ? 'bg-white/20 text-white'
-                        : 'bg-blue-100 text-blue-800'
+                        : 'bg-rose-100 text-rose-800'
                     }`}
                   >
                     {fmtNum(affiliationStats.central.sessions)}
@@ -519,17 +551,17 @@ export default function App() {
                   onClick={() => handleAffiliationChange('REGIONAL')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-display font-semibold whitespace-nowrap transition cursor-pointer ${
                     affiliationFilter === 'REGIONAL'
-                      ? 'bg-teal-600 text-white shadow-sm'
-                      : 'text-teal-800 hover:bg-teal-50'
+                      ? 'bg-blue-700 text-white shadow-sm'
+                      : 'text-blue-800 hover:bg-blue-50'
                   }`}
                 >
                   <RegionalIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>ส่วนภูมิภาค</span>
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
                       affiliationFilter === 'REGIONAL'
                         ? 'bg-white/20 text-white'
-                        : 'bg-teal-100 text-teal-800'
+                        : 'bg-blue-100 text-blue-800'
                     }`}
                   >
                     {fmtNum(affiliationStats.regional.sessions)}
@@ -538,21 +570,21 @@ export default function App() {
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-3 text-[11px] text-slate-500 whitespace-nowrap">
-              <span className="inline-flex items-center gap-1 text-blue-700 font-medium">
+            <div className="hidden lg:flex items-center gap-3 text-[11px] text-zinc-500 whitespace-nowrap tabular-nums">
+              <span className="inline-flex items-center gap-1 text-rose-700 font-medium">
                 <CentralIcon className="w-3.5 h-3.5" />
                 ส่วนกลาง ({fmtNum(affiliationStats.central.speakers)} ท่าน)
               </span>
-              <span aria-hidden="true" className="text-slate-300">
+              <span aria-hidden="true" className="text-zinc-300">
                 |
               </span>
-              <span className="inline-flex items-center gap-1 text-teal-700 font-medium">
+              <span className="inline-flex items-center gap-1 text-blue-700 font-medium">
                 <RegionalIcon className="w-3.5 h-3.5" />
                 ส่วนภูมิภาค ({fmtNum(affiliationStats.regional.speakers)} ท่าน)
               </span>
               {affiliationStats.jointSessions > 0 && (
                 <>
-                  <span aria-hidden="true" className="text-slate-300">
+                  <span aria-hidden="true" className="text-zinc-300">
                     |
                   </span>
                   <span className="text-amber-700 font-medium">
@@ -629,13 +661,24 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+      <footer className="bg-[#0e0816] border-t border-rose-900/40 py-4 text-center text-xs text-zinc-400">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <span>
+          <span className="text-zinc-300">
             ระบบรายงานการจัดส่งวิทยากรภายนอก (จำแนกส่วนกลางและส่วนภูมิภาค) ประจำปีงบประมาณ พ.ศ. 2569 — ข้อมูลครบ 4 ไตรมาส (
-            {fmtNum(totalProjectsAll)} โครงการ/หลักสูตร | {fmtNum(totalSessionsAll)} ครั้ง/รุ่น | {fmtNum(totalAttendeesAll)} คน)
+            <strong className="text-white font-semibold tabular-nums">
+              {fmtNum(totalProjectsAll)} โครงการ/หลักสูตร
+            </strong>{' '}
+            |{' '}
+            <strong className="text-rose-400 font-semibold tabular-nums">
+              {fmtNum(totalSessionsAll)} ครั้ง/รุ่น
+            </strong>{' '}
+            |{' '}
+            <strong className="text-white font-semibold tabular-nums">
+              {fmtNum(totalAttendeesAll)} คน
+            </strong>
+            )
           </span>
-          <span>
+          <span className="text-zinc-400">
             หมายเหตุรหัสวิชา: CA=พัสดุ | FA=การเงินและบัญชี | FC=วินัยการเงินการคลังฯ | PA=ดำเนินงาน | IC=ควบคุมภายใน | Other=อื่นๆ | N/A=ไม่มีข้อมูล
           </span>
         </div>

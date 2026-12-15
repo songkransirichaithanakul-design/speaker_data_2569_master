@@ -49,13 +49,13 @@ export const CAT_LABELS: Record<string, string> = {
 };
 
 export const CAT_COLORS: Record<string, string> = {
-  CA: '#2563eb',
-  FA: '#10b981',
+  CA: '#e11d48',
+  FA: '#2563eb',
   FC: '#f59e0b',
-  PA: '#8b5cf6',
-  IC: '#06b6d4',
-  Other: '#64748b',
-  'N/A': '#ef4444',
+  PA: '#7c3aed',
+  IC: '#10b981',
+  Other: '#52525b',
+  'N/A': '#94a3b8',
 };
 
 export function fmtNum(n: number | undefined | null): string {

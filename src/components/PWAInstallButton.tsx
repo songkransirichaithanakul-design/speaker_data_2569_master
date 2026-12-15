@@ -76,7 +76,7 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
           <button
             type="button"
             onClick={handleInstallClick}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-display font-medium bg-amber-500 hover:bg-amber-400 text-navy-900 shadow transition cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-display font-medium bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-950/40 transition cursor-pointer whitespace-nowrap"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
               <path
@@ -92,9 +92,9 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
         <button
           type="button"
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-display font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-display font-medium bg-[#1d64b8] hover:bg-blue-600 text-white border border-blue-400/30 shadow-md shadow-black/30 transition cursor-pointer whitespace-nowrap"
         >
-          <svg className="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-blue-100" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -107,14 +107,14 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
 
       {showModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowModal(false);
           }}
         >
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-slate-200 text-slate-800">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-zinc-200 text-zinc-800">
             {/* Header */}
-            <div className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 text-white px-6 py-4 flex items-center justify-between border-b-2 border-amber-500 sticky top-0 z-10">
+            <div className="hero-obsidian text-white px-6 py-4 flex items-center justify-between border-b-2 border-rose-600 sticky top-0 z-10">
               <div className="flex items-center gap-3">
                 <img
                   src="/assets/aistudio/logoSAO-TH-02_edc626df.png"
@@ -126,7 +126,7 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                   <h3 className="font-display font-bold text-base">
                     เผยแพร่และนำเสนอรายงาน (Online / Offline)
                   </h3>
-                  <p className="text-xs text-amber-300">
+                  <p className="text-xs text-rose-300">
                     พร้อมใช้งานแบบดูอย่างเดียว — ปิดการส่งออกข้อมูลทุกกรณี
                   </p>
                 </div>
@@ -146,17 +146,16 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
             {/* Body */}
             <div className="p-6 space-y-4">
               {/* Online Section */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+              <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="font-display font-semibold text-sm text-navy-900 flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+                  <h4 className="font-display font-semibold text-sm text-zinc-900">
                     การนำเสนอแบบออนไลน์ (Online Link)
                   </h4>
-                  <span className="text-[11px] font-display text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-display text-emerald-700 font-medium">
                     {isOnline ? 'เชื่อมต่อออนไลน์' : 'โหมดออฟไลน์'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-zinc-600 leading-relaxed">
                   แชร์ลิงก์หน้าแดชบอร์ดนี้ให้ผู้บริหารเปิดดูได้ทันทีโดยไม่ต้องเข้าสู่ระบบ ผ่านคอมพิวเตอร์ แท็บเล็ต หรือมือถือ
                 </p>
                 <div className="flex items-center gap-2">
@@ -164,12 +163,12 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                     type="text"
                     readOnly
                     value={shareUrl}
-                    className="flex-1 min-w-0 px-3 py-2 text-xs font-mono bg-white border border-slate-300 rounded-lg text-slate-700 focus:outline-none"
+                    className="flex-1 min-w-0 px-3 py-2 text-xs font-mono bg-white border border-zinc-300 rounded-lg text-zinc-700 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="px-3.5 py-2 rounded-lg text-xs font-display font-medium bg-navy-800 hover:bg-navy-700 text-white transition cursor-pointer whitespace-nowrap"
+                    className="px-3.5 py-2 rounded-lg text-xs font-display font-medium bg-[#14091d] hover:bg-[#2a133d] text-white transition cursor-pointer whitespace-nowrap"
                   >
                     {copied ? 'คัดลอกลิงก์แล้ว' : 'คัดลอกลิงก์'}
                   </button>
@@ -177,20 +176,19 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
               </div>
 
               {/* Offline Section */}
-              <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-3">
+              <div className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="font-display font-semibold text-sm text-navy-900 flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
+                  <h4 className="font-display font-semibold text-sm text-zinc-900">
                     การนำเสนอแบบออฟไลน์ (Offline Mode / PWA)
                   </h4>
                   {isInstalled && (
-                    <span className="text-[11px] font-display text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
+                    <span className="text-[11px] font-display text-rose-700 font-medium">
                       ติดตั้งบนเครื่องแล้ว
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs text-slate-700 leading-relaxed">
+                <p className="text-xs text-zinc-700 leading-relaxed">
                   ข้อมูลรายงานทั้ง 4 ไตรมาส กราฟ และตราสัญลักษณ์ถูกจัดเก็บไว้ในเครื่องอัตโนมัติ (Service Worker + Firestore Offline Cache) สามารถเปิดนำเสนอในห้องประชุมได้แม้ไม่มีอินเทอร์เน็ต
                 </p>
 
@@ -198,7 +196,7 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                   <button
                     type="button"
                     onClick={handleInstallClick}
-                    className="w-full py-2.5 px-4 rounded-lg text-sm font-display font-semibold bg-amber-500 hover:bg-amber-400 text-navy-900 shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-lg text-sm font-display font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                       <path
@@ -210,8 +208,8 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                     ติดตั้งแอปลงเครื่องเพื่อใช้งานออฟไลน์ทันที
                   </button>
                 ) : !isInstalled && isIOS ? (
-                  <div className="bg-white rounded-lg border border-amber-200 p-3 text-xs text-slate-700 space-y-1">
-                    <div className="font-display font-semibold text-navy-900">
+                  <div className="bg-white rounded-lg border border-rose-200/70 p-3 text-xs text-zinc-700 space-y-1">
+                    <div className="font-display font-semibold text-zinc-900">
                       วิธีติดตั้งบน iPhone / iPad (Safari):
                     </div>
                     <div>1. แตะปุ่ม <strong>แชร์ (Share)</strong> ที่แถบเครื่องมือ Safari</div>
@@ -219,8 +217,8 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                     <div>3. แตะ <strong>เพิ่ม</strong> เพื่อเปิดนำเสนอแบบออฟไลน์ได้ทุกเมื่อ</div>
                   </div>
                 ) : !isInstalled ? (
-                  <div className="bg-white rounded-lg border border-amber-200 p-3 text-xs text-slate-700 space-y-1">
-                    <div className="font-display font-semibold text-navy-900">
+                  <div className="bg-white rounded-lg border border-rose-200/70 p-3 text-xs text-zinc-700 space-y-1">
+                    <div className="font-display font-semibold text-zinc-900">
                       วิธีติดตั้งบนคอมพิวเตอร์ / แท็บเล็ต (Chrome / Edge):
                     </div>
                     <div>1. เปิดลิงก์เผยแพร่ในแท็บใหม่ของเบราว์เซอร์ Chrome หรือ Edge</div>
@@ -231,19 +229,18 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
               </div>
 
               {/* Firebase Cloud Database Sync Section (For Admin Management) */}
-              <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
+              <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="font-display font-semibold text-sm text-navy-900 flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block" />
+                  <h4 className="font-display font-semibold text-sm text-zinc-900">
                     ฐานข้อมูลกลาง Firebase Firestore
                   </h4>
-                  <span className="text-[11px] font-display text-blue-800 bg-white border border-blue-200 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-display text-blue-800 font-medium">
                     {dataSource === 'firebase'
                       ? `Firebase Cloud (v${dataVersion})`
                       : 'ชุดข้อมูลหลักยืนยันความถูกต้องแล้ว'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-zinc-600 leading-relaxed">
                   ระบบตรวจสอบความถูกต้องของจำนวนรายการ ผู้รับฟัง และชั่วโมงบรรยายก่อนแสดงผลทุกครั้ง ผู้บริหารเปิดดูได้ทันทีโดยไม่ต้องล็อกอิน ส่วนผู้ดูแลระบบสามารถลงชื่อเข้าใช้ Google เพื่ออัปเดตฐานข้อมูลกลางบน Firebase ได้
                 </p>
 
@@ -251,20 +248,20 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                   <button
                     type="button"
                     onClick={onAdminSignIn}
-                    className="w-full py-2 px-3.5 rounded-lg text-xs font-display font-medium bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 shadow-xs transition cursor-pointer"
+                    className="w-full py-2 px-3.5 rounded-lg text-xs font-display font-medium bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-300 shadow-xs transition cursor-pointer"
                   >
                     เข้าสู่ระบบผู้ดูแลด้วย Google เพื่อซิงค์ฐานข้อมูลกลาง
                   </button>
                 ) : (
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs bg-white rounded-lg border border-blue-100 px-3 py-2">
-                      <span className="truncate text-slate-700 font-medium">
+                      <span className="truncate text-zinc-700 font-medium">
                         {user.email || 'ผู้ดูแลระบบ'}
                       </span>
                       <button
                         type="button"
                         onClick={onAdminSignOut}
-                        className="text-slate-500 hover:text-slate-800 font-display underline shrink-0 cursor-pointer"
+                        className="text-zinc-500 hover:text-zinc-800 font-display underline shrink-0 cursor-pointer"
                       >
                         ออกจากระบบ
                       </button>
@@ -275,7 +272,7 @@ export const PWAInstallButton: React.FC<FirebaseAdminSyncProps> = ({
                         type="button"
                         disabled={syncing}
                         onClick={onSyncToFirebase}
-                        className="w-full py-2.5 px-4 rounded-lg text-xs font-display font-semibold bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white shadow-sm transition cursor-pointer"
+                        className="w-full py-2.5 px-4 rounded-lg text-xs font-display font-semibold bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white shadow-sm transition cursor-pointer"
                       >
                         {syncing
                           ? `กำลังซิงค์ข้อมูล ${fmtNum(recordCount)} รายการขึ้น Firebase...`

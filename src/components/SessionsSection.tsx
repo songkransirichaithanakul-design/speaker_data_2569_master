@@ -118,10 +118,10 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="ค้นหาชื่อวิทยากร, สังกัด (สตภ./สตจ.), หน่วยงาน, หัวข้อ..."
-              className="pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+              className="pl-9 pr-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 w-full"
             />
             <svg
-              className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none"
+              className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5 pointer-events-none"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -138,7 +138,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
           <select
             value={speakerFilter}
             onChange={(e) => onSpeakerFilterChange(e.target.value)}
-            className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            className="px-3 py-2 text-sm border border-zinc-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
           >
             <option value="ALL">วิทยากรทั้งหมด ({speakersOptions.length} ท่าน)</option>
             {speakersOptions.map((sp) => (
@@ -152,7 +152,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
           <select
             value={catFilter}
             onChange={(e) => onCatFilterChange(e.target.value)}
-            className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            className="px-3 py-2 text-sm border border-zinc-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
           >
             <option value="ALL">ทุกประเภทวิชา</option>
             <option value="CA">CA — พัสดุ / จัดซื้อจัดจ้าง</option>
@@ -168,7 +168,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
             <select
               value={agencyFilter}
               onChange={(e) => onAgencyFilterChange(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-full cursor-pointer min-w-0"
+              className="px-3 py-2 text-sm border border-zinc-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 w-full cursor-pointer min-w-0"
             >
               <option value="ALL">ทุกหน่วยงาน ({agencies.length})</option>
               {agencies.map((a) => (
@@ -181,7 +181,7 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
               type="button"
               onClick={onResetFilters}
               title="ล้างตัวกรอง"
-              className="px-3 py-2 text-xs font-display text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0 cursor-pointer whitespace-nowrap"
+              className="px-3 py-2 text-xs font-display text-zinc-700 bg-zinc-100 hover:bg-rose-50 hover:text-rose-700 rounded-lg shrink-0 cursor-pointer whitespace-nowrap transition"
             >
               ล้าง
             </button>
@@ -225,27 +225,27 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
                     (d.speakerMeta || []).map((m) => [m.n, m.u] as const)
                   );
                   return (
-                    <tr key={d.id} className="hover:bg-slate-50 align-top">
+                    <tr key={d.id} className="hover:bg-rose-50/25 align-top transition">
                       <td className="px-3 py-3 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-display text-xs font-semibold">
+                        <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 font-display text-xs font-semibold">
                           {d.id}
                         </span>
                       </td>
-                      <td className="px-3 py-3 text-xs text-slate-600 whitespace-nowrap">
+                      <td className="px-3 py-3 text-xs text-zinc-600 whitespace-nowrap">
                         {d.date || '-'}
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap">
                         <SessionAffiliationBadge affiliation={sessionAff} />
                       </td>
-                      <td className="px-3 py-3 text-xs font-medium text-slate-800">
+                      <td className="px-3 py-3 text-xs font-medium text-zinc-800">
                         {d.agency || '-'}
                       </td>
                       <td className="px-3 py-3">
-                        <div className="text-xs font-semibold text-slate-900">
+                        <div className="text-xs font-semibold text-zinc-900">
                           {d.topic || '-'}
                         </div>
                         {d.project && (
-                          <div className="text-[11px] text-slate-500 mt-0.5">{d.project}</div>
+                          <div className="text-[11px] text-zinc-500 mt-0.5">{d.project}</div>
                         )}
                       </td>
                       <td className="px-3 py-3 text-center">
@@ -276,19 +276,19 @@ export const SessionsSection: React.FC<SessionsSectionProps> = ({
                                   onClick={() => onOpenSpeaker(name)}
                                   className={`flex items-center gap-1 text-left hover:underline text-xs leading-5 cursor-pointer ${
                                     isReg
-                                      ? 'text-teal-700 hover:text-teal-900 font-medium'
-                                      : 'text-blue-700 hover:text-blue-900'
+                                      ? 'text-blue-700 hover:text-blue-900 font-medium'
+                                      : 'text-rose-700 hover:text-rose-900'
                                   }`}
                                 >
                                   {isReg ? (
-                                    <RegionalIcon className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                                    <RegionalIcon className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                                   ) : (
-                                    <CentralIcon className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                                    <CentralIcon className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                                   )}
                                   <span>
                                     {name}
                                     {isReg && unit ? (
-                                      <span className="text-[10px] text-teal-600 ml-1">({unit})</span>
+                                      <span className="text-[10px] text-blue-600 ml-1">({unit})</span>
                                     ) : null}
                                   </span>
                                 </button>
